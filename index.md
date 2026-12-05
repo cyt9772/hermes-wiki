@@ -2,7 +2,7 @@
 
 > Content catalog. Every page listed under its **domain** (with a one-line summary).
 > 태그·분류 규칙은 `SCHEMA.md` 참고. Read this first to find relevant pages.
-> Last updated: 2026-11-16 · Total pages: 657
+> Last updated: 2026-11-24 · Total pages: 658
 
 | 도메인 | 페이지 수 |
 |--------|---------|
@@ -11,7 +11,7 @@
 | Programming · 프로그래밍 | 123 |
 | Language · 외국어(영어) | 43 |
 | Network · 네트워크 | 17 |
-| AI · AI/에이전트 | 40 |
+| AI · AI/에이전트 | 41 |
 | Physics · 물리/의식 | 5 |
 | Literature · 문학 | 10 |
 | Queries · 질의정리 | 1 |
@@ -653,6 +653,7 @@
 - [[keras-dl-understanding-impl]] — Keras 기반 딥러닝의 이해와 구현
 - [[kimbyeonggyu]] — 김병규, 로컬 LLM 에이전트 개발 입문서 공저
 - [[llm-ai-agent-7projects]] — 7가지 프로젝트로 배우는 LLM AI 에이전트 개발 (黄佳 원저, 제이펍 2025): Assistants API·LangChain·LlamaIn
+- [[langchain-prompt-templates]] — LangChain 프롬프트 생성자: `PromptTemplate.from_template` vs `ChatPromptTemplate.from_messages` 차이 (Q&A, 2026-11-24)
 - [[mcp]] — MCP(Model Context Protocol): LLM·도구 간 표준 인터페이스, 도구 생태계 커넥터 (B1·B2)
 - [[michael-albada]] — Michael Albada, *Building Applications with AI Agents* 저자 (MS·우버·서비스Now ML 엔지니어)
 - [[ml-dl-self-study]] — 혼자 공부하는 머신러닝 / 딥러닝
