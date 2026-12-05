@@ -10,7 +10,8 @@ confidence: high
 
 # Wiki의 검색 방식 vs FAISS/Chroma/Pinecone 등 벡터 저장소
 
-> 2026-12-05 사용자 질의: "wiki에 사용되는 의미 검색 DB와 FAISS, Chroma, Pinecone의 차이점?"
+> 2026-12-05 사용자 질의 1: "wiki에 사용되는 의미 검색 DB와 FAISS, Chroma, Pinecone의 차이점?"
+> 2026-12-05 사용자 질의 2: "회사의 FTS5+semantic hybrid 검색 / 답변 생성 시에만 LLM 사용하는 구조와의 차이?"
 
 ## 핵심 전제 (우선 확인)
 
@@ -68,6 +69,30 @@ FAISS/Chroma/Pinecone은 "많고, 빠르고, 대용량"을 위한 벡터 ANN 인
 양쪽은 대체재라기보다 **규모와 추적 가능성 축에서 반대쪽**에 있는 도구.
 (예: 1만 페이지를 넘는 시점에 `search_files`+index 체인이 느려지면, 그 **위에** Chroma 같은 인덱스를 얹는 하이브리드가 현실적 경로)
 
+## 회사 llm-wiki (FTS5 + semantic hybrid)와의 차이
+
+회사 구축물은 **검색(리트리벌) 단계에 LLM을 쓰지 않고**, `FTS5(키워드/BM25) + 의미검색(embedding)` 을
+DB가 실행한 뒤 **RRF(Reciprocal Rank Fusion)** 로 top-k를 병합, LLM은 그 결과를 받아 **답변 작성만** 하는 구조.
+현재(개인) wiki는 **검색 판단+작성 둘 다 LLM**이 수행. 즉 "검색은 DB, 작성은 LLM"(회사) vs "검색+작성 다 LLM"(현재).
+
+| 단계 | 회사 (FTS5+semantic) | 현재 (개인 LLM-Wiki) |
+|------|----------------------|----------------------|
+| 인덱스 | SQLite FTS5(어휘) + embedding 벡터 | 없음 (마크다운 + git) |
+| 검색 실행 | SQL `MATCH`(BM25) + KNN, **RRF** 병합 | `search_files`(ripgrep) + `index.md` |
+| 관련성 판단 | BM25 점수 + 코사인 → **수치적 랭킹** | **LLM 문맥 판단** (점수 없음) |
+| 어휘 격차 | 의미검색 커버 | **LLM 판단에만 의존** (가장 큰 약점) |
+| 정밀어 | FTS5 강세 (정확 토큰 일치) | ripgrep이 유사 토큰 일치 |
+| LLM 호출 | **답변 시 1회** | **검색 + 답변 2회** |
+| 규모 | DB 인덱스, 수십만~수천만 문서 | LLM 직접 읽기, 수백~수천 페이지 |
+| 추종 | embedding 교체 시 **재임베딩** | 텍스트만, **재임베딩 불필요** |
+| 추적 | 청크 단위 → 출처 연결 어려움 | 페이지 단위 → **git·출처 마커 추적 용이** |
+
+**회사가 유리**: 어휘 격차/fuzzy 질의, 규모 scale, 검색 재생성(결정적 top-k), 검색 단계 LLM 비용 0.
+**현재가 유리**: 추적·감사(출처 마커·confidence), 구조적 hard filter(태그 조합), 합성 지식(컴파일 완료), 인프라 0.
+
+**결론**: 둘은 "검색을 수치 인덱스로 자동화할 것인가, LLM 판단에 맡길 것인가"의 갈림길.
+현실적 통합 = 현재 wiki에 FTS5+semantic 인덱스를 **검색 진입점**으로 얹고, **합성·작성은 LLM이 마크다운 페이지 단위로** 수행하는 하이브리드 — 어휘격차/규모의 장점을 얻고 페이지 단위 추적성은 유지.
+
 ## 출처
 
 - Karpathy LLM Wiki 원문: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
@@ -75,5 +100,8 @@ FAISS/Chroma/Pinecone은 "많고, 빠르고, 대용량"을 위한 벡터 ANN 인
 - Chroma 공식 문서 (HNSW, 컬렉션): https://docs.trychroma.com
 - Pinecone 공식 문서 (PGA, 네임스페이스): https://docs.pinecone.io
 - FAISS/Chroma/Pinecone 비교 (2026-11): https://vfuturemedia.com/ai/faiss-vs-chroma-vs-pinecone/
+- SQLite FTS5 공식 (BM25, rank): https://www.sqlite.org/fts5.html
+- FTS5+vector hybrid (RRF, sqlite-vec): https://alexgarcia.xyz/blog/2024/sqlite-vec-hybrid-search/index.html
+- Simon Willison, hybrid FTS+vector: https://simonwillison.net/2024/Oct/4/hybrid-full-text-search-and-vector-search-with-sqlite/
 - Hermes `search_files` 도구 (ripgrep 기반) — 이 세션 도구 스키마
 - 이 wiki의 구성: `/work/wiki/SCHEMA.md`, `/work/wiki/index.md` (2026-12-05 기준 658페이지)
