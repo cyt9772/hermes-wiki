@@ -12,7 +12,9 @@ import os, sys, json, argparse, math, struct, sqlite3, urllib.request
 WIKI   = os.environ.get("WIKI", "/work/wiki")
 DB     = os.path.join(WIKI, "search", "wiki_hybrid.sqlite")
 OLLAMA = os.environ.get("OLLAMA", "http://127.0.0.1:11434")
-MODEL  = os.environ.get("EMBED_MODEL", "qwen3-embedding:8b")
+# 질의 임베딩만 CPU로: GPU VRAM(~9GB)을 LLM KV cache 용도로 회수.
+# 색인 DB는 GPU 모델로 빌드했으나 cos>=0.998이라 동일 공간 (2026-12-05 실측).
+MODEL  = os.environ.get("EMBED_MODEL", "qwen3-embedding:8b-cpu")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_index import bigrams, fts_query

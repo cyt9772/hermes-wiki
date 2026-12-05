@@ -14,6 +14,8 @@ from concurrent.futures import ThreadPoolExecutor
 WIKI   = os.environ.get("WIKI", "/work/wiki")
 DB     = os.path.join(WIKI, "search", "wiki_hybrid.sqlite")
 OLLAMA = os.environ.get("OLLAMA", "http://127.0.0.1:11434")
+# 임베딩 모델 분리 전략: 색인은 GPU(일회성, 빠름), 질의는 CPU(VRAM을 LLM KV cache에 내줌).
+# GPU/CPU 벡터는 cos>=0.998로 같은 공간이라 혼용 가능 (2026-12-05 실측).
 MODEL  = os.environ.get("EMBED_MODEL", "qwen3-embedding:8b")
 CHUNK  = int(os.environ.get("CHUNK", "600"))
 DIRS   = ["entities", "concepts", "queries", "comparisons"]
@@ -91,7 +93,7 @@ def embed_batch(texts):
     body = json.dumps({"model": MODEL, "input": texts}).encode()
     req = urllib.request.Request(OLLAMA + "/api/embed", data=body,
                                  headers={"Content-Type": "application/json"})
-    return json.load(urllib.request.urlopen(req, timeout=120))["embeddings"]
+    return json.load(urllib.request.urlopen(req, timeout=900))["embeddings"]
 
 
 def embed_parallel(texts):
