@@ -571,3 +571,11 @@
 - 검증: 40개 entity 구조·wikilink 해상도 통과. 한자 글리프 드리프트 1건(analysis+和) 교정.
 - index.md: Investing +39(147→186), Literature +1(9→10, kmou-modern-western-culture), 총 618→657페이지.
 - git: 텍스트만 커밋(PDF는 gitignore).
+
+## [2026-12-05] query | Wiki 검색 방식 vs FAISS/Chroma/Pinecone
+- 사용자 질의: wiki 의미 검색 DB가 FAISS·Chroma·Pinecone과 다른 이유.
+- 확인: wiki에는 벡터 DB/임베딩 인덱스 없음(faiss/chroma/sqlite/bin 파일 0건).
+  검색 = index.md 카탈로그 + search_files(ripgrep) + LLM 의미 판단 (LLM Wiki 패턴).
+- 정리: queries/wiki-search-vs-vector-db.md 생성. FAISS=라이브러리(엔진), Chroma=오픈소스 DB(자가 유지보수 차), Pinecone=매니지드 SaaS(택시).
+  wiki 방식은 추적 가능성·합성 지식·영역 제한 필터에서 유리, 규모·어휘 격차·fuzzy 질의에서 열위.
+- index.md: Queries 2→3, 총 658→659, Last updated 2026-12-05.
