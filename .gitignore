@@ -31,3 +31,4 @@ audio/
 
 # hybrid search DB (binary, locally rebuilt)
 search/*.sqlite
+search/__pycache__/
