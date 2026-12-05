@@ -25,10 +25,11 @@ query.py  →  FTS5(BM25) ∪ KNN(코사인) → RRF(k=60) 병합 → top-k 청�
 
 - 대상 디렉터리: `entities/ concepts/ queries/ comparisons/`
   (raw/ OCR 원문·index.md·log.md·SCHEMA.md 는 인용 대상이라 제외)
-- 청크: 600자/청크, 80자 오버랩 → 2366 청크
+- 청크: 600자/청크, 80자 오버랩 → 2372 청크
 - 임베딩: **완전 로컬** (Ollama 127.0.0.1:11434, 외부 API 0)
-  - 기본 `qwen3-embedding:0.6b` (1024차원), `bge-m3`·`nomic-embed-text`도 설치됨
-- 빌드 시간: ~18초 (16병렬, 32코어)
+  - 기본 `qwen3-embedding:8b` (4096차원, 2026-12-05 전환), `qwen3-embedding:0.6b`도 설치됨
+  - 모델 변경 시: `EMBED_MODEL=... python3 search/build_index.py` (전체 재임베딩, DB 지우고 실행)
+- 빌드 시간: 8b ~62초 / 0.6b ~18초 (16병렬, 32코어)
 
 ## 한국어 FTS5: 음절 bigram
 
@@ -62,7 +63,7 @@ python3 search/query.py "배당" --json            # JSON 출력
 
 # 인덱스 재빌드 (변경분만: content_hash 기반)
 python3 search/build_index.py
-EMBED_MODEL=bge-m3 python3 search/build_index.py   # 모델 교체 시 (전체 재임베딩)
+EMBED_MODEL=qwen3-embedding:0.6b python3 search/build_index.py   # 모델 교체 시 (전체 재임베딩)
 ```
 
 ## 속도/성능 (측정)
@@ -70,9 +71,9 @@ EMBED_MODEL=bge-m3 python3 search/build_index.py   # 모델 교체 시 (전체 �
 | 항목 | 값 |
 |---|---|
 | FTS5 쿼리 | ~0.01s (in-process) |
-| 의미 쿼리 (임베딩+코사인) | ~0.1s (Ollama 임베딩 1회 포함) |
-| hybrid 1 쿼리 총 | ~0.11s |
-| 인덱스 빌드 | ~18초 / 2366 청크 (16병렬) |
+| 의미 쿼리 (임베딩+코사인) | ~0.3s (8b Ollama 임베딩 1회 포함) |
+| hybrid 1 쿼리 총 | ~0.3s (8b) |
+| 인덱스 빌드 | ~62초 / 2372 청크 (8b, 16병렬) |
 
 → 기존 ripgrep(0.01s)와 **동일 속도급** + 어휘격차 커버. "더 빠른 매처"가 아니라
 "어휘격차만 메우되 추적성은 유지"가 목표.
@@ -89,6 +90,9 @@ EMBED_MODEL=bge-m3 python3 search/build_index.py   # 모델 교체 시 (전체 �
   영어는 그대로 색인 (대소문자 구분 없음). `dividend yield`·`RAG` 등 실측 확인.
   영어 변형(dividends, investment 등)은 FTS 정확 매칭으로 못 잡지만, **의미검색(qwen3-embedding
   다국어)이 어휘격차로 커버** — 한영 혼용은 RRF가 병합. lemmatization 불필요.
+- **8b의 질적 이점**: 0.6b 대비 차원 1024→4096, 영/한/혼합 문장의 의미 유사도 상향
+  (실측: "dividend yield trap" ↔ payout-ratio cos 0.577→0.589,
+  "KOSPI dividend yield" 혼용 쿼리에서 vec 0.547으로 한영 모두 잡음).
 
 ## 출처
 

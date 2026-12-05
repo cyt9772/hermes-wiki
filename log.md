@@ -583,3 +583,5 @@
 [2026-12-05] build | hybrid 검색 인덱스 (FTS5 bigram + 의미검색 qwen3-embedding + RRF) — search/build_index.py·query.py, 개념 문서 concepts/hybrid-search-index.md
 
 [2026-12-05] fix | hybrid 검색: query.py unpack 버그 수정 (fts/semantic 단독 모드) + 영문 색인 검증 (dividend yield, RAG, 한영 혼용)
+
+[2026-12-05] build | hybrid 검색 임베딩 모델 qwen3-embedding:0.6b → 8b (4096차원) 전환, 재색인 2372 청크/62초, 기본 모델 고정 + 문서 갱신

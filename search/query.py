@@ -12,7 +12,7 @@ import os, sys, json, argparse, math, struct, sqlite3, urllib.request
 WIKI   = os.environ.get("WIKI", "/work/wiki")
 DB     = os.path.join(WIKI, "search", "wiki_hybrid.sqlite")
 OLLAMA = os.environ.get("OLLAMA", "http://127.0.0.1:11434")
-MODEL  = os.environ.get("EMBED_MODEL", "qwen3-embedding:0.6b")
+MODEL  = os.environ.get("EMBED_MODEL", "qwen3-embedding:8b")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_index import bigrams, fts_query

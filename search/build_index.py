@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 WIKI   = os.environ.get("WIKI", "/work/wiki")
 DB     = os.path.join(WIKI, "search", "wiki_hybrid.sqlite")
 OLLAMA = os.environ.get("OLLAMA", "http://127.0.0.1:11434")
-MODEL  = os.environ.get("EMBED_MODEL", "qwen3-embedding:0.6b")
+MODEL  = os.environ.get("EMBED_MODEL", "qwen3-embedding:8b")
 CHUNK  = int(os.environ.get("CHUNK", "600"))
 DIRS   = ["entities", "concepts", "queries", "comparisons"]
 BATCH  = int(os.environ.get("BATCH", "16"))
