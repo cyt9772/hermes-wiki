@@ -579,3 +579,5 @@
 - 정리: queries/wiki-search-vs-vector-db.md 생성. FAISS=라이브러리(엔진), Chroma=오픈소스 DB(자가 유지보수 차), Pinecone=매니지드 SaaS(택시).
   wiki 방식은 추적 가능성·합성 지식·영역 제한 필터에서 유리, 규모·어휘 격차·fuzzy 질의에서 열위.
 - index.md: Queries 2→3, 총 658→659, Last updated 2026-12-05.
+
+[2026-12-05] build | hybrid 검색 인덱스 (FTS5 bigram + 의미검색 qwen3-embedding + RRF) — search/build_index.py·query.py, 개념 문서 concepts/hybrid-search-index.md

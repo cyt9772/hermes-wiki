@@ -28,3 +28,6 @@ raw/*.txt
 raw/*.txt.d/
 # TTS audio cache (local-only binary artifacts, not wiki content — text-only policy)
 audio/
+
+# hybrid search DB (binary, locally rebuilt)
+search/*.sqlite

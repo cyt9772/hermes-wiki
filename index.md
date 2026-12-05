@@ -2,7 +2,7 @@
 
 > Content catalog. Every page listed under its **domain** (with a one-line summary).
 > 태그·분류 규칙은 `SCHEMA.md` 참고. Read this first to find relevant pages.
-> Last updated: 2026-12-05 · Total pages: 659
+> Last updated: 2026-12-05 · Total pages: 660
 
 | 도메인 | 페이지 수 |
 |--------|---------|
@@ -627,7 +627,8 @@
 **도메인 태그 (registry 16개):**
 `agent-harness, ai, ai-agent, author, book, claude-code, investing, llm, mcp, multi-agent, orchestration, project-based, protocol, rag, security, watchlist`
 
-### 페이지 (40)
+### 페이지 (41)
+- [[hybrid-search-index]] — hybrid 검색 인덱스: FTS5(bigram) + 의미검색(로컬 임베딩) + RRF, 완전 로컬 — 이 wiki 검색의 DB 진입점
 - [[agent-harness]] — 에이전트 하네스: 모델 바깥의 구조(에이전트·스킬·오케스트레이터·진화) — "병목은 능력이 아니라 구조" (B4)
 - [[ai-agent-dev-ollama]] — 올라마·오픈소스 LLM을 활용한 AI 에이전트 개발 입문 (서영배·김병규·임재봉, 위키북스 2026): 로컬 LLM(올라마+Qwen3 8B)·랭
 - [[ai-agent-engineering]] — 원서: Building Applications with AI Agents — Michael Albada 한국어판: 강민혁 옮김, 한빛미디어 2026-01-23 초판 / 3쇄 2026-07-03, ISBN 979-11-7579-013-1, 400p
