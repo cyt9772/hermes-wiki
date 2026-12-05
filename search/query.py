@@ -88,16 +88,21 @@ def main():
     vrs = vec_rank(con, qv, a.cand) if a.mode in ("hybrid", "semantic") else []
 
     if a.mode == "hybrid":
-        ranked = rrf(frs, vrs, a.cand, a.cand, a.fts_w, a.vec_w)
+        ranked = rrf(frs, vrs, a.cand, a.cand, a.fts_w, a.vec_w)          # [(cid, score)]
+        is_cid_first = True
     else:
-        ranked = frs if a.mode == "fts" else vrs
+        ranked = frs if a.mode == "fts" else vrs                          # [(score, cid)]
+        is_cid_first = False
     ranked = ranked[:a.k]
 
     # FTS 스코어/vec 스코어 조회용 매핑
     fs = {cid: s for s, cid in frs}
     vs = {cid: s for s, cid in vrs}
-    for pos, (cid, rrf_s) in enumerate(ranked, 1):
+    for pos, item in enumerate(ranked, 1):
+        cid, rrf_s = (item[0], item[1]) if is_cid_first else (item[1], item[0])
         row = con.execute("SELECT page, idx, len, text FROM chunks WHERE cid=?", (cid,)).fetchone()
+        if row is None:
+            continue
         page, idx, ln, text = row
         snippet = text.replace("\n", " ")
         if len(snippet) > 220:

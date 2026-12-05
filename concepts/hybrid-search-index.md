@@ -85,6 +85,10 @@ EMBED_MODEL=bge-m3 python3 search/build_index.py   # 모델 교체 시 (전체 �
 - **동시 임베딩**: Ollama는 요청 1개에 배치 처리 → PAR=16으로 800ms/청크 (32코어).
 - **1음절 한자어** (예: '수', '금' 단독)는 bigram에서 제거 → '수익'처럼 2자 이상이 필요.
   단독 1음절 검색은 의미검색(semantic)이 커버.
+- **영문 색인**: bigram은 CJK 전용. 라틴/숫자는 단어 단위 소문자로 FTS5 기본 토크나이저에 넘겨
+  영어는 그대로 색인 (대소문자 구분 없음). `dividend yield`·`RAG` 등 실측 확인.
+  영어 변형(dividends, investment 등)은 FTS 정확 매칭으로 못 잡지만, **의미검색(qwen3-embedding
+  다국어)이 어휘격차로 커버** — 한영 혼용은 RRF가 병합. lemmatization 불필요.
 
 ## 출처
 

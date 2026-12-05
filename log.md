@@ -581,3 +581,5 @@
 - index.md: Queries 2→3, 총 658→659, Last updated 2026-12-05.
 
 [2026-12-05] build | hybrid 검색 인덱스 (FTS5 bigram + 의미검색 qwen3-embedding + RRF) — search/build_index.py·query.py, 개념 문서 concepts/hybrid-search-index.md
+
+[2026-12-05] fix | hybrid 검색: query.py unpack 버그 수정 (fts/semantic 단독 모드) + 영문 색인 검증 (dividend yield, RAG, 한영 혼용)
