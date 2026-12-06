@@ -34,7 +34,13 @@ confidence: high
 
 | # | 질문 | 핵심 답변 | 책 위치 |
 |---|------|-----------|---------|
-| 2 | Qwen4 35B(A3B) 모델이 현재 시스템(RTX 5090 32GB)에서 돌 수 있는지 | Qwen4-35B-A3B는 MoE 구조: 총 35B 매개변수 중 활성 3B(A3B)로, 책 1.3.4의 MoE 예시(총 매개변수 vs 활성 매개변수)의 실제 사례. Q4 양자화 시 가중치 약 3.4–4GB → RTX 5090 32GB(현재 qwen3.8:latest 17GB 사용, 여유 ~5GB + RAM 47GB 가용)에 **여유롭게 적합**. 풀 정밀도 FP8(약 35–75GB)는 단독 32GB GPU엔 안 들어가고 GPU+CPU 혼합으로만 가능. `ollama pull qwen4` 지원됨(라이브러리 등재, Hermes 앱 인텔리전스 표시) | Ch.1 1.3.4 MoE, 20p (1620행) |
+| 2 | Qwen4 35B(A3B) 모델이 현재 시스템(RTX 5090 32GB)에서 돌 수 있는지 | Qwen4-35B-A3B는 MoE 구조: 총 35B 매개변수 중 활성 3B(A3B)로, 책 1.3.4의 MoE 예시(총 매개변수 vs 활성 매개변수)의 실제 사례. 올라마 기본(36GB, NVFP4)은 32GB GPU 단독 초과 → GPU+CPU 혼합 가동 가능(RAM 47GB 가용). 더 낮은 양자화(Q4 등, 가중치 4GB 수준)는 GPU 단독 적합. `ollama pull qwen4` 지원됨(라이브러리 등재, Hermes 앱 인텔리전스 표시). 정밀도별 변주: -bf16 / -gguf-bf16 / -mlx-bf16 / -nvfp4 | Ch.1 1.3.4 MoE, 20p (1620행) |
+
+### 2026-12-07
+
+| # | 질문 | 핵심 답변 | 책 위치 |
+|---|------|-----------|---------|
+| 3 | qwen4:latest vs qwen4:35b-a3b 차이 | 현재 시점엔 **동일 모델**: 올라마 페이지 두 태그 모두 동일 blob(8669a5d169d3, 36GB, Qwen4MoeForConditionalGeneration). `:latest`는 라이브러리 기본 권장 모델을 가리키는 **부동 alias(지칭만 바뀜, 모델은 고정 태그를 지향)**, `:35b-a3b`는 크기를 명시한 **고정 태그** — 앞으로 다른 크기(예: 더 큰/작은 Qwen4)가 나오면 latest가 바뀌지만 35b-a3b는 이 모델에 고정. 같은 계열에 -bf16, -gguf-bf16, -mlx-bf16, -nvfp4 태그가 있어 정밀도별 변주가 존재. 참고: 올라마 기본(latest)은 36GB NVFP4 빌드로, 32GB GPU 단독으론 초과 → GPU+CPU 혼합 가동(전일 Q4 4GB 논쟁과는 별개의 변주) | n/a (ollama.com/library/qwen4, 2026-12-06 접근) |
 
 ## 학습 패턴 노트
 
