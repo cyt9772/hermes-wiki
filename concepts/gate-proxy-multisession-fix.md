@@ -27,7 +27,7 @@ gate 프록시(:1725)에서 다른 브라우저로 로그인하면 기존 창의
 - MM 앱 로그: 세션 종료/401/ws 에러 없음
 - gate: login-ok만 기록, version bump 없음 → **서버 측 수정은 정상 작동 확인**
 - 동일 Chrome 프로필 2창 = 동일 쿠키 = 서버 입장에서는 세션 1개. "첫 창 끊김"은 서버 세션 종료가 아니라 **클라이언트 측 WebSocket 죽음** (백그라운드 탭 동결 → Memory Saver/배터리 최적화 → 복귀 시 재연결 실패, retry/cancel 표시)
-- 처방 (tablet): chrome://settings/performance 에서 Memory Saver off 또는 화이트리스트에 SiteURL 추가; Chrome 배터리 "제한 없음"; 검증용으로 한 창은 시크릿으로
+- 처방 (tablet): Memory Saver Off (구버전 Chrome은 chrome://settings/performance 에 메뉴 없음 → chrome://settings → 성능/Performance 섹션, 또는 chrome://flags/#pressure-tab-usage 로 직접 제어); Chrome 배터리 "제한 없음"; 검증용으로 한 창은 시크릿으로. **단, Memory Saver off 만으로 해결 안 되면 tablet OS 레벨 앱 관리(배터리 최적화/절전)가 주범 — 그 경우 게이트에 WS 로깅 추가해 종료 코드 캡처**
 
 ## 관련
 - Mattermost 서버 자체는 멀티 세션 제한 없음 (concepts/mattermost-multi-session-login.md)
