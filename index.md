@@ -634,6 +634,7 @@
 - [[agent-harness]] — 에이전트 하네스: 모델 바깥의 구조(에이전트·스킬·오케스트레이터·진화) — "병목은 능력이 아니라 구조" (B4)
 - [[agent-output-language-rule]] — 에이전트 출력 언어 규칙: 한글+영어만 허용, 중국어 문자 금지 (사용자 기본 지침, 2026-12-06)
 - [[mattermost-multi-session-login]] — Mattermost 한 계정의 동시 로그인(멀티 세션): 계정당 세션 수 제한 없음(기본 지원), 실체감상 지연은 Chrome 탭 슬리프·shared-origin gate 프록시 등 클라이언트/네트워크 원인 (Q&A, 2026-11-10)
+- [[gate-proxy-multisession-fix]] — gate 프록시(:1725) 멀티 세션 끊김 수정: 글로벌 version bump을 per-user(USER_VERSIONS)로 변경, 게스트 추가/제거가 전체 로그아웃 유발하지 않음 (수정, 2026-12-07)
 - [[ai-agent-dev-ollama]] — 올라마·오픈소스 LLM을 활용한 AI 에이전트 개발 입문 (서영배·김병규·임재봉, 위키북스 2026): 로컬 LLM(올라마+Qwen3 8B)·랭
 - [[ai-agent-engineering]] — 원서: Building Applications with AI Agents — Michael Albada 한국어판: 강민혁 옮김, 한빛미디어 2026-01-23 초판 / 3쇄 2026-07-03, ISBN 979-11-7579-013-1, 400p
 - [[ai-agent]] — AI 에이전트: LLM+도구+메모리(+오케스트레이션)의 자율 목적달성 시스템 — 4서 공통 정의(도구 활용·스스로 계획)
