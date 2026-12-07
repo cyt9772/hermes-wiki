@@ -29,6 +29,14 @@ gate 프록시(:1725)에서 다른 브라우저로 로그인하면 기존 창의
 - 동일 Chrome 프로필 2창 = 동일 쿠키 = 서버 입장에서는 세션 1개. "첫 창 끊김"은 서버 세션 종료가 아니라 **클라이언트 측 WebSocket 죽음** (백그라운드 탭 동결 → Memory Saver/배터리 최적화 → 복귀 시 재연결 실패, retry/cancel 표시)
 - 처방 (tablet): Memory Saver Off (구버전 Chrome은 chrome://settings/performance 에 메뉴 없음 → chrome://settings → 성능/Performance 섹션, 또는 chrome://flags/#pressure-tab-usage 로 직접 제어); Chrome 배터리 "제한 없음"; 검증용으로 한 창은 시크릿으로. **단, Memory Saver off 만으로 해결 안 되면 tablet OS 레벨 앱 관리(배터리 최적화/절전)가 주범 — 그 경우 게이트에 WS 로깅 추가해 종료 코드 캡처**
 
+## 환원 (2026-12-07, 사용자 요청)
+사용자가 "수정 전으로 돌려주세요" 요청 → per-user versioning 전체 제거, 원래 글로벌 version 킬스위치 동작으로 환원:
+- `USER_VERSIONS` dict, `load/save_user_versions()`, `user_versions.json`, login stamp, per-user session check 모두 삭제
+- `session_user()`: 원래 글로벌 `version != str(auth['version'])` 검사 복원
+- gate.py.peruser-20261207 에 패치 버전 보관 (나중에 재적용 시 참고)
+- 환원 후 gate.service active, /_gate/login 200 확인
+- wiki commit: c746109
+
 ## 관련
 - Mattermost 서버 자체는 멀티 세션 제한 없음 (concepts/mattermost-multi-session-login.md)
 - 상세 운영 노트: stock-dashboard-ops 스킬에 반영 완료
