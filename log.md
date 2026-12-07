@@ -587,3 +587,5 @@
 [2026-12-05] build | hybrid 검색 임베딩 모델 qwen3-embedding:0.6b → 8b (4096차원) 전환, 재색인 2372 청크/62초, 기본 모델 고정 + 문서 갱신
 
 [2026-12-05] build | hybrid 검색 GPU/CPU 분리: 색인=GPU 8b(62s/2374청크), 질의=CPU 8b(150ms, VRAM 9GB → LLM KV cache), GPU/CPU cos>=0.998 검증
+
+[2026-12-07] ingest | entities/matlab-functions-reference.md 신규 — MathWorks 공식 참조 목록(R2026a 한국어) 전체 추출: 고유 함수 2,951개 알파벳순 + 한줄 설명 + 문서 링크. web_extract로 referencelist.html 텍스트 추출(headless는 Akamai 봇 차단)
