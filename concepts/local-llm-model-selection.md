@@ -38,6 +38,12 @@ Hermes agent 연결은 **Qwen3.6-35B-A3B 우세**. 에이전트 벤치 격차가
 - 16GB GPU: Q4_K_M + `--cpu-moe` (experts를 RAM에)
 - Hermes 연결: OpenAI 호환 엔드포인트 (vLLM serve 또는 llama.cpp server)
 
+## 일반 유저 체감 차이 (Q&A 2026-12-07)
+
+- **채팅·일반 질의**: 거의 없음. 속도 동일(활성 3~4B MoE), 자연어 말투·요약은 오히려 Gemma 우세 항목 존재 (IFEval 84.6 vs 79.1)
+- **에이전트성 사용 (Hermes 등)**: 체감 확실 — 작업 성공률(SWE-bench 73.4 vs 17.4), 도구호출 유실(reasoning_content 함정), JSON 코드펜스 파단
+- 한글 체감을 극적으로 올리려면 base 선택보다 Keural Nova v1.2 (KoBEST 70.0) 등 한국어 특화 파인튜닝이 더 큰 차이
+
 ## 출처
 
 - Qwen 공식 블로그: https://qwen.ai/blog?id=qwen3.6-35b-a3b (2026-04-15)
