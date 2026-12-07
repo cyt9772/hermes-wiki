@@ -14,7 +14,7 @@
 | AI · AI/에이전트 | 41 |
 | Physics · 물리/의식 | 5 |
 | Literature · 문학 | 10 |
-| Queries · 질의정리 | 3 |
+| Queries · 질의정리 | 4 |
 
 ## Investing · 투자
 > 종목/섹터/거시 분석, 회계·재무, 행동경제학, 밸류에이션, 투자 논지, watchlist
@@ -720,6 +720,7 @@
 - [[wiki-search-vs-vector-db]] — Wiki 검색(인덱스+ripgrep+LLM 판단, 벡터DB 없음)과 FAISS/Chroma/Pinecone + 회사 FTS5·semantic hybrid 구조 비교: 설계·검색원리·규모·추적 가능성 차이
 - [[docker-wordpress-mysql-debug]] — Docker Desktop(Linux VM) + WordPress/MySQL 스택: 5단계 실패 체인(mount 권한·빈 env·심볼릭링크 File Sharing·잔존 파일·env 오타) 순차 진단과 정상 구동 검증 + Docker Desktop→네이티브 엔진 전환 후 재발 체인 (credsStore 잔여 / 줄연속 파편화 / 고착된 초기화 비밀번호 1045)과 재발 방지 3원칙
 - [[mattermost-ws-push-delay-diagnosis]] — Mattermost 채팅 "답변이 늦게 보임" 진단: 3구간(게이트웨이→API / 앱 WS 허브 / 브라우저 수신)을 증거로 분리 — 전송 즉시·WS 드롭 0건·posts DB 저장으로 서버 무결 증명, 다른 채널 대조로 수신측(브라우저 WebSocket 이벤트 드롭) 판정, 메모리 절약/확장 프로그램 점검과 재사용 체크리스트
+- [[matlab-help-usb-inventory]] — USB exfat 데이터 디스크의 MATLAB R2016a 문서 센터 전체 스냅샷(21GB, HTML 60,165, 제품 84개) 구조: docset.xml 제품 목록, matlab/ref 함수 레퍼런스, examples 4.4G, 한국어 TOC(helpfuncbycat_ko_KR.xml)와 오프라인 탐색 경로
 - [[asset-manager-book1]] — 투자자산운용사 1
 - [[asset-manager-book2]] — 투자자산운용사 2
 - [[asset-manager-book3]] — 투자자산운용사 3
