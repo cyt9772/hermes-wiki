@@ -2,13 +2,13 @@
 
 > Content catalog. Every page listed under its **domain** (with a one-line summary).
 > 태그·분류 규칙은 `SCHEMA.md` 참고. Read this first to find relevant pages.
-> Last updated: 2026-12-05 · Total pages: 660
+> Last updated: 2026-12-07 · Total pages: 661
 
 | 도메인 | 페이지 수 |
 |--------|---------|
 | Investing · 투자 | 186 |
 | Engineering · 공학 | 233 |
-| Programming · 프로그래밍 | 123 |
+| Programming · 프로그래밍 | 124 |
 | Language · 외국어(영어) | 43 |
 | Network · 네트워크 | 17 |
 | AI · AI/에이전트 | 41 |
@@ -418,7 +418,8 @@
 **도메인 태그 (registry 110개):**
 `android, arduino, arm, author, backtesting, bash, beaglebone, bitbake, book, bootloader, build-system, bus-architecture, comparison, compiler, concept, container, container-swarm, cross-development, cross-toolchain, data-analysis, data-communication, database, debugger, debug, debugging, deep-learning, derivatives, device-driver, device-tree, devops, docker, drivers, embedded, embedded-linux, exam, finance-engineering, firmware, flash, gnu-toolchain, gpio, gps, gui, hardware, i2c, image, immutable-infrastructure, intro, ipc, it-expert, kernel, kernel-programming, korea-kospi, kubernetes, led, linux, linux-kernel, linux-programming, memory, microservices, mips, modules, mp3, networking, network, nfc, object-oriented, openembedded, orchestration, os, pod, project, programming, programming-mindset, python, quant, quant-investing, quickstart, raspberry-pi, rootfs, sensor, serial, service, shell, shell-scripting, signals, smart-home, soc, software-quality, software-testing-process, sparc, spi, stock, strategy, syscalls, system-admin, system-management, task, tutorial, uml-oo-modeling, unix, us-stocks, usb, vagrant, version-control, web-server, windows-api, x-window, xml, zigbee, yocto`
 
-### 페이지 (122)
+### 페이지 (123)
+- [[gate-gateway-accounts]] — 게이트웨이(gate, 포트 1725) 계정 체계: admin/guest 구분, gate_auth.json, 게스트 추가 절차
 - [[algorithm-problem-solving-adv]] — 알고리즘 문제해결 중급과정 해설 — 심화 알고리즘 풀이 예제
 - [[algorithm-problem-solving-theory]] — 알고리즘 문제해결 — 이론 (OCR, 310쪽)
 - [[algorithms-basic]] — 알고리즘 기초 — 데이터구조·복잡도 입문 (OCR)
