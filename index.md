@@ -630,6 +630,7 @@
 ### 페이지 (41)
 - [[hybrid-search-index]] — hybrid 검색 인덱스: FTS5(bigram) + 의미검색(로컬 임베딩) + RRF, 완전 로컬 — 이 wiki 검색의 DB 진입점
 - [[agent-harness]] — 에이전트 하네스: 모델 바깥의 구조(에이전트·스킬·오케스트레이터·진화) — "병목은 능력이 아니라 구조" (B4)
+- [[agent-output-language-rule]] — 에이전트 출력 언어 규칙: 한글+영어만 허용, 중국어 문자 금지 (사용자 기본 지침, 2026-12-06)
 - [[ai-agent-dev-ollama]] — 올라마·오픈소스 LLM을 활용한 AI 에이전트 개발 입문 (서영배·김병규·임재봉, 위키북스 2026): 로컬 LLM(올라마+Qwen3 8B)·랭
 - [[ai-agent-engineering]] — 원서: Building Applications with AI Agents — Michael Albada 한국어판: 강민혁 옮김, 한빛미디어 2026-01-23 초판 / 3쇄 2026-07-03, ISBN 979-11-7579-013-1, 400p
 - [[ai-agent]] — AI 에이전트: LLM+도구+메모리(+오케스트레이션)의 자율 목적달성 시스템 — 4서 공통 정의(도구 활용·스스로 계획)
