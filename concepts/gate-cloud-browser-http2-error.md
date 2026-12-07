@@ -15,3 +15,5 @@
 - 로그: `/work/gate/logs/access.log`에서 `login-fail`/`login-ok` 확인 — 로그인 실패 이벤트가 없으면 계정이 아니라 브라우저 레이어 문제.
 
 **일반 원칙:** aiohttp 게이트(:1725)는 HTTP/1.1 평문 전용. 브라우저가 HTTPS로 격상 시도하며 나는 ERR_HTTP2_PROTOCOL_ERROR는 대개 "서버 다운"이 아니라 스킴 미스매치다. 먼저 사용자가 http:// 명시 접속을 하도록 하고, 그 다음에 서버 측을 의심한다.
+
+**로그인 차단 메커니즘 (gate.py):** `FAILED_LOGINS`는 **IP별** in-memory dict — 15분 내 5회 login-fail 시 그 IP 차단("로그인 시도가 너무 많습니다"). 계정 단위 차단은 없으며, 상태가 메모리에만 있으므로 `systemctl --user restart gate.service`가 모든 차단을 초기화한다. 2026-12-07 cgwun.lee 차단 의심 건: 로그상 login-fail 0회(전부 login-ok)였고, 재시작으로 차단 상태 해제함. 차단 의심 시 먼저 `grep -a 'login-fail' /work/gate/logs/access.log`로 IP·계정 확인 → 실제로 없으면 재시작+로그인 페이지 200 확인으로 종료.
