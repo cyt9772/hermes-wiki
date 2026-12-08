@@ -723,6 +723,7 @@
 - [[mattermost-ws-push-delay-diagnosis]] — Mattermost 채팅 "답변이 늦게 보임" 진단: 3구간(게이트웨이→API / 앱 WS 허브 / 브라우저 수신)을 증거로 분리 — 전송 즉시·WS 드롭 0건·posts DB 저장으로 서버 무결 증명, 다른 채널 대조로 수신측(브라우저 WebSocket 이벤트 드롭) 판정, 메모리 절약/확장 프로그램 점검과 재사용 체크리스트
 - [[matlab-help-usb-inventory]] — USB exfat 데이터 디스크의 MATLAB R2016a 문서 센터 전체 스냅샷(21GB, HTML 60,165, 제품 84개) 구조: docset.xml 제품 목록, matlab/ref 함수 레퍼런스, examples 4.4G, 한국어 TOC(helpfuncbycat_ko_KR.xml)와 오프라인 탐색 경로
 - [[matlab-engine-help-lookfor]] — MATLAB 호환 엔진(engine.py)에 `help 함수명`/`lookfor` 내장함수 구현: USB R2016a 문서에서 파싱한 도움말 DB(~1,440항목) JSON 임베드, @builtin 등록 패턴, COMMAND_WORDS 추가 필수, 검증된 실측 출력과 재사용 체크리스트
+- [[matlab-doc-categories-inventory]] — USB R2016a 문서 스냅샷 전체 카테고리 인벤토리: 84개 중 함수 레퍼런스 구조 동일(~28개, 66%+: matlab/dsp/control/rf/rfpcb/phased/comms/fixpoint/hdlcoder/simulink/gx/rptgen/physmod/controlsystem/measurement/antenna/tdf) + 구조 다른 제품(instrument/edlin/3d/vision/video/finance/econ 등) + 툴박스 문서 디렉토리 전체 지도
 - [[asset-manager-book1]] — 투자자산운용사 1
 - [[asset-manager-book2]] — 투자자산운용사 2
 - [[asset-manager-book3]] — 투자자산운용사 3
