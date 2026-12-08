@@ -14,7 +14,7 @@
 | AI · AI/에이전트 | 41 |
 | Physics · 물리/의식 | 5 |
 | Literature · 문학 | 10 |
-| Queries · 질의정리 | 5 |
+| Queries · 질의정리 | 6 |
 
 ## Investing · 투자
 > 종목/섹터/거시 분석, 회계·재무, 행동경제학, 밸류에이션, 투자 논지, watchlist
@@ -718,6 +718,7 @@
 
 ### 페이지 (5)
 
+- [matlab-engine-math-stage](queries/matlab-engine-math-stage.md) — MATLAB 엔진 1단계 수학 내장 92종 구현(특수함수·다항식·선형대수·보간·적분/최적화), scipy 1.18.1 도입, 검증 37/37 — 2026-12-08
 - [matlab-engine-numeric-builtins](queries/matlab-engine-numeric-builtins.md) — MATLAB 엔진 수치 함수 실행 구현 13종 (fft 계열·conv2/convn·filter·xcorr) — 2026-12-08
 - [matlab-engine-unimplemented-audit](queries/matlab-engine-unimplemented-audit.md) — referencelist 미구현 함수 감사: 1,552 중 224 구현, 1,328 미구현(831 문서 있음) — 2026-12-08
 - [[wiki-search-vs-vector-db]] — Wiki 검색(인덱스+ripgrep+LLM 판단, 벡터DB 없음)과 FAISS/Chroma/Pinecone + 회사 FTS5·semantic hybrid 구조 비교: 설계·검색원리·규모·추적 가능성 차이
