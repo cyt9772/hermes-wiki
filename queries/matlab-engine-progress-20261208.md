@@ -32,11 +32,25 @@
 ### Array Stage 2 (2 functions)
 - resize, combinations
 
+### Round 18 fixes (2026-12-08)
+- Root cause of `'list'/'str'/'float' object has no attribute 'size'`: display layer (`short_repr`/`value_lines`) not guarding raw python str/list values stored in cells/Tables
+  - `short_repr`: added str guard
+  - `value_lines`: skip `_varnames`/`_rownames` internal keys for Table display
+  - `_cellstr1`: fixed 3-D shape bug (now returns (1,n) cell)
+  - `_cat`: ragged char vcat now space-pads (MATLAB behavior)
+  - `_cell2struct1`: accepts 3-arg form (dim)
+- Removed broken duplicate `isa` registration (returned 0 always)
+- Added 14 math functions: neg, pow2, cbrt, signbit, logn, acosd, asind, atan2d, acot, acoth, acsc, acsch, asec, asech
+- Camel-case aliases for R2016b+ unavailable functions (informative errors)
+- BUILTINS: 659
+
 ## Current State
-- BUILTINS: 524 (grew from 493; +33 table family)
+- BUILTINS: 659
 - helpdb: 20,401 entries
 - test_engine.py: 376/376 checks passed
 - All regression tests: exit 0
+- CJK scan: clean (0 Chinese characters in engine.py/app.py)
+- Stage 2 remaining: calendarduration stub (by design), keyword/construct pages (parfor, functions, etc.)
 
 ## Pending
 - timetable/timeseries family (~10): timetable, timeseries, tscollection, array2timetable

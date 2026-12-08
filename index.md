@@ -14,7 +14,7 @@
 | AI · AI/에이전트 | 41 |
 | Physics · 물리/의식 | 5 |
 | Literature · 문학 | 10 |
-| Queries · 질의정리 | 6 |
+| Queries · 질의정리 | 7 |
 
 ## Investing · 투자
 > 종목/섹터/거시 분석, 회계·재무, 행동경제학, 밸류에이션, 투자 논지, watchlist
