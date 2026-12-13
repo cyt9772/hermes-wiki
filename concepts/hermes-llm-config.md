@@ -18,6 +18,16 @@
 - 보조 작업(제목 생성·압축·비전·임베딩)도 동일 프로바이더 규칙 적용
 - `auxiliary.compression.model: qwen4` (압축 요약에 동일 모델 사용)
 
+## KV 캐시 GPU 적재 방식 (2026-12-13, basalt 실측)
+- 실행 명령: `--kv int8 --max-context 131072 --max-running 4` (Qwen4-35B-A3B-NVFP4)
+- **저장 정밀도 int8**: fp16 대비 1/4 메모리. DeepSeek만 fp8, 그 외 기본 fp16
+- **elastic(탄력) 방식**: 시작 시 통째 할당 안 함. 대화 길어질수록 VRAM에 점진 적재. 시작 로그: `kv 0.1/6.1GiB cuda0 elastic slots=4 ceiling=524288`
+  - 현재 사용 0.1GiB / GPU 상한 6.1GiB / 4슬롯 합산 ceiling 524,288토큰
+- VRAM 예산제: 모델 가중치(~22.5GB) 로드 후 reserve 제외한 free VRAM + expert cache 하한까지 끌어와 KV 풀 확정
+- **3단계 계층**: GPU VRAM(6.1GiB) → 호스트 RAM conversation cache(유휴 대화 이동, 오래된 것부터) → 디스크(8,192토큰 이상 대화만). 재 활성화 시 역방향 적재
+- 캐시 재사용 효과: `/v1/status`의 cache_n=48,448 / prompt_n=556 — 직전 턴 캐시 적중이 TTFT <100ms의 비결
+- prefill 실측: 5,750 tok/s (0.174ms/토큰, 신규 토큰 기준)
+
 ## 성능 실측 (2026-12-13, basalt 8080 스트리밍 벤치마크)
 측정 방법: SSE 스트리밍 청크 타이밍 (TTFT = 첫 content 청크까지, decode = usage.completion_tokens ÷ 생성시간). 3회 시도 중앙값.
 - **TTFT**: 97~132ms (짧은 프롬프트 ~63 tok), 긴 프롬프트(3,599 tok)도 ~100~300ms → prefill이 매우 빠름 (KV 캐시 히트 시 더 낮음)
