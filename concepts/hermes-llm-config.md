@@ -20,6 +20,8 @@
 
 ## KV 캐시 GPU 적재 방식 (2026-12-13, basalt 실측)
 - 실행 명령: `--kv int8 --max-context 131072 --max-running 4` (Qwen4-35B-A3B-NVFP4)
+- **6.1GiB는 실적재가 아니라 상한**: `0.1/6.1GiB` = 현재 백잉 0.1GiB / 상한 6.1GiB. 상한은 "free VRAM − reserve + expert cache에서 floor까지 끌어올 분"의 1회 계산값이며 슬롯 컨텍스트 합이 아님(running.md). 대화 증가에 따라 조 increment로 증가, 상한 도달 시 요청 거부
+- 시작 로그: `placed cuda0 19.1GiB` + `loaded 19.6GiB (cuda0=19.1, ram=0.5)` — 모델 가중치는 실적재, KV는 elastic按需
 - **저장 정밀도 int8**: fp16 대비 1/4 메모리. DeepSeek만 fp8, 그 외 기본 fp16
 - **elastic(탄력) 방식**: 시작 시 통째 할당 안 함. 대화 길어질수록 VRAM에 점진 적재. 시작 로그: `kv 0.1/6.1GiB cuda0 elastic slots=4 ceiling=524288`
   - 현재 사용 0.1GiB / GPU 상한 6.1GiB / 4슬롯 합산 ceiling 524,288토큰
