@@ -18,6 +18,13 @@
 - 보조 작업(제목 생성·압축·비전·임베딩)도 동일 프로바이더 규칙 적용
 - `auxiliary.compression.model: qwen4` (압축 요약에 동일 모델 사용)
 
+## 임베딩 모델 VRAM 비교 (2026-12-13)
+- qwen3-embedding:8b 실측: 디스크 4.7GB(Q4_K_M) → 로드 시 VRAM 7,875MiB(가중치 ~4.0GB + 40K ctx 버퍼). 유휴 시 자동 언로드(keep-alive 9분), 요청 시 즉시 재로드 (GPU 22.6→31.0GB 관찰)
+- 설치 모델 비교: 8b(7.6B/Q4/40K ctx/4096d) > 0.6b(596M/Q8/639MB/32K/1024d) > bge-m3(567M/F16/1.2GB/8K/1024d) > nomic-embed-text(137M/F16/274MB/2K/768d)
+- 8B급 = MTEB 최상위 품질 대가 가장 큰 크기. 대안: 0.6b는 VRAM ~7GB 절감 가능(품질 A/B 필요), bge-m3는 8K ctx 제한
+- 연동 주의: 임베딩 상주 시 basalt KV elastic 상한(남은 VRAM 기준)이 줄어듦
+- A/B 검증 방법: build_index.py의 EMBED_MODEL 환경변수로 모델 교체 후 검색 품질 비교
+
 ## KV 캐시 GPU 적재 방식 (2026-12-13, basalt 실측)
 - 실행 명령: `--kv int8 --max-context 131072 --max-running 4` (Qwen4-35B-A3B-NVFP4)
 - **6.1GiB는 실적재가 아니라 상한**: `0.1/6.1GiB` = 현재 백잉 0.1GiB / 상한 6.1GiB. 상한은 "free VRAM − reserve + expert cache에서 floor까지 끌어올 분"의 1회 계산값이며 슬롯 컨텍스트 합이 아님(running.md). 대화 증가에 따라 조 increment로 증가, 상한 도달 시 요청 거부
