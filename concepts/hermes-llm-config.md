@@ -18,6 +18,12 @@
 - 보조 작업(제목 생성·압축·비전·임베딩)도 동일 프로바이더 규칙 적용
 - `auxiliary.compression.model: qwen4` (압축 요약에 동일 모델 사용)
 
+## 출력 언어 정책 및 자동 차단 (2026-12-13)
+- 사용자 규칙: 모든 답변은 **한글+영문+숫자+일반 한자만** 허용. 중국어 간체/번체 문자 유출 금지 (사용자가 수차례 지적: 体系, 此时, 精确, 这是, 本身的 등)
+- 근본 원인: 모델(qwen4)이 간헐적으로 중국어 문자를 섞어 출력. 프롬프트 규칙만으로는 불완전.
+- 조치: Hermes 플러그인 `~/.hermes/plugins/cjk-output-policy/` 설치 및 활성화 — `transform_llm_output` 훅으로 최종 답변에서 한자 허용목록(`hanja_allowlist.txt`)에 없는 CJK 표의문 문자를 제거. 차단 내역은 `~/.hermes/logs/cjk_policy_stripped.log`에 기록
+- 검증: "Hermes本身的임베딩 설정은 없음" → "Hermes임베딩 설정은 없음" 등 단위 테스트 통과. 플러그인은 다음 세션부터 게이트웨이에 적용됨
+
 ## 기타 로컬 모델 스택
 - Ollama (11434 포트)에도 `qwen4:35b-a3b` (GGUF Q4_K_M), `qwen3-embedding:8b` 등 존재 — Hermes의 주 프로바이더는 아님 (Hermes는 8080/basalt 경유)
 - STT: 활성화됨 (local whisper 자동 감지 설정)
