@@ -1,0 +1,26 @@
+# Hermes LLM 설정 (2026-12-13 기준 실측)
+
+이 호스트에서 Hermes Agent가 사용하는 LLM 구성을 실측으로 정리한 페이지.
+
+## 경로
+- 설정: `~/.hermes/config.yaml` (settings 전용), `~/.hermes/.env` (API 키/시크릿 전용)
+- 수정 방법: 수동 편집 금지, `hermes config set KEY VAL` 사용
+
+## 모델/프로바이더
+- `model.default: qwen4`, `model.provider: "custom"`, `base_url: http://127.0.0.1:8080/v1`
+- 8080 포트 = **basalt v0.7.3** 로컬 추론 서버 (`/work/basalt/basalt-v0.7.3-linux-x64/`)
+  - 엔진 모델: `Qwen4-35B-A3B-NVFP4.basalt`, kv int8, max-context 131072, GPU 0
+  - `/v1/models` 응답: model id `qwen4`, context_length 131072, reasoning efforts 지원
+- GPU: NVIDIA RTX 5090 (32GB), basalt 프로세스 사용량 ~20GB
+
+## 컨텍스트/압축
+- 컨텍스트 압축: 활성화, 임계값 0.50 / 55,000 토큰, target_ratio 0.20, protect_last_n 20
+- 보조 작업(제목 생성·압축·비전·임베딩)도 동일 프로바이더 규칙 적용
+- `auxiliary.compression.model: qwen4` (압축 요약에 동일 모델 사용)
+
+## 기타 로컬 모델 스택
+- Ollama (11434 포트)에도 `qwen4:35b-a3b` (GGUF Q4_K_M), `qwen3-embedding:8b` 등 존재 — Hermes의 주 프로바이더는 아님 (Hermes는 8080/basalt 경유)
+- STT: 활성화됨 (local whisper 자동 감지 설정)
+
+## 관련
+- [[local-llm-model-selection]]
