@@ -27,6 +27,7 @@
 - **3단계 계층**: GPU VRAM(6.1GiB) → 호스트 RAM conversation cache(유휴 대화 이동, 오래된 것부터) → 디스크(8,192토큰 이상 대화만). 재 활성화 시 역방향 적재
 - 캐시 재사용 효과: `/v1/status`의 cache_n=48,448 / prompt_n=556 — 직전 턴 캐시 적중이 TTFT <100ms의 비결
 - prefill 실측: 5,750 tok/s (0.174ms/토큰, 신규 토큰 기준)
+- 스펙큘레이티브 디코딩 가동 확인: draft 136개 중 98개 수용(수용률 72%) → decode 821 tok/s의 핵심
 
 ## 성능 실측 (2026-12-13, basalt 8080 스트리밍 벤치마크)
 측정 방법: SSE 스트리밍 청크 타이밍 (TTFT = 첫 content 청크까지, decode = usage.completion_tokens ÷ 생성시간). 3회 시도 중앙값.
