@@ -22,5 +22,11 @@
 - Ollama (11434 포트)에도 `qwen4:35b-a3b` (GGUF Q4_K_M), `qwen3-embedding:8b` 등 존재 — Hermes의 주 프로바이더는 아님 (Hermes는 8080/basalt 경유)
 - STT: 활성화됨 (local whisper 자동 감지 설정)
 
+## 임베딩 서비스 (2026-12-13 실측)
+- 서빙: Ollama(11434)의 `qwen3-embedding:8b` — 7.6B, Q4_K_M, **차원 4096**, 컨텍스트 40,960
+- `llama-server --embedding` 워커 프로세스로 동작, CPU 27%/GPU 73% 하이브리드, keep-alive 기본 ~9분
+- 소비처: `/work/wiki/search/build_index.py` + `query.py` — 위키 하이브리드 검색(FTS5+의미검색 RRF), 모델은 `EMBED_MODEL` env로 오버라이드 가능
+- Hermes config에는 임베딩 명시 설정 없음 (메인 LLM은 basalt 8080, 임베딩만 Ollama 전담의 이원 구조)
+
 ## 관련
 - [[local-llm-model-selection]]
