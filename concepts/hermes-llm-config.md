@@ -47,6 +47,14 @@
 - GPU 사용량: basalt 22.5GB + Ollama(임베딩 등) 8.7GB = 31.3/32.6GB, GPU 사용률 100% (측정 중)
 - 해석: 35B MoE(활성 ~3B) + NVFP4 양자화 + RTX 5090 조합으로 인터랙티브 사용에 충분한 수준. MoE 특성상 활성 파라미터가 적어 디코드가 빠름.
 
+## Vision (이미지 입력) 활성화 (2026-12-14)
+- 증상: Cline에서 이미지 전송 시 `this server was started without image input (--vision)` 거부
+- 원인: basalt serve는 vision 기본 off. 문서상 `--vision dynamic` 필요 (인코더가 expert-cache 슬롯을 빌려 쓰므로 상주 VRAM 없음)
+- 조치: `basalt_config.json` 모델 entry에 `"vision": "dynamic"` 추가 후 재시작(kill 시 supervisor relaunch 확인)
+- 검증: `/v1/models`에 `input_modalities: ["text","image"]` 표시, 64×64 빨간 PNG 테스트 → "빨강" 정상 응답
+- 제한: 이미지 최소 64px ~ 최대 16.7MP(16,384 머지토큰). 동영상은 별도 `--video-max-tokens`
+- Cline 연동 시 주의: Ollama(11434)에는 vision 모델 없음 — 이미지 쓰려면 Basalt(8080/v1, OpenAI Compatible, model `qwen4`)로 연결
+
 ## 출력 언어 정책 및 자동 차단 (2026-12-13)
 - 사용자 규칙: 모든 답변은 **한글+영문+숫자+일반 한자만** 허용. 중국어 간체/번체 문자 유출 금지 (사용자가 수차례 지적: 体系, 此时, 精确, 这是, 本身的 등)
 - 근본 원인: 모델(qwen4)이 간헐적으로 중국어 문자를 섞어 출력. 프롬프트 규칙만으로는 불완전.
