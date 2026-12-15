@@ -607,3 +607,5 @@
 [2026-12-15] query | queries/hermes-compression-blocked-ineffective.md — "compression blocked (ineffective)" 경고 진단: threshold_tokens 55000 절대값 트리거 + anti-thrash breaker(ineffective strike 2회) 차단, 300초 프로브 회복(20:05:07 KST), 해결 /new·/compress. state.db·config.yaml·소스 3중 근거
 
 [2026-12-15] query | queries/hermes-compression-blocked-ineffective.md 후속 — 왜 ~140K가 아니라 55K에서 트리거인가: compression.threshold_tokens 55000 절대 cap(11/18 백업부터 존재, 기본값 256,000) = min(ratio, cap) 구조. 비율 기준은 ~183K(0.7)/~197K(512K 미만 0.75 플로어)/~147K(출력예약 차감 시). Fix: hermes config set compression.threshold_tokens 256000 또는 null
+
+[2026-12-15] query | queries/hermes-compression-blocked-ineffective.md fix 적용 — compression.threshold_tokens 55000 -> 256000 (hermes config set, 사용자 승인). effective 트리거 = min(비율 ~147-197K, 256K)로 상향

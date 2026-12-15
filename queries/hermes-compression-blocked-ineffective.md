@@ -36,6 +36,7 @@ confidence: high
 - 비율 기준 참고값: 262,144 × 0.7 = 183,500. 여기에 512K 미만 창의 raise-only 0.75 플로어가 적용(`_effective_threshold_percent`, `_SMALL_CTX_WINDOW_LIMIT=512_000`, `_SMALL_CTX_THRESHOLD_PERCENT=0.75`) → 196,608. 출력 예약(max_tokens)이 차감되면 더 낮아짐 — 예: (262,144−65,536) × 0.75 = 147,456 ≈ 사용자 예상 "대략 140K+". 어느 쪽이든 55K보다 훨씬 큼.
 - `MINIMUM_CONTEXT_LENGTH = 64,000` 플로어는 이 케이스와 무관(계산값이 항상 더 큼).
 - Fix: `hermes config set compression.threshold_tokens 256000`(기본값 복원) 또는 null(ratio-only — config 주석: "Set null to restore ratio-only behavior") → 비율 트리거(~147~197K)가 실질 적용됨.
+- **Fix 적용 완료(2026-12-15, 사용자 승인)**: `hermes config set compression.threshold_tokens 256000` 실행 — `hermes config get` 재확인 = 256000, config.yaml 690행 반영(`threshold: 0.7`은 유지). 이제 effective 트리거 = min(비율 기반 ~147~197K, cap 256,000) → 비율 쪽이 우선. 게이트웨이는 매 턴 compressor를 재구성하므로 다음 턴부터 반영. 세션 strike 카운터(2)는 유지되지만 새 트리거(~147K+)까지 여유가 충분히 커서 경고 재발 가능성 낮음.
 
 ## 해결 옵션
 | 옵션 | 효과 | 비고 |
