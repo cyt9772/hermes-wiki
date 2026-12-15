@@ -591,3 +591,5 @@
 [2026-12-07] ingest | entities/matlab-functions-reference.md 신규 — MathWorks 공식 참조 목록(R2026a 한국어) 전체 추출: 고유 함수 2,951개 알파벳순 + 한줄 설명 + 문서 링크. web_extract로 referencelist.html 텍스트 추출(headless는 Akamai 봇 차단)
 
 [2026-12-15] query | queries/hermes-light-theme-switch.md 신규 — Hermes 라이트 테마 Q&A: 내장 라이트 테마(daylight·warm-lightmode) 비교 후 display.skin=daylight 적용, hermes skin/config 명령 요약, 배경색 미강제 pitfall, daylight-custom banner_dim #FFFFFF→#475569 수정
+
+[2026-12-15] fix | queries/hermes-light-theme-switch.md 후속 갱신 — 내장 daylight의 배경 미강제로 "배경 변화 없음" 재보고 확인, hermes skin set background "#F8FAFC"로 daylight-custom 전환·라이트 배경 강제 적용, 31개 색상 키 라이트 모드 감사 통과

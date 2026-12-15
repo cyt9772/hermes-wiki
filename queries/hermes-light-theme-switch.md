@@ -35,7 +35,9 @@ confidence: high
 
 ## 주의사항 (pitfall)
 1. **내장 라이트 테마는 `background`를 강제하지 않음** — 터미널 자체 배경이 밝아야 잘 보임.
-   터미널이 다크면 글자가 묻힘. 이 경우 `background`(예: `#F8FAFC`)까지 지정한 커스텀 스킨 필요.
+   터미널이 다크면 글자가 묻힘. → 실측: `daylight` 적용 후에도 배경 변화 없음 확인(사용자 보고).
+   해결: `hermes skin set background "#F8FAFC"` — 사용자 스킨(`daylight-custom`)으로 전환되며
+   배경색이 YAML에 기록됨, 전 surface에 라이트 배경 적용.
 2. **사용자 스킨 `daylight-custom`의 결함 수정**: `banner_dim: '#FFFFFF'`(흰색)이 라벨
    보조 텍스트를 라이트 배경에서 invisible로 만듦 → `#475569`(슬레이트 그레이, 내장
    daylight 값과 동일)로 패치.
@@ -43,6 +45,17 @@ confidence: high
 4. 색상 키는 선택적(semantic): `ui_tool`은 도구 마커(`●`)만, `ui_accent`는 헤딩·링크·셰브론까지 공유.
    한 요소만 바꾸려면 요소 전용 키를 설정.
 5. hex는 `#rrggbb`만 보장 (`#rgb`, `rgb()`, 이름 지정 색상 불가).
+
+## 후속 작업 (같은 날)
+- `display.skin = daylight` 적용 후 사용자 보고: "배경 변화 없음" — 내장 `daylight`가
+  `background` 키를 설정하지 않아 터미널 기본(다크) 배경이 그대로 유지된 것이 원인.
+- `hermes skin set background "#F8FAFC"` 실행 결과:
+  - `display.skin`이 `daylight-custom`(user)으로 전환
+  - `~/.hermes/skins/daylight-custom.yaml`에 `background: '#F8FAFC'` 기록 (기존
+    `banner_dim: '#475569'` 수정분은 유지됨), 게이트웨이 워처가 ~1초 내 재페인팅
+  - 팔레트 감사: 31개 색상 키 중 텍스트류 키 모두 라이트 배경(#F8FAFC, 휘도 0.98)에서
+    읽기 좋은 어두운 값 — 라이트/다크 모드 전환 시 유실될 색상 없음
+- 되돌리기: `hermes config set display.skin daylight` (배경 미강제 내장) 또는 `default`.
 
 ## 관련
 - [[hermes-llm-config]] — 같은 호스트의 Hermes 설정 실측 (config.yaml 경로·수정 규칙)
