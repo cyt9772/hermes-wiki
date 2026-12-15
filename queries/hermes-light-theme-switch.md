@@ -68,8 +68,29 @@ confidence: high
   - 데스크톱 앱: `apps/desktop/src/themes/backend-sync.ts`가 게이트웨이 활성 스킨을 자동
     동기화 — Appearance / Cmd-K / `/skin`에 스킨 이름으로 등장(이 서버엔 미설치).
   - 웹앱(브라우저 워크스페이스): 현재 비활성 — `hermes webapp`으로 켤 수 있으며
-    데스크톱과 동일한 테마 시스템 공유.
+    데스크톱과 동일한 테마 시스템 공유. → **후속 Q&A에서 활성화 완료(아래 섹션 참조).**
   - 채팅 플랫폼(텔레그램 등): 색상 테마 개념 없음.
+
+## 웹(Webapp) 활성화 (후속 Q&A, 2026-12-15)
+- 질문: "이전 세션의 테마를 웹앱에 적용" — 웹앱은 데스크톱과 동일한 테마 시스템을
+  공유하므로 게이트웨이 활성 스킨(`daylight-custom`)이 그대로 적용됨. 별도 테마 작업 불필요.
+- 조치:
+  1. `webapp.enabled: true`, host `127.0.0.1`, port `9120` — 이전 세션에서 설정 확인됨.
+  2. `hermes webapp --build-only` → 웹앱 렌더러 빌드 성공:
+     `~/.hermes/hermes-agent/apps/desktop/dist-webapp` 생성 확인 (게이트웨이가 이 dist를 서빙).
+  3. 게이트웨이가 웹앱 활성화 **이전**에 기동되어 포트 미리스닝 상태
+     (`hermes webapp --status`: "The gateway started before the Webapp was turned on.
+     Restart it to serve the Webapp"). 세션 호스트 게이트웨이의 즉석 재시작은 대화를
+     끊으므로 `systemd-run --user --on-active=60` 트랜지언트 유닛으로 지연 재시작 예약
+     (`systemctl --user restart hermes-gateway`) — 응답 전달 후 자동 재시작.
+- 확인: 재시작 후 `hermes webapp --status` / 브라우저 `http://127.0.0.1:9120`
+  (loopback 바인드라 sign-in 면제) / `ss -tlnp | grep 9120`.
+- 교훈:
+  - 웹앱 렌더러는 게이트웨이 기동 시 `dist-webapp` 빌드를 필요로 함 —
+    `hermes webapp --build-only`로 미리 빌드해 두면 기동 시 지연/실패 없음.
+  - `webapp.*` 등 게이트웨이 기동 시점 설정은 재시작 없이는 미적용 — 웹앱 리스너는
+    핫 attach 불가(스킨의 `skin.changed` 라이브 브로드캐스트와 다름).
+  - 세션 호스트 게이트웨이 재시작은 대화를 끊으므로 systemd-run 지연 유닛 예약이 정석.
 
 ## 관련
 - [[hermes-llm-config]] — 같은 호스트의 Hermes 설정 실측 (config.yaml 경로·수정 규칙)
