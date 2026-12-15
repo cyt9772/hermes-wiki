@@ -599,3 +599,5 @@
 [2026-12-15] query | queries/hermes-light-theme-switch.md 웹앱 활성화 섹션 추가 — webapp.enabled=true·포트 9120 확인, hermes webapp --build-only로 dist-webapp 빌드 성공, 게이트웨이가 웹앱 활성화 전에 기동되어 systemd-run --user --on-active=60 지연 재시작 예약(세션 호스트 게이트웨이 즉석 재시작 방지), loopback 바인드라 sign-in 면제
 
 [2026-12-15] update | concepts/hermes-llm-config.md — Reasoning effort 섹션 추가: agent.reasoning_effort high→medium 변경(토큰 소모 절감), 우선순위(세션 pin > 모델별 override > 전역), 플랫폼 세션 턴별 fresh 로드, thinking 토큰 집계 실측(~31K), CLI unrecognized-key 경고 오탐 pitfall
+
+[2026-12-15] query | queries/mattermost-bot-retirement.md — Mattermost dev-bot·english-bot 봇 삭제 운영: 게이트웨이 프로파일 선행 이동(멀티플렉스 unserved 감지) → DB soft-delete(bots/users/sessions/channelmembers/teammembers/useraccesstokens) → DM 채널 아카이브 → 앱 재시작 검증(봇 목록 6→4), hermes·book-bot 대체
