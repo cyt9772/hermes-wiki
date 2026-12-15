@@ -603,3 +603,5 @@
 [2026-12-15] query | queries/mattermost-bot-retirement.md — Mattermost dev-bot·english-bot 봇 삭제 운영: 게이트웨이 프로파일 선행 이동(멀티플렉스 unserved 감지) → DB soft-delete(bots/users/sessions/channelmembers/teammembers/useraccesstokens) → DM 채널 아카이브 → 앱 재시작 검증(봇 목록 6→4), hermes·book-bot 대체
 
 [2026-12-15] source | raw/mattermost/dev-bot-posts.md, raw/mattermost/english-bot-posts.md — 은퇴한 dev-bot·english-bot 봇 게시글 원문 아카이브(1,650+415건, 삭제 전 DB posts 테이블에서 추출, 채널·월별 시간순). queries/mattermost-bot-retirement.md에 아카이브 섹션 추가, index.md 페이지 카운트 교정(Literature 10, Queries 51)
+
+[2026-12-15] query | queries/hermes-compression-blocked-ineffective.md — "compression blocked (ineffective)" 경고 진단: threshold_tokens 55000 절대값 트리거 + anti-thrash breaker(ineffective strike 2회) 차단, 300초 프로브 회복(20:05:07 KST), 해결 /new·/compress. state.db·config.yaml·소스 3중 근거

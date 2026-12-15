@@ -1,0 +1,48 @@
+---
+title: Hermes "compression blocked (ineffective)" 경고 진단 — anti-thrash breaker
+created: 2026-12-15
+updated: 2026-12-15
+type: query
+tags: [agent-harness, hermes, system-admin, concept]
+sources: []
+confidence: high
+---
+
+# Hermes "compression blocked (ineffective)" 경고 진단
+
+> 2026-12-15 Mattermost DM에서 발생한 경고의 원인 체인을 소스·설정·DB 3중 근거로 확정. 경고 원문: "⚠ Context is over the compression threshold (~62,463 tokens >= 55,000) but compression is currently blocked (ineffective). The model may stop responding. Run /new to start a fresh session or /compress to retry immediately."
+
+## 인과 체인 (5단계)
+1. **임계초과**: 세션 컨텍스트 ~62,463 tokens ≥ 55,000. 임계값은 `config.yaml`의 `compression.threshold_tokens: 55000` — 절대값 설정이 비율(`threshold: 0.7`)보다 우선 적용됨(`context_compressor.py`의 `threshold_tokens` setter). 모델 창이 131K(provider 고지)라도 55K에서 트리거.
+2. **압축 필요 판정**: `should_compress_info()`가 `(True, None)` 반환 — 자동 compaction 실행 대상.
+3. **breaker 차단**: `_compression_block_reason()`이 `"ineffective"` 반환. `_tripped()`는 `compression_ineffective_count >= 2`일 때 true. anti-thrash 가드: 압축 시도가 2회 이상 "비효과"로 확인되면 무한 압축 루프를 막기 위해 자동 압축을 차단.
+4. **strike 누적 원인**: "ineffective"는 프로바이더 확인 기준 — 압축 실행 후에도 컨텍스트가 임계값 아래로 충분히 줄지 않은 경우. 이 세션은 본문 대부분이 보호 영역(protect_first_n: 3 + protect_last_n: 20 메시지는 요약에서 제외)에 있어서 중간 압축으로 줄일 분량이 임계값보다 적었음. 무거운 도구 출력이 많은 세션에서 반복 발생.
+5. **경고 송출**: `CONTEXT_OVERFLOW_BLOCKED_WARNING_TEMPLATE`는 FAILURE-class 경고 — 설계상 DM에는 항상 전달(공유 채널은 `gateway/run_status_filter.py`가 드롭, #101003). "세션이 프로바이더 하드 리미트까지 계속 커지다 죽을 수 있다"는 경고이므로 운영자가 대응할 수 있게 DM 유지.
+
+## 근거 (2026-12-15 20:01 KST 실측)
+- `~/.hermes/state.db` sessions 행 `20261215_195448_effaf306`: `compression_ineffective_count = 2`, `compression_recovery_deadline = 20:05:07 KST`
+- `config.yaml` compression 섹션: `threshold_tokens: 55000`, `protect_first_n: 3`, `protect_last_n: 20`, `target_ratio: 0.20`, `max_attempts: 3`
+- 소스: `agent/conversation_compression.py`(경고 템플릿), `agent/context_compressor.py`(`_tripped()`, `_compression_block_reason()`, `_ANTI_THRASH_RECOVERY_SECONDS = 300`)
+- 전조: 같은 날 10:57 게이트웨이가 다른 세션(`local-a0468405...`)을 "compression exhaustion" 후 auto-reset한 기록 — 동일 패턴의 이전 사례
+
+## 회복 메커니즘
+- 차단 후 **300초(5분)** 경과 시 프로브 1회 허용 — strike 카운트가 1로 떨어져 재시도. 프로브가 다시 ineffective면 즉시 2로 재트립(재차 5분 차단).
+- 기한은 세션 행에 wall-clock으로 영속화(`compression_recovery_deadline`) — 게이트웨이가 매 턴 compressor를 재구성해도 동일 창 유지(#100185).
+
+## 해결 옵션
+| 옵션 | 효과 | 비고 |
+|---|---|---|
+| `/new` | 새 세션 시작 — 권장 | memory·스킬·wiki는 파일로 유지되므로 컨텍스트만 리셋. 당 일 작업은 커밋 완료 |
+| `/compress` | 강제 재시도(force=True가 쿨다운 먼저 클리어) | 구조적으로 압축 분량이 없으면 다시 ineffective 판정 가능 |
+| 방치 | 20:05 이후 자동 프로브 | ineffective 반복 시 경고 재출력 |
+
+## 재사용 체크리스트 (같은 경고 진단)
+1. `sqlite3 ~/.hermes/state.db "select id, compression_ineffective_count, datetime(compression_recovery_deadline,'unixepoch','+9 hours') from sessions where id='<session>';"` — strike 수·프로브 기한 확인
+2. `config.yaml`의 `compression.threshold_tokens`(절대값)와 `threshold`(비율) 중 어느 것이 effective인지 확인
+3. strike ≥ 2 → breaker tripped 확정. 보호 영역(protect_first_n/last_n)의 본문 크기가 임계값에 가까운지 추정 — 무거운 도구 출력 세션이면 정상
+4. 해결: `/new`(권장) 또는 `/compress`. 설정 조정은 `hermes config set` 사용(수동 편집 금지 — hermes-agent 스킬 hard invariant)
+
+## 관련 페이지
+- [[hermes-v1-update-ui]] — Hermes 버전·서피스 구분 (같은 Hermes 운영 클러스터)
+- [[hermes-light-theme-switch]] — Hermes 테마 전환 운영 기록
+- [[mattermost-bot-retirement]] — 경고가 나온 세션에서 수행된 봇 삭제 작업
