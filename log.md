@@ -589,3 +589,5 @@
 [2026-12-05] build | hybrid 검색 GPU/CPU 분리: 색인=GPU 8b(62s/2374청크), 질의=CPU 8b(150ms, VRAM 9GB → LLM KV cache), GPU/CPU cos>=0.998 검증
 
 [2026-12-07] ingest | entities/matlab-functions-reference.md 신규 — MathWorks 공식 참조 목록(R2026a 한국어) 전체 추출: 고유 함수 2,951개 알파벳순 + 한줄 설명 + 문서 링크. web_extract로 referencelist.html 텍스트 추출(headless는 Akamai 봇 차단)
+
+[2026-12-15] query | queries/hermes-light-theme-switch.md 신규 — Hermes 라이트 테마 Q&A: 내장 라이트 테마(daylight·warm-lightmode) 비교 후 display.skin=daylight 적용, hermes skin/config 명령 요약, 배경색 미강제 pitfall, daylight-custom banner_dim #FFFFFF→#475569 수정

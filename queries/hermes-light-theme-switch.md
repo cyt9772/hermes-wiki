@@ -1,0 +1,49 @@
+---
+title: Hermes 라이트 테마 전환과 스킨(skin) 관리
+created: 2026-12-15
+updated: 2026-12-15
+type: query
+tags: [linux, system-admin, shell]
+confidence: high
+---
+
+# Hermes 라이트 테마 전환과 스킨(skin) 관리
+
+> 2026-12-15 Q&A 기록. "Hermes 테마를 라이트 모드로 바꿀 수 있나? 테마 추천" 질문에서
+> 출발해 내장 라이트 테마 비교 → `daylight` 적용 → 기존 커스텀 스킨 결함 수정까지 실측한 기록.
+
+## 질문
+- Hermes를 라이트 모드(밝은 배경 + 어두운 글씨)로 변경할 수 있는가?
+- 추천 테마는 무엇인가?
+
+## 결론
+- **가능.** 내장 라이트 테마 2개 확인:
+  - `daylight` — 쿨블루 강조(`#2563EB`) + 어두운 텍스트. 깔끔한 고대비, 가독성 최상 → **선택됨**
+  - `warm-lightmode` — 웜 톤(sepia) 갈색/금색 텍스트(`#8B4513` 계열). 종이책 느낌
+- 당시 테마는 `poseidon`(딥블루 다크) → `hermes config set display.skin daylight`로 전환 적용,
+  `hermes config get display.skin`으로 `daylight` 확인.
+
+## 사용 명령어 요약
+| 작업 | 명령 |
+|---|---|
+| 테마 목록 | `hermes skin list` |
+| 테마 적용 | `hermes config set display.skin <name>` (게이트웨이 워처가 ~1초 내 전 surfaces 재페인팅) |
+| 현재 테마 확인 | `hermes config get display.skin` |
+| 활성 스킨의 색상 1개만 수정 | `hermes skin set <key> <hex>` (예: `hermes skin set ui_tool "#00FFFF"`) |
+| 되돌리기 | `hermes config set display.skin default` (또는 `/skin default`) |
+| 커스텀 스킨 | `~/.hermes/skins/<name>.yaml`에 작성 (스키마: hermes-agent skill `references/themes.md`) |
+
+## 주의사항 (pitfall)
+1. **내장 라이트 테마는 `background`를 강제하지 않음** — 터미널 자체 배경이 밝아야 잘 보임.
+   터미널이 다크면 글자가 묻힘. 이 경우 `background`(예: `#F8FAFC`)까지 지정한 커스텀 스킨 필요.
+2. **사용자 스킨 `daylight-custom`의 결함 수정**: `banner_dim: '#FFFFFF'`(흰색)이 라벨
+   보조 텍스트를 라이트 배경에서 invisible로 만듦 → `#475569`(슬레이트 그레이, 내장
+   daylight 값과 동일)로 패치.
+3. `config.yaml` 수동 편집 금지 — 항상 `hermes config set` 사용 (들여쓰기 손상 시 게이트웨이 깨짐).
+4. 색상 키는 선택적(semantic): `ui_tool`은 도구 마커(`●`)만, `ui_accent`는 헤딩·링크·셰브론까지 공유.
+   한 요소만 바꾸려면 요소 전용 키를 설정.
+5. hex는 `#rrggbb`만 보장 (`#rgb`, `rgb()`, 이름 지정 색상 불가).
+
+## 관련
+- [[hermes-llm-config]] — 같은 호스트의 Hermes 설정 실측 (config.yaml 경로·수정 규칙)
+- [[agent-harness]] — 스킨/테마는 에이전트 하네스 UI 레이어의 일부
