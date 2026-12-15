@@ -2,12 +2,12 @@
 
 > Content catalog. Every page listed under its **domain** (with a one-line summary).
 > 태그·분류 규칙은 `SCHEMA.md` 참고. Read this first to find relevant pages.
-> Last updated: 2026-12-15 · Total pages: 663
+> Last updated: 2026-12-15 · Total pages: 664
 
 | 도메인 | 페이지 수 |
 |--------|---------|
 | Investing · 투자 | 186 |
-| Engineering · 공학 | 233 |
+| Engineering · 공학 | 234 |
 | Programming · 프로그래밍 | 125 |
 | Language · 외국어(영어) | 43 |
 | Network · 네트워크 | 17 |
@@ -176,7 +176,7 @@
 **도메인 태그 (registry 131개):**
 `ac-dc, amplifier-design, analog, antenna, antenna-design, audio-video, author, bluetooth, bluetooth-wpan, book, cdma, cdma-dsss, channel-modeling, circuit-analysis, circuit-diagnosis, circuit-simulation, circuits, coding-theory, communications, compiler, computer-graphics, concept, data-communication, data-communications, dct-transform, dft-fft, differential-equations, digital-electronics, dsp, electrical-engineering, electromagnetic, electromagnetic-waves, electromagnetics, electromagnetism, electronic-circuits, electronics, engineering, engineering-mathematics, engineering-optimization, estimation-filtering, exam, field-theory, fourier-analysis, h-261, h-264, h-264-avc, hdtv, high-definition-video, home-networking, ict, image-compression, image-filtering, image-processing, image-segmentation, image-theory, information-theory, instructor-manual, ipc, korea-kospi, laplace, linear-algebra, linear-prediction-dpcm, linear-systems, matlab-basics, matlab-simulation, matlab-statistical, media-frameworks, microcontroller-arduino, microstrip-waveguide, microwave, microwave-network, mimo, mobile-communications, modulation, motion-compensation, mp3-audio-coding, mpeg-standard, mpeg4, multimedia, networks, neural-networks, neural-networks-finance, numerical-methods, ofdm, optics, options, os, price, probability, programming, protocols, rake-receiver, random-processes, relativity, repair, rf, s-parameter, scientific-computing, scientific-visualization, separation-of-variables, signal, signal-processing, signals, signals-systems, software-defined-radio, solutions, solutions-manual, space-time-coding, spread-spectrum, state-space-control, statistical-data-analysis, steganography, stochastic-processes, strategy, telecom, telecom-systems, telecommunications, transmission-line, transmission-lines, unix, usb-bus, usb-mass-storage, vector-calculus, video-broadcasting, video-compression, volume-rendering, watermarks, wavelet, wireless, wireless-communications, wpan`
 
-### 페이지 (233)
+### 페이지 (234)
 
 
 - [[3g4g-mobility-systems]] — 3G/4G 이동통신 시스템 (이상근·조봉열·여운영 2009): WCDMA·Rake 수신, HSDPA·WiMAX(3.5G)~초기 4G 기술 흐름
@@ -726,6 +726,7 @@
 - [[docker-wordpress-mysql-debug]] — Docker Desktop(Linux VM) + WordPress/MySQL 스택: 5단계 실패 체인(mount 권한·빈 env·심볼릭링크 File Sharing·잔존 파일·env 오타) 순차 진단과 정상 구동 검증 + Docker Desktop→네이티브 엔진 전환 후 재발 체인 (credsStore 잔여 / 줄연속 파편화 / 고착된 초기화 비밀번호 1045)과 재발 방지 3원칙
 - [[mattermost-ws-push-delay-diagnosis]] — Mattermost 채팅 "답변이 늦게 보임" 진단: 3구간(게이트웨이→API / 앱 WS 허브 / 브라우저 수신)을 증거로 분리 — 전송 즉시·WS 드롭 0건·posts DB 저장으로 서버 무결 증명, 다른 채널 대조로 수신측(브라우저 WebSocket 이벤트 드롭) 판정, 메모리 절약/확장 프로그램 점검과 재사용 체크리스트
 - [[hermes-light-theme-switch]] — Hermes 라이트 테마 전환: poseidon→daylight 적용, 내장 라이트 테마(daylight·warm-lightmode) 비교, 배경색 미강제 주의, daylight-custom banner_dim 수정, 웹앱 활성화·dist-webapp 빌드·지연 재시작 예약 (Q&A, 2026-12-15)
+- [[hermes-v1-update-ui]] — Hermes Agent v1.0.4 업데이트 확인(v0.21.5→1.0.4) + UI 서피스 구분: hermesagent.com/app은 Cloud 웹앱, 로컬 대시보드(:9119)·Desktop 앱과 혼동 금지 (Q&A, 2026-12-15)
 - [[matlab-help-usb-inventory]] — USB exfat 데이터 디스크의 MATLAB R2016a 문서 센터 전체 스냅샷(21GB, HTML 60,165, 제품 84개) 구조: docset.xml 제품 목록, matlab/ref 함수 레퍼런스, examples 4.4G, 한국어 TOC(helpfuncbycat_ko_KR.xml)와 오프라인 탐색 경로
 - [[matlab-engine-help-lookfor]] — MATLAB 호환 엔진(engine.py)에 `help 함수명`/`lookfor` 내장함수 구현: USB R2016a 문서에서 파싱한 도움말 DB(~1,440항목) JSON 임베드, @builtin 등록 패턴, COMMAND_WORDS 추가 필수, 검증된 실측 출력과 재사용 체크리스트
 - [[matlab-doc-categories-inventory]] — USB R2016a 문서 스냅샷 전체 카테고리 인벤토리: 84개 중 함수 레퍼런스 구조 동일(~28개, 66%+: matlab/dsp/control/rf/rfpcb/phased/comms/fixpoint/hdlcoder/simulink/gx/rptgen/physmod/controlsystem/measurement/antenna/tdf) + 구조 다른 제품(instrument/edlin/3d/vision/video/finance/econ 등) + 툴박스 문서 디렉토리 전체 지도
