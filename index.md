@@ -701,7 +701,7 @@
 **도메인 태그 (registry 8개):**
 `author, book, chapter, concept, fiction, fantasy, series, ya`
 
-### 페이지 (51)
+### 페이지 (10)
 
 - [[harry-potter-series]] — Harry Potter 시리즈 7권 연작 클러스터 (환상서 7권 원문, 도메인 허브)
 - [[jk-rowling]] — J. K. Rowling —Harry Potter 7권 원작 작가 (Scholastic US ed. 소스)

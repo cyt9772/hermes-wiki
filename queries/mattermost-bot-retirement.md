@@ -26,7 +26,7 @@ confidence: high
    - `delete from useraccesstokens` (3행) — 발급된 봇 토큰 폐기. (`tokens` 테이블은 userid 컬럼이 없어 개인 단위 삭제로는 건드릴 수 없음)
    - DM 채널 아카이브: `update channels set deleteat=...` 2개 — DM id는 `봇id__유저id` 형식이므로 channelmembers 조인으로 발견 (LIKE 패턴 추측은 실패 경험)
 3. **`docker restart mattermost-app`** → 서버측 캐시 리셋
-4. 봇 게시글(두 봇 합계 2,067개)은 히스토리로 보존 — 삭제된 사용자의 게시글로 표시됨. 의도적 비파괴 선택; 채팅 기록까지 지우려면 별도 요청 필요
+4. 봇 게시글(두 봇 합계 2,067개) — 삭제 전 위키 아카이브로 추출(아래 "게시글 아카이브" 참조). Mattermost 내 게시글 자체는 보존(미삭제), 표시는 삭제된 사용자 게시글
 
 ## 검증
 - `mmctl --local bot list`: 6개 → **4개** (calls, system-bot, hermes, book-bot) — dev-bot·english-bot 사라짐
@@ -39,6 +39,12 @@ confidence: high
 3. `docker restart mattermost-app` → `mmctl bot list`로 사라짐 확인
 4. 생존 프로파일(hermes, book-bot)의 재인증 로그 확인
 5. 봇 게시글(채팅 히스토리) 보존/삭제는 사용자에게 별도 결정
+
+## 게시글 아카이브 (wiki 보존)
+- 사용자 지시("남긴 게시글은 wiki-obsidian에 저장")에 따라 두 봇이 남긴 게시글을 삭제 전 DB posts 테이블에서 직접 추출:
+  - [[dev-bot-posts]] — `raw/mattermost/dev-bot-posts.md` (1,650건 수록: DM 1,648 + 공개 채널 참여 메시지 2, 2026-11-16 ~ 12-15)
+  - [[english-bot-posts]] — `raw/mattermost/english-bot-posts.md` (415건 수록: 원본 417건 중 본문 빈 게시글 2건 제외, 2026-11-11 ~ 12-14)
+- 채널별·월별 시간순 정렬, 원문 그대로(수정·요약 없음). Mattermost 게이트웨이 프로파일 백업과 별도로 게시글 영구 보존본
 
 ## 관련 페이지
 - [[mattermost-ws-push-delay-diagnosis]] — 같은 Mattermost 운영 지식 (지연 진단 레이어)

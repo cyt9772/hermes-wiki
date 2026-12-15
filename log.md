@@ -601,3 +601,5 @@
 [2026-12-15] update | concepts/hermes-llm-config.md — Reasoning effort 섹션 추가: agent.reasoning_effort high→medium 변경(토큰 소모 절감), 우선순위(세션 pin > 모델별 override > 전역), 플랫폼 세션 턴별 fresh 로드, thinking 토큰 집계 실측(~31K), CLI unrecognized-key 경고 오탐 pitfall
 
 [2026-12-15] query | queries/mattermost-bot-retirement.md — Mattermost dev-bot·english-bot 봇 삭제 운영: 게이트웨이 프로파일 선행 이동(멀티플렉스 unserved 감지) → DB soft-delete(bots/users/sessions/channelmembers/teammembers/useraccesstokens) → DM 채널 아카이브 → 앱 재시작 검증(봇 목록 6→4), hermes·book-bot 대체
+
+[2026-12-15] source | raw/mattermost/dev-bot-posts.md, raw/mattermost/english-bot-posts.md — 은퇴한 dev-bot·english-bot 봇 게시글 원문 아카이브(1,650+415건, 삭제 전 DB posts 테이블에서 추출, 채널·월별 시간순). queries/mattermost-bot-retirement.md에 아카이브 섹션 추가, index.md 페이지 카운트 교정(Literature 10, Queries 51)
