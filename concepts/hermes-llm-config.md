@@ -9,8 +9,8 @@
 ## 모델/프로바이더
 - `model.default: qwen4`, `model.provider: "custom"`, `base_url: http://127.0.0.1:8080/v1`
 - 8080 포트 = **basalt v0.7.3** 로컬 추론 서버 (`/work/basalt/basalt-v0.7.3-linux-x64/`)
-  - 엔진 모델: `Qwen4-35B-A3B-NVFP4.basalt`, kv int8, max-context 131072, GPU 0
-  - `/v1/models` 응답: model id `qwen4`, context_length 131072, reasoning efforts 지원
+  - 엔진 모델: `Qwen4-35B-A3B-NVFP4.basalt`, kv int8, max-context 262144(2026-12-15 상향, 종전 131072), GPU 0
+  - `/v1/models` 응답: model id `qwen4`, context_length 262144(2026-12-15~), reasoning efforts 지원
 - GPU: NVIDIA RTX 5090 (32GB), basalt 프로세스 사용량 ~20GB
 
 ## 컨텍스트/압축
@@ -79,6 +79,22 @@
 - `llama-server --embedding` 워커 프로세스로 동작, CPU 27%/GPU 73% 하이브리드, keep-alive 기본 ~9분
 - 소비처: `/work/wiki/search/build_index.py` + `query.py` — 위키 하이브리드 검색(FTS5+의미검색 RRF), 모델은 `EMBED_MODEL` env로 오버라이드 가능
 - Hermes config에는 임베딩 명시 설정 없음 (메인 LLM은 basalt 8080, 임베딩만 Ollama 전담의 이원 구조)
+
+## 컨텍스트 길이 256K 상향 (2026-12-15)
+- 요청: LLM 컨텍스트 128K → 256K. "재시작 전 네이티브 지원+메모리 여유 검증" 선택 → 검증 통과 후 적용.
+- 검증 근거 (모델 카드 `docs/models/qwen4-35b-a3b.md` + 엔진 로그 실측):
+  - Qwen4-35B-A3B 아키텍처 네이티브 컨텍스트 = 1,048,576(1M, partial rotary + interleaved M-RoPE) — 256K는 그 1/4, rope scaling 불필요
+  - RTX 5090 + NVFP4 팩 + `--kv int8` + `--max-context 262144`는 문서화된 벤치 구성 (모델 카드 Speed 섹션, 400W 기준 실측 표 존재)
+  - KV는 극도로 가벼움: 30레이어 gated delta-net(순환 상태) + 10레이어 sparse attention 구조라 슬롯당 131,072토큰에 KV+상태 0.06 GiB (엔진 로그 실측) → 256K에서 슬롯당 ~0.12 GiB, 4슬롯 합산도 0.5 GiB 미만. 자유 VRAM 8.6 GiB 대비 부담 미미
+  - 혼동 주의: `/tmp/basalt_status.json`의 `context.native: 131072`은 --max-context로 묶인 실효값일 뿐, 아키텍처 네이티브(1M)와 별개
+- 변경 3종:
+  1. `basalt_config.json`: `"max-context": 131072` → `262144`
+  2. `hermes config set model.context_length 262144` — 클라이언트 측 컨텍스트 창. 압축 임계는 비율 하한 규칙(512K 미만 모델 0.75 raise-only floor)으로 재계산됨
+  3. `systemctl --user restart basalt` — user 유닛 재시작으로 엔진이 설정 재로드
+- 재시작 수단: basalt는 systemd user 유닛 `~/.config/systemd/user/basalt.service`(Restart=on-failure, RestartSec=10, journal 출력)로 관리 — 수동 kill/setsid 불필요. ExecStart는 `bin/basalt serve --config basalt_config.json`, LD_LIBRARY_PATH=/usr/local/cuda-13.4/lib64
+- 검증 방법: 재시작 후 `/v1/models`의 context_length=262144 + 엔진 cmdline `--max-context 262144`
+- 트레이드오프: 4슬롯 × 256K 동시 포화 시 expert cache(16.9 GiB, elastic)와 KV가 VRAM을 공유하므로 expert 스왑 증가 → 속도 저하 가능. 단일 대화·소규모 병렬은 기존과 동일
+- 반영 타이밍: 게이트웨이는 턴마다 config.yaml을 fresh 로드 → 다음 메시징부터 256K 적용. 엔진 측 상향은 재시작 완료 시점부터
 
 ## 관련
 - [[local-llm-model-selection]]
