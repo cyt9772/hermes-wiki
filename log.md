@@ -593,3 +593,5 @@
 [2026-12-15] query | queries/hermes-light-theme-switch.md 신규 — Hermes 라이트 테마 Q&A: 내장 라이트 테마(daylight·warm-lightmode) 비교 후 display.skin=daylight 적용, hermes skin/config 명령 요약, 배경색 미강제 pitfall, daylight-custom banner_dim #FFFFFF→#475569 수정
 
 [2026-12-15] fix | queries/hermes-light-theme-switch.md 후속 갱신 — 내장 daylight의 배경 미강제로 "배경 변화 없음" 재보고 확인, hermes skin set background "#F8FAFC"로 daylight-custom 전환·라이트 배경 강제 적용, 31개 색상 키 라이트 모드 감사 통과
+
+[2026-12-15] query | queries/hermes-light-theme-switch.md 전 표면 적용 섹션 추가 — 스킨 1개로 CLI/TUI/데스크톱 전 표면 테마링 확인: TUI 메뉴는 theme.color.*에서 읽음(하드코딩 없음), skin.changed 라이브 브로드캐스트, 데스크톱 backend-sync 자동 동기화, 웹앱 비활성

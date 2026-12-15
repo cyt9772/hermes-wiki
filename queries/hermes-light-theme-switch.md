@@ -57,6 +57,20 @@ confidence: high
     읽기 좋은 어두운 값 — 라이트/다크 모드 전환 시 유실될 색상 없음
 - 되돌리기: `hermes config set display.skin daylight` (배경 미강제 내장) 또는 `default`.
 
+## 전 표면 적용 확인 (후속 Q&A)
+- 질문: "테마를 터미널뿐 아니라 메뉴·다른 환경에도 적용하고 싶다"
+- 결론: **스킨 시스템은 본래 하나의 YAML로 전 표면을 동시 테마링** — 추가 작업 불필요.
+  - TUI 메뉴(slash 메뉴·completion 메뉴·오버레이·모델 피커): 컴포넌트 코드에 하드코딩
+    색상 없음(grep 검증) — 전부 `theme.color.*`에서 읽음(`ui-tui/src/theme.ts`의
+    `fromSkin`). `completion_menu_bg`/`completion_menu_current_bg`/`completion_menu_meta_bg`
+    키는 daylight-custom에 라이트 값으로 이미 설정됨(#F8FAFC / #DBEAFE / #EEF2FF).
+  - 게이트웨이가 `skin.changed` 이벤트 브로드캐스트 → 접속한 전 표면이 ~1초 내 라이브 재페인팅.
+  - 데스크톱 앱: `apps/desktop/src/themes/backend-sync.ts`가 게이트웨이 활성 스킨을 자동
+    동기화 — Appearance / Cmd-K / `/skin`에 스킨 이름으로 등장(이 서버엔 미설치).
+  - 웹앱(브라우저 워크스페이스): 현재 비활성 — `hermes webapp`으로 켤 수 있으며
+    데스크톱과 동일한 테마 시스템 공유.
+  - 채팅 플랫폼(텔레그램 등): 색상 테마 개념 없음.
+
 ## 관련
 - [[hermes-llm-config]] — 같은 호스트의 Hermes 설정 실측 (config.yaml 경로·수정 규칙)
 - [[agent-harness]] — 스킨/테마는 에이전트 하네스 UI 레이어의 일부
