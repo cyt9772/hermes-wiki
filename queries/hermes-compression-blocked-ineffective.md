@@ -29,6 +29,14 @@ confidence: high
 - 차단 후 **300초(5분)** 경과 시 프로브 1회 허용 — strike 카운트가 1로 떨어져 재시도. 프로브가 다시 ineffective면 즉시 2로 재트립(재차 5분 차단).
 - 기한은 세션 행에 wall-clock으로 영속화(`compression_recovery_deadline`) — 게이트웨이가 매 턴 compressor를 재구성해도 동일 창 유지(#100185).
 
+## 후속 진단: 왜 ~140K가 아니라 55K인가 — cap이 ratio를 이김
+- 사용자 질문(2026-12-15 20:0x 경): "context 256K, 70% 압축 지시 → 트리거는 대략 140K 이상이어야 하는 것 아닌가?" — 방향은 맞음.
+- **실제 트리거 = min(비율 기반, 절대 cap)**. config.yaml 주석 명시: "Compression fires at the LOWER of the ratio-based threshold and this count" (`threshold_tokens` 기본값 256,000).
+- 현재 설정 `compression.threshold_tokens: 55000` — **이전부터 존재하던 값**: 2026-11-18 백업(bak-20261118)과 12-13 백업(bak-20261213-pre-basalt) 모두에 55000으로 존재(당시 `threshold: 0.50`). 최근의 `threshold: 0.50→0.7` 변경과 `model.context_length: 262144` pin(config mtime 2026-12-15 19:54)은 이 값을 건드리지 않음 → min(ratio, 55K) = 55K.
+- 비율 기준 참고값: 262,144 × 0.7 = 183,500. 여기에 512K 미만 창의 raise-only 0.75 플로어가 적용(`_effective_threshold_percent`, `_SMALL_CTX_WINDOW_LIMIT=512_000`, `_SMALL_CTX_THRESHOLD_PERCENT=0.75`) → 196,608. 출력 예약(max_tokens)이 차감되면 더 낮아짐 — 예: (262,144−65,536) × 0.75 = 147,456 ≈ 사용자 예상 "대략 140K+". 어느 쪽이든 55K보다 훨씬 큼.
+- `MINIMUM_CONTEXT_LENGTH = 64,000` 플로어는 이 케이스와 무관(계산값이 항상 더 큼).
+- Fix: `hermes config set compression.threshold_tokens 256000`(기본값 복원) 또는 null(ratio-only — config 주석: "Set null to restore ratio-only behavior") → 비율 트리거(~147~197K)가 실질 적용됨.
+
 ## 해결 옵션
 | 옵션 | 효과 | 비고 |
 |---|---|---|
