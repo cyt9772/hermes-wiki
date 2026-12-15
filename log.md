@@ -597,3 +597,5 @@
 [2026-12-15] query | queries/hermes-light-theme-switch.md 전 표면 적용 섹션 추가 — 스킨 1개로 CLI/TUI/데스크톱 전 표면 테마링 확인: TUI 메뉴는 theme.color.*에서 읽음(하드코딩 없음), skin.changed 라이브 브로드캐스트, 데스크톱 backend-sync 자동 동기화, 웹앱 비활성
 
 [2026-12-15] query | queries/hermes-light-theme-switch.md 웹앱 활성화 섹션 추가 — webapp.enabled=true·포트 9120 확인, hermes webapp --build-only로 dist-webapp 빌드 성공, 게이트웨이가 웹앱 활성화 전에 기동되어 systemd-run --user --on-active=60 지연 재시작 예약(세션 호스트 게이트웨이 즉석 재시작 방지), loopback 바인드라 sign-in 면제
+
+[2026-12-15] update | concepts/hermes-llm-config.md — Reasoning effort 섹션 추가: agent.reasoning_effort high→medium 변경(토큰 소모 절감), 우선순위(세션 pin > 모델별 override > 전역), 플랫폼 세션 턴별 fresh 로드, thinking 토큰 집계 실측(~31K), CLI unrecognized-key 경고 오탐 pitfall

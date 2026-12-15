@@ -61,6 +61,15 @@
 - 조치: Hermes 플러그인 `~/.hermes/plugins/cjk-output-policy/` 설치 및 활성화 — `transform_llm_output` 훅으로 최종 답변에서 한자 허용목록(`hanja_allowlist.txt`)에 없는 CJK 표의문 문자를 제거. 차단 내역은 `~/.hermes/logs/cjk_policy_stripped.log`에 기록
 - 검증: "Hermes本身的임베딩 설정은 없음" → "Hermes임베딩 설정은 없음" 등 단위 테스트 통과. 플러그인은 다음 세션부터 게이트웨이에 적용됨
 
+## Reasoning effort 설정 (2026-12-15)
+- 전역 값 변경: `agent.reasoning_effort` `high` → `medium` (사용자 요청 — thinking 토큰 소모 절감)
+- 변경 방법: `hermes config set agent.reasoning_effort medium` → config.yaml 1283행. 수동 편집 금지
+- 우선순위: 세션 `/reasoning` pin > 모델별 `agent.reasoning_overrides`(현재 전부 주석) > 전역 `agent.reasoning_effort`
+- 반영 타이밍: 플랫폼(Mattermost 등) 세션은 frozen 정책이 없어 게이트웨이가 턴마다 config.yaml을 freshly 로드 → 다음 메시징부터 적용. 세션 단위 `/reasoning` pin은 메모리 상태라 게이트웨이 재시작 시 소멸
+- 등급 순서: xhigh > high > medium > low > minimal > none. reasoning(thinking) 토큰은 화면에 안 보이지만 usage에 집계됨 — 이 세션에서 약 31K reasoning 토큰 실측(session_model_usage)
+- pitfall: `hermes config set` 실행 시 "unrecognized key" 경고가 나오지만 런타임은 정확히 `agent.reasoning_effort` 경로를 읽음(`resolve_reasoning_config`, hermes_constants.py) — 오탐
+- 서버 측(basalt 8080)은 `/v1/models`에서 reasoning efforts 지원을 표시 → effort 등급 수신 확인
+
 ## 기타 로컬 모델 스택
 - Ollama (11434 포트)에도 `qwen4:35b-a3b` (GGUF Q4_K_M), `qwen3-embedding:8b` 등 존재 — Hermes의 주 프로바이더는 아님 (Hermes는 8080/basalt 경유)
 - STT: 활성화됨 (local whisper 자동 감지 설정)
