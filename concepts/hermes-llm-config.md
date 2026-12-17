@@ -28,7 +28,7 @@
 ## KV 캐시 GPU 적재 방식 (2026-12-13, basalt 실측)
 - 실행 명령: `--kv int8 --max-context 131072 --max-running 4` (Qwen4-35B-A3B-NVFP4)
 - **6.1GiB는 실적재가 아니라 상한**: `0.1/6.1GiB` = 현재 백잉 0.1GiB / 상한 6.1GiB. 상한은 "free VRAM − reserve + expert cache에서 floor까지 끌어올 분"의 1회 계산값이며 슬롯 컨텍스트 합이 아님(running.md). 대화 증가에 따라 조 increment로 증가, 상한 도달 시 요청 거부
-- 시작 로그: `placed cuda0 19.1GiB` + `loaded 19.6GiB (cuda0=19.1, ram=0.5)` — 모델 가중치는 실적재, KV는 elastic按需
+- 시작 로그: `placed cuda0 19.1GiB` + `loaded 19.6GiB (cuda0=19.1, ram=0.5)` — 모델 가중치는 실적재, KV는 elastic(탄력) 방식
 - **저장 정밀도 int8**: fp16 대비 1/4 메모리. DeepSeek만 fp8, 그 외 기본 fp16
 - **elastic(탄력) 방식**: 시작 시 통째 할당 안 함. 대화 길어질수록 VRAM에 점진 적재. 시작 로그: `kv 0.1/6.1GiB cuda0 elastic slots=4 ceiling=524288`
   - 현재 사용 0.1GiB / GPU 상한 6.1GiB / 4슬롯 합산 ceiling 524,288토큰
@@ -46,6 +46,14 @@
 - **프롬프트 처리**: 3,599 tok 프롬프트도 TTFT 100-300ms 수준 (초당 prefill 약 12k-36k tok 범위 내)
 - GPU 사용량: basalt 22.5GB + Ollama(임베딩 등) 8.7GB = 31.3/32.6GB, GPU 사용률 100% (측정 중)
 - 해석: 35B MoE(활성 ~3B) + NVFP4 양자화 + RTX 5090 조합으로 인터랙티브 사용에 충분한 수준. MoE 특성상 활성 파라미터가 적어 디코드가 빠름.
+
+## 성능 재실측 (2026-12-17, 동일 방법: basalt 8080 SSE 스트리밍, 3회 중앙값)
+배경: 12-15에 max-context 131072→262144 상향 후 현재 시스템 기준 성능 확인 요청. 서버 상태: basalt 0.7.3, qwen4 로드, n_ctx 262144, GPU 사용 23.3GB/32GB, util ~99%(에이전트 동시 사용 중).
+- **짧은 프롬프트(40 tok, 128 tok 생성)**: TTFT 중앙값 110ms (회차 60~124ms), 디코드 724~1,475 tok/s (생성량이 짧아 분모 노 큼 — 중앙값 824 tok/s)
+- **긴 프롬프트(3,138 tok)**: 콜드 TTFT 152ms(prefill ~20.6k tok/s — 서버 자체 계측치 21.1k tok/s와 일치), 2·3회차(KV 캐시 히트) 50~57ms
+- **장문 생성(700 tok)**: TTFT 628~659ms, 디코드 중앙값 925 tok/s (909~953)
+- 12-13 대비: 단문 TTFT 동일(97~132ms → 60~124ms), 디코드는 generation 길이 관련 구간에서 상승(790~900 → 925 tok/s), prefill은 캐시 히트 시 50ms 수준으로 개선 폭이 큼. 컨텍스트 2배 상향 후에도 인터랙티브 체감 여유 충분.
+- 측정 스크립트: `~/.hermes/cache/scratch/llm_bench.py`, 원시 결과 `llm_bench_results.json` (스크래치 — 24h 후 소멸 가능하므로 수치는 이 페이지가 기록)
 
 ## Vision (이미지 입력) 활성화 (2026-12-14)
 - 증상: Cline에서 이미지 전송 시 `this server was started without image input (--vision)` 거부
