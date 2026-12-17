@@ -610,5 +610,5 @@
 
 [2026-12-15] query | queries/hermes-compression-blocked-ineffective.md fix 적용 — compression.threshold_tokens 55000 -> 256000 (hermes config set, 사용자 승인). effective 트리거 = min(비율 ~147-197K, 256K)로 상향
 
-[2026-12-17] ingest | raw/code/* 13 슬러그 — /Down/교재자료 예제 코드 수집: 위키 raw/books 330여 권과 폴더명을 대조해 일치 13권(ARM 임베디드 리눅스·이형배 Java2·Teach Yourself C·아날로그/디지털 통신이론 MATLAB·UML Rational Rose·C++17·MATLAB 입문과 활용·QT5 가이드·DSP First CD-ROM·도커쿠버네티스 실전입문 ch7·이것이 코딩테스트다 공식 저장소·사물인터넷 리눅스 프로그래밍·AI 신경망 MATLAB)의 예제 코드를 raw/code/<slug>/에 선별 복사(5102개 파일, 코드/텍스트 확장자·1MB 이하만). entities 13페이지에 예제 코드 섹션 추가. 미대조 폴더(마이크로소프트웨어 기획기사 보관함·html5·Excel 매크로 2종·MFCBible·VC++6 완벽가이드·MultiSoundPro·안드로이드 계열 4종·pandas 강의자료 등 19개)은 위키에 해당 없어 제외
+[2026-12-17] ingest | raw/code/* 13 슬러그 — /Down/교재자료 예제 코드 수집: 위키 raw/books 330여 권과 폴더명을 대조해 일치 13권(ARM 임베디드 리눅스·이형배 Java2·Teach Yourself C·아날로그/디지털 통신이론 MATLAB·UML Rational Rose·C++17·MATLAB 입문과 활용·QT5 가이드·DSP First CD-ROM·도커쿠버네티스 실전입문 ch7·이것이 코딩테스트다 공식 저장소·사물인터넷 리눅스 프로그래밍·AI 신경망 MATLAB)의 예제 코드를 raw/code/<slug>/에 선별 복사(5102개 파일, 코드/텍스트 확장자·1MB 이하만). entities 13페이지에 예제 코드 섹션 추가. 미대조 폴더(마이크로소프트웨어 기획기사 보관함·html5·Excel 매크로 2종·MFCBible·VC++6 완벽가이드·MultiSoundPro·안드로이드 계열 4종·pandas 강의자료 등 20개)는 위키에 해당 없어 제외
 
