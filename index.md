@@ -2,7 +2,7 @@
 
 > Content catalog. Every page listed under its **domain** (with a one-line summary).
 > 태그·분류 규칙은 `SCHEMA.md` 참고. Read this first to find relevant pages.
-> Last updated: 2026-12-17 · Total pages: 665
+> Last updated: 2026-12-17 · Total pages: 666
 
 | 도메인 | 페이지 수 |
 |--------|---------|
@@ -718,7 +718,7 @@
 ## Queries · 질의정리
 > 사용자 질의의 진단·정리 기록. 재현 가능한 실수 체인과 검증된 해결책 보관.
 
-### 페이지 (52)
+### 페이지 (53)
 
 - [matlab-engine-math-stage](queries/matlab-engine-math-stage.md) — MATLAB 엔진 1단계 수학 내장 92종 구현(특수함수·다항식·선형대수·보간·적분/최적화), scipy 1.18.1 도입, 검증 37/37 — 2026-12-08
 - [matlab-engine-numeric-builtins](queries/matlab-engine-numeric-builtins.md) — MATLAB 엔진 수치 함수 실행 구현 13종 (fft 계열·conv2/convn·filter·xcorr) — 2026-12-08
@@ -730,6 +730,7 @@
 - [[hermes-v1-update-ui]] — Hermes Agent v1.0.4 업데이트 확인(v0.21.5→1.0.4) + UI 서피스 구분: hermesagent.com/app은 Cloud 웹앱, 로컬 대시보드(:9119)·Desktop 앱과 혼동 금지 (Q&A, 2026-12-15)
 - [[matlab-help-usb-inventory]] — USB exfat 데이터 디스크의 MATLAB R2016a 문서 센터 전체 스냅샷(21GB, HTML 60,165, 제품 84개) 구조: docset.xml 제품 목록, matlab/ref 함수 레퍼런스, examples 4.4G, 한국어 TOC(helpfuncbycat_ko_KR.xml)와 오프라인 탐색 경로
 - [[mattermost-bot-retirement]] — Mattermost 봇 삭제 운영: dev-bot·english-bot retirement(게이트웨이 프로파일 선행 이동 → DB soft-delete → 토큰 폐기 → DM 아카이브 → 재시작 검증, 봇 목록 6→4), hermes·book-bot이 대체 (운영, 2026-12-15)
+- [[wiki-git-size-audit]] — 위키 git 용량 점검(2026-12-17): 트래킹 440MB 텍스트뿐, 히스토리 pack ~992MiB(과거 PDF blob), 로컬 PDF 146GB는 git-ignore, git gc로 loose 1GiB 정리 — 문제 없음 (점검, 2026-12-17)
 - [[hermes-compression-blocked-ineffective]] — Hermes "compression blocked (ineffective)" 경고 진단: threshold_tokens 55,000 절대값 + anti-thrash breaker(strike≥2) 차단 체인, 300초 프로브 회복, /new·/compress 옵션 (Q&A, 2026-12-15)
 - [[matlab-engine-help-lookfor]] — MATLAB 호환 엔진(engine.py)에 `help 함수명`/`lookfor` 내장함수 구현: USB R2016a 문서에서 파싱한 도움말 DB(~1,440항목) JSON 임베드, @builtin 등록 패턴, COMMAND_WORDS 추가 필수, 검증된 실측 출력과 재사용 체크리스트
 - [[matlab-doc-categories-inventory]] — USB R2016a 문서 스냅샷 전체 카테고리 인벤토리: 84개 중 함수 레퍼런스 구조 동일(~28개, 66%+: matlab/dsp/control/rf/rfpcb/phased/comms/fixpoint/hdlcoder/simulink/gx/rptgen/physmod/controlsystem/measurement/antenna/tdf) + 구조 다른 제품(instrument/edlin/3d/vision/video/finance/econ 등) + 툴박스 문서 디렉토리 전체 지도
