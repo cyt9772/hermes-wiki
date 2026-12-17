@@ -54,6 +54,15 @@ confidence: high
 - **레거시 대시보드 비활성화**: `systemctl --user disable --now hermes-dashboard.service` → :9119 freed, inactive/disabled. 게이트 hermes 엔트리는 이미 9120을 가리키므로 dangling 참조 없음. 복원: `systemctl --user enable --now hermes-dashboard.service` 또는 온디맨드 `hermes dashboard`.
 - 최종 구성: 웹앱 0.0.0.0:9120(v1.0.6 dist, sign-in gate=dashboard.basic_auth) + 게이트 "Hermes Webapp" 버튼 → 9120. 원거리: `http://cyt9772.iptime.org:1725` → 게이트 로그인 → Hermes Webapp → 대시보드 계정. LAN: `http://192.168.0.3:9120`.
 
+## 웹앱 sign-in id/pass 설정 방법 (2026-12-17 23:20 KST Q&A)
+
+- **현재 자격증명 존재**: `dashboard.basic_auth` — username `yutae`, scrypt password_hash(86자), signing secret(44자). 웹앱 sign-in gate는 이 provider를 사용(레거시 대시보드와 공유, 대시보드 비활성화 이후에도 유지). 비밀번호는 해시뿐이라 **원본 조회 불가 — 분실 시 재설정만 가능**.
+- **변경/재설정 명령** (`hermes_cli/dashboard_password.py`, `hermes webapp password --help` 검증):
+  - `hermes webapp password` — hidden prompt로 비밀번호 입력(id 기본값 = 현재 설정값). `--username <id>`로 id 변경 가능, `--password-stdin`은 스크립트용. argv로 비밀번호 전달 금지, 출력/로그에 절대 표시하지 않음.
+  - 적용은 **게이트웨이 재시작 필요**(`hermes gateway restart`) — 재시작 시 봇 단시간 오프라인 후 자동 재연결. secret이 있어 세션은 재시작 생존.
+- **보안 원칙**: 비밀번호는 채팅으로 전달하지 않는다(Mattermost DB·세션 로그·위키에 평문 잔존 위험) — 서버 터미널(SSH/콘솔)에서 직접 입력이 정석. 에이전도 채팅에서 비밀번호 접수/처리 안 함.
+- 로그인 경로: 게이트 `http://cyt9772.iptime.org:1725` → Hermes Webapp, 또는 LAN `http://192.168.0.3:9120` → `/login` password 폼.
+
 ## 관련
 
 - [[hermes-light-theme-switch]] — 웹앱 활성화·dist-webapp 빌드 (2026-12-15)
