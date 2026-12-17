@@ -774,7 +774,7 @@
 - [[wiki-search-vs-vector-db]] — Wiki 검색(인덱스+ripgrep+LLM 판단, 벡터DB 없음)과 FAISS/Chroma/Pinecone + 회사 FTS5·semantic hybrid 구조 비교: 설계·검색원리·규모·추적 가능성 차이
 - [[docker-wordpress-mysql-debug]] — Docker Desktop(Linux VM) + WordPress/MySQL 스택: 5단계 실패 체인(mount 권한·빈 env·심볼릭링크 File Sharing·잔존 파일·env 오타) 순차 진단과 정상 구동 검증 + Docker Desktop→네이티브 엔진 전환 후 재발 체인 (credsStore 잔여 / 줄연속 파편화 / 고착된 초기화 비밀번호 1045)과 재발 방지 3원칙
 - [[mattermost-ws-push-delay-diagnosis]] — Mattermost 채팅 "답변이 늦게 보임" 진단: 3구간(게이트웨이→API / 앱 WS 허브 / 브라우저 수신)을 증거로 분리 — 전송 즉시·WS 드롭 0건·posts DB 저장으로 서버 무결 증명, 다른 채널 대조로 수신측(브라우저 WebSocket 이벤트 드롭) 판정, 메모리 절약/확장 프로그램 점검과 재사용 체크리스트
-- [[hermes-light-theme-switch]] — Hermes 라이트 테마 전환: poseidon→daylight 적용, 내장 라이트 테마(daylight·warm-lightmode) 비교, 배경색 미강제 주의, daylight-custom banner_dim 수정, 웹앱 활성화·dist-webapp 빌드·지연 재시작 예약, 내장 스킨 9종 전체 목록 확인 + poseidon 복귀 (Q&A, 2026-12-15~12-17)
+- [[hermes-light-theme-switch]] — Hermes 라이트 테마 전환: poseidon→daylight 적용, 내장 라이트 테마(daylight·warm-lightmode) 비교, 배경색 미강제 주의, daylight-custom banner_dim 수정, 웹앱 활성화·dist-webapp 빌드·지연 재시작 예약, 내장 스킨 9종 전체 목록 확인 + slate 전환 (Q&A, 2026-12-15~12-17)
 - [[hermes-v1-update-ui]] — Hermes Agent v1.0.4 업데이트 확인(v0.21.5→1.0.4) + UI 서피스 구분: hermesagent.com/app은 Cloud 웹앱, 로컬 대시보드(:9119)·Desktop 앱과 혼동 금지 (Q&A, 2026-12-15)
 - [[matlab-help-usb-inventory]] — USB exfat 데이터 디스크의 MATLAB R2016a 문서 센터 전체 스냅샷(21GB, HTML 60,165, 제품 84개) 구조: docset.xml 제품 목록, matlab/ref 함수 레퍼런스, examples 4.4G, 한국어 TOC(helpfuncbycat_ko_KR.xml)와 오프라인 탐색 경로
 - [[mattermost-bot-retirement]] — Mattermost 봇 삭제 운영: dev-bot·english-bot retirement(게이트웨이 프로파일 선행 이동 → DB soft-delete → 토큰 폐기 → DM 아카이브 → 재시작 검증, 봇 목록 6→4), hermes·book-bot이 대체 (운영, 2026-12-15)

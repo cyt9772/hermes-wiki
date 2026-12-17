@@ -621,3 +621,5 @@
 [2026-12-17] query | queries/hermes-webapp-ui-signin.md 원거리 접속 전환 추가 — gate BACKENDS hermes 9119→9120 전환(백업 gate.py.bak-20261217-webapp-switch, 게이트 재시작 검증), webapp.host 0.0.0.0 바인드+비밀번호 gate(scheduled detached: hermes webapp --host 0.0.0.0, 게이트웨이 재시작 포함). 대시보드 :9119는 미변경 유지
 
 [2026-12-17] query | queries/hermes-light-theme-switch.md 후속 — "hermes webapp skin은 흰색만 있나요?" Q&A: hermes skin list 실측(내장 9종 — 다크/컬러 default·poseidon·slate·ares·charizard·mono·sisyphus, 라이트 daylight·warm-lightmode), 활성 daylight-custom이라 웹앱이 흰색으로 보인 것. 사용자 선택 → display.skin poseidon 복귀 적용, hermes config get으로 확인. 웹앱 포함 전 표면 ~1초 내 재페인팅
+
+[2026-12-17] query | queries/hermes-light-theme-switch.md 후속 2 — 전체 스킨 메뉴 재표시 후 사용자 선택 slate 적용(hermes config set display.skin slate, hermes config get 확인). 최종 활성 slate(쿨블루), 웹앱 포함 전 표면 ~1초 내 재페인팅
