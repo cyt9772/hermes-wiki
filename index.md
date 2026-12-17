@@ -822,4 +822,4 @@
 - [[maegil-test-past-solutions]] — 매경TEST 기출문제 & 해설 2
 - [[maegil-test-practice-expected]] — 매경TEST 출제예상문제
 - [[principles-of-wealth]] — 부의 원칙 (부부의 원칙 · 추세추종 투자 전략)
-- [[hermes-webapp-ui-signin]] — Hermes 웹앱 webapp기반 전환 확인: one-use 링크(60초 TTL) sign-in 플로우, :9120(loopback) vs dashboard :9119 구분, same-document navigation·티켓형식 pitfall (Q&A, 2026-12-17)
+- [[hermes-webapp-ui-signin]] — Hermes 웹앱 webapp기반 전환 + 원거리 접속 전환: one-use 링크 sign-in 플로우, :9120(loopback) vs dashboard :9119 구분, gate 백엔드 9119→9120 전환, webapp.host 0.0.0.0 바인드+비밀번호 gate 예약, same-document navigation·티켓형식 pitfall (Q&A, 2026-12-17)

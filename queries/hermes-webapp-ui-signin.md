@@ -36,6 +36,17 @@ confidence: high
 - :9120은 loopback 바인드라 LAN/외부에서 직접 접근 불가. loopback 밖 주소로 바인딩(`webapp.host`)하면 sign-in(비밀번호 또는 Portal) 필수 — `hermes webapp password`, `hermes webapp register`.
 - 원격 접근 대안: SSH 터널.
 
+## 원거리 접속 webapp 전환 (2026-12-17 추가 요청)
+
+> "원거리 접속도 webapp으로 전환해 주세요"
+
+- 사용자 원거리 접속 패턴 확인: gate access log의 `open-ok` 이벤트에 공인 IP(223.38.90.17) — 게이트(1725) 경유가 실제 진입로.
+- **게이트 BACKENDS 전환**: `hermes` 엔트리 port 9119→9120, name 'Hermes Dashboard'→'Hermes Webapp', start `hermes-dashboard.service`→`hermes-gateway.service`(웹앱은 게이트웨이가 서빙). 백업 `gate.py.bak-20261217-webapp-switch`, ast.parse 검증 후 `systemctl --user restart gate.service` — active, 1725 리스닝, 로그인 페이지 200 확인. 게이트 세션은 RAM 전용이므로 재로그인 필요.
+- **웹앱 호스트 바인드 전환(예약)**: `webapp.host: 0.0.0.0` — non-loopback 바인드는 sign-in gate를 발동(`should_require_auth`)하고 `dashboard.basic_auth` 비밀번호 provider를 공유(`dashboard_password.py`: "every listener" 동일 provider). 0.0.0.0 바인드는 Host 검증을 어떤 호스트든 허용(`_is_accepted_host`). 분리 실행 예약: `sleep 30; hermes webapp --host 0.0.0.0 --skip-build --no-open` (게이트웨이 재시작 포함, 로그 `/tmp/webapp-switch*.log`).
+- **게이트 프록시 호환성 근거**: gate.py가 프록시 시 `Host`/`Origin`을 `127.0.0.1:{port}`로 재작성(line 649-651) + Location 재작성(726) → 웹앱 인증/오리진 검사가 게이트 경유로 통과. WS 프록시 지원 확인(ws_connect, line 673/713).
+- **미변경**: 기존 대시보드 :9119(`hermes-dashboard.service`)는 계속 동작 — 원하면 비활성화 가능.
+- 검증 상태: 예약됨(세션 종료 후 실행) — 다음 세션에서 `/tmp/webapp-switch-verify.log`로 확인 필요: 9120이 0.0.0.0에 바인드, `/`가 `/login`으로 302, LAN 접근 200/302.
+
 ## 관련
 
 - [[hermes-light-theme-switch]] — 웹앱 활성화·dist-webapp 빌드 (2026-12-15)
