@@ -14,7 +14,7 @@
 | AI · AI/에이전트 | 41 |
 | Physics · 물리/의식 | 5 |
 | Literature · 문학 | 10 |
-| Queries · 질의정리 | 52 |
+| Queries · 질의정리 | 55 |
 
 ## Investing · 투자
 > 종목/섹터/거시 분석, 회계·재무, 행동경제학, 밸류에이션, 투자 논지, watchlist
@@ -766,7 +766,7 @@
 ## Queries · 질의정리
 > 사용자 질의의 진단·정리 기록. 재현 가능한 실수 체인과 검증된 해결책 보관.
 
-### 페이지 (54)
+### 페이지 (55)
 
 - [matlab-engine-math-stage](queries/matlab-engine-math-stage.md) — MATLAB 엔진 1단계 수학 내장 92종 구현(특수함수·다항식·선형대수·보간·적분/최적화), scipy 1.18.1 도입, 검증 37/37 — 2026-12-08
 - [matlab-engine-numeric-builtins](queries/matlab-engine-numeric-builtins.md) — MATLAB 엔진 수치 함수 실행 구현 13종 (fft 계열·conv2/convn·filter·xcorr) — 2026-12-08
@@ -822,3 +822,4 @@
 - [[maegil-test-past-solutions]] — 매경TEST 기출문제 & 해설 2
 - [[maegil-test-practice-expected]] — 매경TEST 출제예상문제
 - [[principles-of-wealth]] — 부의 원칙 (부부의 원칙 · 추세추종 투자 전략)
+- [[hermes-webapp-ui-signin]] — Hermes 웹앱 webapp기반 전환 확인: one-use 링크(60초 TTL) sign-in 플로우, :9120(loopback) vs dashboard :9119 구분, same-document navigation·티켓형식 pitfall (Q&A, 2026-12-17)
