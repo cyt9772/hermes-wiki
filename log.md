@@ -626,6 +626,8 @@
 
 [2026-12-17] query | queries/hermes-light-theme-switch.md 후속 3 — 사용자 요청으로 display.skin poseidon 최종 복귀(slate 경유 3연속 전환, hermes config get 확인). 최종 활성 poseidon(딥블루)
 
+[2026-12-17] query | queries/hermes-light-theme-switch.md 후속 4 — 사용자 요청으로 display.skin default 적용(같은 세션 4연속 전환). 최종 활성 default(골드 클래식), hermes config get 확인
+
 [2026-12-17] query | concepts/hermes-google-integration-status.md 신규 — "hermes는 google mail/drive 연동되어 있나?" Q&A 실측: 호스티드 커넥터(gmail·drive·calendar·docs·sheets·tasks·slides) enabled지만 전부 connected=false, 로컬 google_token.json은 invalid_grant로 사멸(TOKEN_REVOKED), 클라이언트 시크릿 잔존으로 재인증만 필요, pm 게이트 우회 검증 절차 기록
 
 [2026-12-17] query | concepts/hermes-google-integration-status.md 갱신 — Google 재연동 완료: 게이트 우화로 --auth-url/--auth-code 실행, 토큰 재발급(invalid_grant→신규), --check/--check-live 통과, Gmail labels·Drive search 실데이터 확인. 호스티드 커넥터는 여전히 미연동(로컬 스킬 경로로 동작)

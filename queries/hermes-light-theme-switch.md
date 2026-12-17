@@ -99,13 +99,13 @@ confidence: high
   - 다크/컬러: `default`(골드 클래식), `poseidon`(딥블루 + 씨포암), `slate`(쿨블루),
     `ares`(진홍 + 청동), `charizard`(번오렌지), `mono`·`sisyphus`(그레이스케일)
   - 라이트: `daylight`, `warm-lightmode`
-- 조치(같은 세션 연속 전환 3회): `poseidon` 적용·확인 → 전체 스킨 메뉴 재요청 →
-  `slate` 적용·확인 → 사용자 요청으로 최종 `poseidon` 복귀(`hermes config set
-  display.skin poseidon`, `hermes config get` 확인). 최종 활성: `poseidon`(딥블루).
+- 조치(같은 세션 연속 전환 4회): `poseidon` 적용 → 전체 스킨 메뉴 재요청 →
+  `slate` → `poseidon` 복귀 → 최종 `default`(`hermes config set display.skin
+  default`, `hermes config get` 확인). 최종 활성: `default`(골드 클래식).
   게이트웨이 워처가 ~1초 내 웹앱 포함 전 표면 재페인팅(웹앱은 데스크톱과 동일 테마
   시스템 공유 — 위 섹션 참조).
 - 교훈: 테마 전환은 같은 세션에서 연속 시도될 수 있음 — 위키 기록은 최종 활성 기준.
-- 되돌리기: `hermes config set display.skin <name>` (예: `slate`, `daylight-custom`).
+- 되돌리기: `hermes config set display.skin <name>` (예: `poseidon`, `slate`).
 
 ## 관련
 - [[hermes-llm-config]] — 같은 호스트의 Hermes 설정 실측 (config.yaml 경로·수정 규칙)
