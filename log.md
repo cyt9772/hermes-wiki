@@ -635,3 +635,5 @@
 [2026-12-17] query | concepts/gmail-ad-spam-cleanup.md 신규 + gmail-organization 스킬 Pattern 2 보강 — Gmail 광고·스팸 정리: 1차 프로모션25+스팸30=55건, 2차 '업데이트' 분류 은닉 광고 30건(우버 할인16·인프런 14) 검출·삭제, 수신함 320→265. 교훈: category:promotions 전용 스캔은 CATEGORY_UPDATES로 분류된 상업 프로모를 놓침 → 도메인+제목 키워드 재스캔 필수
 
 [2026-12-17] query | concepts/stock-invest-mail-digest.md 신규 — 주식·투자 메일 폴더(Label_6)+데일리 요약 cron(매일 08:30, 채팅 전달) 설정. helper 스크립트 제목 필터로 과매치 방지(본문 키워드 오수집·증권 회사명 오매치 해결), dry-run/end-to-end 검증 완료
+
+[2026-12-17] query | entities/presentation-300-assets.md 보강 — PowerPoint 템플릿 미리보기 Q&A: /Down/교재자료 실자산에서 bgTemplate 2종 + startData/diagramData .ppt 2종 렌더링 제시. snap LibreOffice hidden-path 로딩 실패 회피법 기록
