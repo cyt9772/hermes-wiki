@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+      package="exam.Output"
+      android:versionCode="1"
+      android:versionName="1.0">
+    <application android:icon="@drawable/icon" android:label="@string/app_name">
+        <activity android:name=".Output"
+                  android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".CustomView" android:label="CustomView" />
+        <activity android:name=".Primitive1" android:label="Primitive1" />
+        <activity android:name=".Primitive2" android:label="Primitive2" />
+        <activity android:name=".AntiAlias" android:label="AntiAlias" />
+        <activity android:name=".PaintTest" android:label="PaintTest" />
+        <activity android:name=".DrawBitmap" android:label="DrawBitmap" />
+        <activity android:name=".DrawText" android:label="DrawText" />
+        <activity android:name=".TypeFace" android:label="TypeFace" />
+        <activity android:name=".CustomFont" android:label="CustomFont" />
+        <activity android:name=".DrawPath" android:label="DrawPath" />
+        <activity android:name=".ToastTest" android:label="ToastTest" />
+        <activity android:name=".MessageBeep" android:label="MessageBeep" />
+        <activity android:name=".SoundPoolTest" android:label="SoundPoolTest" />
+
+    </application>
+    <uses-sdk android:minSdkVersion="7" />
+
+</manifest> 

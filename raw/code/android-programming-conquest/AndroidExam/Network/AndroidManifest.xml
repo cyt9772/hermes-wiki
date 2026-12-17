@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+      package="exam.Network"
+      android:versionCode="1"
+      android:versionName="1.0">
+    <application android:icon="@drawable/icon" android:label="@string/app_name">
+        <activity android:name=".Network"
+                  android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ConMgr" android:label="ConMgr" />
+        <activity android:name=".DownHtml" android:label="DownHtml" />
+        <activity android:name=".AsyncDownHtml" android:label="AsyncDownHtml" />
+        <activity android:name=".DownImage" android:label="DownImage" />
+        <activity android:name=".WebService" android:label="WebService" />
+        <activity android:name=".DomParser" android:label="DomParser" />
+        <activity android:name=".DomParser2" android:label="DomParser2" />
+        <activity android:name=".SaxParser" android:label="SaxParser" />
+        <activity android:name=".PullParser" android:label="PullParser" />
+        <activity android:name=".JSONArrayTest" android:label="JSONArrayTest" />
+        <activity android:name=".JSONObjectTest" android:label="JSONObjectTest" />
+        <receiver android:name=".FreeBR">
+	        <intent-filter>
+	        	<action android:name="exam.service.FREEWIFI" />
+	        </intent-filter>
+        </receiver>
+
+    </application>
+    <uses-sdk android:minSdkVersion="7" />
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+	<uses-permission android:name="android.permission.INTERNET" />
+</manifest> 

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+	<PreferenceCategory android:title="첫번째  카테고리"> 
+		<CheckBoxPreference
+			android:title="화면 Visual Checkbox"
+			android:defaultValue="true"
+			android:summary="여기 \'preference\'는  텍스트화면을 Visual 또는 UnVisual하게 만듭니다."
+			android:key="checkboxPref" /> 
+		<ListPreference
+			android:title="텍스트 컬러 설정"
+			android:summary="여기 \'preference\'는 텍스트 문자 색을 정합니다."
+			android:key="listPref"
+			android:defaultValue="FFFFFFFF"
+			android:entries="@array/entries_list_preference"
+			android:entryValues="@array/entryvalues_list_preference" /> 
+	</PreferenceCategory> 
+
+	<PreferenceCategory android:title="두번째 카테고리"> 
+		<EditTextPreference
+			android:name="첫번째 문자열"
+			android:summary="첫번째 텍스트문자입니다."
+			android:defaultValue="Nothing"
+			android:title="Edit This Text"
+			android:key="editTextPref" /> 
+		<RingtonePreference
+			android:name="전화벨 Preference"
+			android:summary="전화벨을 선택하시기 바랍니다."
+			android:title="전화벨"
+			android:key="ringtonePref" />
+   		<com.android.example.SeekBarPreference  
+   			android:title="전화벨 간격"
+		  	android:summary="전화벨의 시간 간격입니다."
+   			android:dialogMessage="간격을 조절하시기 바랍니다."
+   			android:defaultValue="25"
+   			android:text="초"
+   			android:key="duration"
+   			android:max="60" />
+			
+	<Preference
+		android:title="Custom Preference"
+		android:summary="This works almost like a button"
+		android:key="customPref" /> 
+	</PreferenceCategory> 
+</PreferenceScreen>

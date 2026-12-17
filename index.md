@@ -2,7 +2,7 @@
 
 > Content catalog. Every page listed under its **domain** (with a one-line summary).
 > 태그·분류 규칙은 `SCHEMA.md` 참고. Read this first to find relevant pages.
-> Last updated: 2026-12-17 · Total pages: 667
+> Last updated: 2026-12-17 · Total pages: 687
 
 | 도메인 | 페이지 수 |
 |--------|---------|
@@ -176,7 +176,7 @@
 **도메인 태그 (registry 131개):**
 `ac-dc, amplifier-design, analog, antenna, antenna-design, audio-video, author, bluetooth, bluetooth-wpan, book, cdma, cdma-dsss, channel-modeling, circuit-analysis, circuit-diagnosis, circuit-simulation, circuits, coding-theory, communications, compiler, computer-graphics, concept, data-communication, data-communications, dct-transform, dft-fft, differential-equations, digital-electronics, dsp, electrical-engineering, electromagnetic, electromagnetic-waves, electromagnetics, electromagnetism, electronic-circuits, electronics, engineering, engineering-mathematics, engineering-optimization, estimation-filtering, exam, field-theory, fourier-analysis, h-261, h-264, h-264-avc, hdtv, high-definition-video, home-networking, ict, image-compression, image-filtering, image-processing, image-segmentation, image-theory, information-theory, instructor-manual, ipc, korea-kospi, laplace, linear-algebra, linear-prediction-dpcm, linear-systems, matlab-basics, matlab-simulation, matlab-statistical, media-frameworks, microcontroller-arduino, microstrip-waveguide, microwave, microwave-network, mimo, mobile-communications, modulation, motion-compensation, mp3-audio-coding, mpeg-standard, mpeg4, multimedia, networks, neural-networks, neural-networks-finance, numerical-methods, ofdm, optics, options, os, price, probability, programming, protocols, rake-receiver, random-processes, relativity, repair, rf, s-parameter, scientific-computing, scientific-visualization, separation-of-variables, signal, signal-processing, signals, signals-systems, software-defined-radio, solutions, solutions-manual, space-time-coding, spread-spectrum, state-space-control, statistical-data-analysis, steganography, stochastic-processes, strategy, telecom, telecom-systems, telecommunications, transmission-line, transmission-lines, unix, usb-bus, usb-mass-storage, vector-calculus, video-broadcasting, video-compression, volume-rendering, watermarks, wavelet, wireless, wireless-communications, wpan`
 
-### 페이지 (234)
+### 페이지 (237)
 
 
 - [[3g4g-mobility-systems]] — 3G/4G 이동통신 시스템 (이상근·조봉열·여운영 2009): WCDMA·Rake 수신, HSDPA·WiMAX(3.5G)~초기 4G 기술 흐름
@@ -412,13 +412,16 @@
 - [[wireless-channel-modeling]] — 무선 채널 모델링: AWGN·레이리·리시안·로그노멀·MIMO + BER (latest-mobile-comm-systems)
 - [[yang-won-yeong]] — 무선·이동통신 분야 한국 학자, MIMO-OFDM 저서 공저
 - [[yoo-si-ryong]] — 〈MPEG 시스템〉(1997)의 공동 저자. MPEG 시스템(ISO/IEC 13818-1) 분야 국내 해설서 집필. (소속 기관은 원문에서 미확인 — 머리말 서명자는 장규환)
+- [[rf-basics-lecture-rfdh]] — RF 기초 강의자료(RFDH) 36쪽: 전문 raw/books 추출 (수집, 2026-12-17)
+- [[matlab-lecture-manual]] — Matlab 교재(한국어 입문 매뉴얼) 121쪽: 전문 raw/books 추출 (수집, 2026-12-17)
+- [[matlab-financial-notes-sheppard]] — Financial Econometrics MFE Matlab Notes(Kevin Sheppard, Oxford 2006) 131쪽 영문: 전문 raw/books 추출 (수집, 2026-12-17)
 ## Programming · 프로그래밍
 > OS/컴파일러/디버거, Windows·VB·유닉스·리눅스, UML·소프트웨어공학, 네트워크·XML, 파이썬·금융공학
 
 **도메인 태그 (registry 110개):**
 `android, arduino, arm, author, backtesting, bash, beaglebone, bitbake, book, bootloader, build-system, bus-architecture, comparison, compiler, concept, container, container-swarm, cross-development, cross-toolchain, data-analysis, data-communication, database, debugger, debug, debugging, deep-learning, derivatives, device-driver, device-tree, devops, docker, drivers, embedded, embedded-linux, exam, finance-engineering, firmware, flash, gnu-toolchain, gpio, gps, gui, hardware, i2c, image, immutable-infrastructure, intro, ipc, it-expert, kernel, kernel-programming, korea-kospi, kubernetes, led, linux, linux-kernel, linux-programming, memory, microservices, mips, modules, mp3, networking, network, nfc, object-oriented, openembedded, orchestration, os, pod, project, programming, programming-mindset, python, quant, quant-investing, quickstart, raspberry-pi, rootfs, sensor, serial, service, shell, shell-scripting, signals, smart-home, soc, software-quality, software-testing-process, sparc, spi, stock, strategy, syscalls, system-admin, system-management, task, tutorial, uml-oo-modeling, unix, us-stocks, usb, vagrant, version-control, web-server, windows-api, x-window, xml, zigbee, yocto`
 
-### 페이지 (125)
+### 페이지 (142)
 - [[matlab-functions-reference]] — MATLAB 공식 함수 레퍼런스 리스트 (MathWorks R2026a, 한국어): 고유 함수 2,951개 알파벳순 + 한줄 설명 + 문서 링크. web_extract로 referencelist 페이지 전체 추출 (headless는 봇 차단)
 - [[gate-gateway-accounts]] — 게이트웨이(gate, 포트 1725) 계정 체계: admin/guest 구분, gate_auth.json, 게스트 추가 절차
 - [[matweb-variables-value-display]] — MATLAB Web(포트 8082) Variables 패널 값 표시 수정: var_info 프리뷰 + 문자열 mat_display 버그
@@ -545,6 +548,23 @@
 - [[xml-fundamentals]] — XML 기초: 태그·DTD·XML Schema·네임스페이스 — 구조화 마크업의 체계 (xml-for-www·xml-10days)
 - [[xslt-styling]] — XSLT 스타일링: XML→HTML/PDF 변환, 서식시트 템플릿 + 템플릿 규칙 (xml-for-www·xml-10days)
 - [[yoshihiro-yamada]] — 야마다 요시오 (山田善弘), 『10일 만에 배우는 XML』 저자 (쇼에이스 2001)
+- [[excel-macro-book-1]] — Excel VBA 매크로 교재 ①(서명 미확인): 01~13장+자료실, .xls 워크북 위주·소스 9개 수집 (수집, 2026-12-17)
+- [[excel-macro-book-2]] — Excel VBA 매크로 교재 ②('엑셀VBA무따기' 계열): 특집 .bas VBA 소스 34개+완성예제 (수집, 2026-12-17)
+- [[mfc-bible]] — MFC Bible(추정): 부록CD 소스모음 장별 .h/.cpp 1,505개 (수집, 2026-12-17)
+- [[visual-cpp6-complete-guide]] — Visual C++ 6.0 완벽가이드(김용성): Chapter01~27+Appendix 소스 3,215개 (수집, 2026-12-17)
+- [[multisound-pro-source]] — MultiSound Pro 멀티미디어 프로그래밍 소스: 구현1~16(MFC 기반 DTMF·스펙트로그램·MIDI·DirectSound) 229개 (수집, 2026-12-17)
+- [[coding-test-dsa-cpp]] — 코딩 테스트를 위한 자료 구조와 알고리즘 with C++(길벗 2020): Lesson1~9 소스 114개 (수집, 2026-12-17)
+- [[android-master-project]] — 전문가로 가는 안드로이드 마스터 프로젝트: 장별 샘플 프로젝트 494개 (수집, 2026-12-17)
+- [[professional-android-2]] — Professional Android 2 예제 소스 2세트(src-latest+chapter-projects) 871개 (수집, 2026-12-17)
+- [[android-programming-conquest]] — 안드로이드 프로그래밍 정복(AndroidExam): Eclipse 시대 프로젝트 .java/.xml 699개 (수집, 2026-12-17)
+- [[python-practical-examples]] — 실전 예제로 배우는 파이썬 프로그래밍: chapter02~10 lecture/step 파일 148개 (수집, 2026-12-17)
+- [[python-pandas-ml-lecture]] — 파이썬 머신러닝 판다스 데이터분석(정보문화사 2018): 강의자료 텍스트+part0~7 코드 156개 (수집, 2026-12-17)
+- [[iwork-09-user-guides]] — iWork '09 한국어 사용 설명서 4종(Keynote·Numbers·Pages·함수): 전문 raw/books 추출 (수집, 2026-12-17)
+- [[microsoft-software-magazine-archive]] — 마이크로소프트웨어 잡지 아카이브 1997~2002: PDF 3,294건, 연도/월호/섹션 구조 기록 (아카이브, 2026-12-17)
+- [[html5-training-bundle]] — HTML5 교육 묶음: 실습 예제+교재 PDF 영어 원서 22권+도구, 구조 기록 (아카이브, 2026-12-17)
+- [[powerpoint-asset-collection]] — 파워포인트 서식·클립아트·템플릿 모음 zip 4개(836M): 자산 모음 기록 (아카이브, 2026-12-17)
+- [[presentation-300-assets]] — Presentation 300선 자산(jpg 304·bmp 200·ppt 143): 구조 기록 (아카이브, 2026-12-17)
+- [[photoshop-follow-along-assets]] — Photoshop '무작정 따라하기' course 자산(swf 강의+psd 예제): 구조 기록 (아카이브, 2026-12-17)
 
 ## Language · 외국어(영어)
 > 어휘·문법·독해·쓰기·회화·발음, TOEIC/TOEFL, 영문 e-mail, 문학 영한대역

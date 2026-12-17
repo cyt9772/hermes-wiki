@@ -1,0 +1,401 @@
+
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=KSC5601"><HTML>
+<body bgcolor="white" text="#000000 " link="#006633" vlink="#999900" alink="#339966"  onload="JMain()">
+<!--mstheme--><font face="trebuchet ms, 굴림, helvetica">
+<OBJECT
+  CLASSID="clsid:167701E3-FDCF-11D0-A48E-006097C549FF"
+  ID=Br549
+  HEIGHT = 1
+  WIDTH = 1
+  HSPACE = 10
+>
+</OBJECT>
+
+<STYLE>
+H1 {font-family: "Tahoma"; font-size:32; text-align:left}
+H2 {font-family: "굴림"; font-size:24; text-align:center}
+H3 {font-family: "굴림"; font-size:20; text-align:right }
+H5 {font-family: "굴림"; font-size:14; text-align:left; color:black  }
+
+.highlight { color:slateblue }
+.shadow    { color:lightsteelblue }
+.slabel    { color:black }
+
+</STYLE>
+<meta name="Microsoft Border" content="없음">
+</HEAD>
+
+<TITLE>
+   문제 리포트 제출
+</TITLE>
+
+<DIV STYLE="position:absolute; top:13; left:18; width:400; height:100;" >
+<H1 CLASS="shadow">Windows 98 리포트<H1>
+</DIV>
+<DIV STYLE="position:absolute; top:10; left:15; width:400; height:100;">
+<H1 CLASS="highlight">Windows 98 리포트<H1>
+</DIV>
+<BR>
+<BR>
+
+<FORM name="reportform">
+
+	<DIV STYLE="position:absolute; top:55; left:15; width:55; " >
+	<H5>제목:</H5>
+	</DIV>
+
+	<INPUT TYPE=TEXT ID=szTitle TABINDEX=1 TITLE="문제 리포트 제목"
+		STYLE="position:absolute; width=375; top=55; left=95" >
+
+
+	<DIV STYLE="position:absolute; top:85; left:15; width:55; " >
+	<H5>이름:</H5>
+	</DIV>
+	<INPUT TYPE=TEXT ID=szName TABINDEX=2 TITLE="이름"
+		STYLE="position:absolute; width=295; top=85; left=95" >
+
+
+	<DIV STYLE="position:absolute; top:115; left:15; width:75; " >
+	<H5>전자 우편:</H5>
+	</DIV>
+
+	<INPUT TYPE=TEXT ID=szEmail TABINDEX=3 TITLE="전자 우편"
+		STYLE="position:absolute; width=240; top=115; left=95" >
+
+	<DIV STYLE="position:absolute; top:145; left:15; width:70; " >
+	<H5>베타 ID:</H5>
+	</DIV>
+
+	<INPUT TYPE=TEXT ID=szBetaID TABINDEX=4 TITLE="베타 ID"
+		STYLE="position:absolute; width=80; top=145; left=95" >
+
+	<BUTTON ID=Send TABINDEX=5 TITLE="Microsoft에 제출"
+		ONCLICK="SubmitIssue()";
+		STYLE="position:absolute; width=60; top=180; left=75" >
+		보내기
+	</BUTTON>
+
+	<BUTTON ID=Cancel TABINDEX=5 TITLE="취소"
+		ONCLICK="BailOut()";
+		STYLE="position:absolute; width=60; top=180; left=140" >
+		취소
+	</BUTTON>
+	
+</FORM>
+
+<!--mstheme--></font>
+
+<SCRIPT LANGUAGE="JavaScript">
+
+
+function JMain()
+{
+	reportform.Send.focus();
+
+	sz_betaid = Br549.GetWinrepValue("BetaId");
+
+	sz_name = Br549.GetWinrepValue("Name");
+	sz_trackingnumber = Br549.GetWinrepValue("MachineId");
+	sz_title = Br549.GetWinrepValue("Title");
+	sz_logfilename = Br549.GetWinrepValue("CabFileName");
+	sz_logfilecontents = Br549.GetWinrepValue("CABFiles");
+	sz_firstname = Br549.GetWinrepValue("FirstName");
+	sz_lastname = Br549.GetWinrepValue("LastName");
+	sz_company = Br549.GetWinrepValue("Company");
+	sz_address1 = Br549.GetWinrepValue("Street");
+	sz_address2 = "";
+	sz_city = Br549.GetWinrepValue("City");
+	sz_state = Br549.GetWinrepValue("State");
+	sz_country = Br549.GetWinrepValue("Country");
+	sz_zip = Br549.GetWinrepValue("Zip");
+	sz_dayphone = Br549.GetWinrepValue("DayPhone");
+	sz_nightphone = Br549.GetWinrepValue("NightPhone");
+	sz_fax = Br549.GetWinrepValue("FaxPhone");
+	sz_email = Br549.GetWinrepValue("Email");
+	sz_product = "Memphis";
+	sz_tmp = Br549.GetWinrepValue("OSVersionNumber")
+	sz_version = FormatRaidVersionString(sz_tmp);
+	sz_opersysver = sz_version;
+	sz_issuetype = "1 - System Issue";
+	sz_repro = "";
+	sz_area = Br549.GetWinrepValue("Area");
+	sz_subarea = "";
+	sz_compat = "";
+	sz_compatvendor = "";
+	sz_compatproduct = "";
+	sz_compatver = "";
+	sz_description = Br549.GetWinrepValue("Description");
+
+	sz_sample = Br549.GetWinrepValue("TrackingNumber");
+	sz_language = Br549.GetWinrepValue("Language");
+
+	sz_language = sz_language.substr(0, 20);
+
+	sz_opersystem = Br549.GetWinrepValue("Opersystem");
+
+	sz_compmake = Br549.GetWinrepValue("Compmake");
+	sz_compmodel = Br549.GetWinrepValue("Compmodel");
+	sz_memram = Br549.GetWinrepValue("Memram");
+	sz_cputype = Br549.GetWinrepValue("CpuType");
+	sz_compspeed = Br549.GetWinrepValue("Compspeed");
+	sz_drives = Br549.GetWinrepValue("Drives");
+	sz_printers = Br549.GetWinrepValue("Printers");
+
+	sz_bios = Br549.GetWinrepValue("Bios");
+	sz_display = Br549.GetWinrepValue("Display");
+	sz_monitor = Br549.GetWinrepValue("Monitor");
+	sz_multimedia = Br549.GetWinrepValue("Multimedia");
+	sz_cdrom = Br549.GetWinrepValue("CDROM");
+	sz_modem = Br549.GetWinrepValue("Modem");
+	sz_netcard = Br549.GetWinrepValue("Netcard");
+	sz_netclient = Br549.GetWinrepValue("Netclient");
+	sz_netservices = Br549.GetWinrepValue("Netservices");
+	sz_nettrans = Br549.GetWinrepValue("Nettrans");
+	sz_pcmcia = Br549.GetWinrepValue("Pcmcia");
+	sz_devicesusb = Br549.GetWinrepValue("Devicesusb");
+	sz_devices1394 = Br549.GetWinrepValue("Devices1394");
+	sz_infrared = Br549.GetWinrepValue("Infrared");
+	sz_mouse = Br549.GetWinrepValue("Mouse");
+	sz_keyboard = Br549.GetWinrepValue("Keyboard");
+	sz_scsiadapter = Br549.GetWinrepValue("Scsiadapter");
+	sz_idProgram = "254";
+	sz_otherhw = "";
+	sz_diskcomp = "";
+	sz_sysconfig = "";
+
+	reportform.szTitle.value	= sz_title;
+	reportform.szName.value		= sz_name;
+	reportform.szEmail.value	= sz_email;
+	reportform.szBetaID.value	= sz_betaid;
+}
+
+function FormatRaidVersionString(szOSVersion)
+{
+	//turn version string into raid expected format 
+	//(4.00.1111) into (04.10.00.1111)
+
+	szRaidVersion = "0" + szOSVersion.charAt(0) + szOSVersion.charAt(1);
+	//04.
+	szRaidVersion = szRaidVersion + "10.00.";
+	//04.10.00.
+	szRaidVersion = szRaidVersion + szOSVersion.substring(5, szOSVersion.length);
+
+	return szRaidVersion;
+}
+
+function SubmitIssue()
+{
+	if ( reportform.szTitle.value == "" )
+	{
+		alert("리포트 제목을 입력하십시오.");
+		return;
+	}
+
+	if ( reportform.szName.value == "" )
+	{
+		alert("이름을 입력하십시오.");
+		return;
+	}
+
+	if ( reportform.szEmail.value == "" )
+	{
+		alert("전자 우편 주소를 입력하십시오.");
+		return;
+	}
+
+	if ( reportform.szBetaID.value == "" )
+	{
+		alert("베타 ID를 입력하십시오.");
+		return;
+	}
+
+	Br549.SetServerAddress("winfo.microsoft.com", "/isapi/support/edpost2.dll");
+
+	cabName = Br549.GetRemoteCabName();
+	cabName = "/edcabs/" + cabName;
+	Br549.SetRemoteCabName(cabName);
+
+	sz_title	= reportform.szTitle.value;
+
+	SplitName();
+
+	sz_email	= reportform.szEmail.value;
+	sz_betaid	= reportform.szBetaID.value;
+
+	Br549.SetBetaID(reportform.szBetaID.value);
+
+	szQuery = "use " + "winfo" + " insert into bugrep(";
+
+	szQuery = szQuery + "betaid, ";
+	szQuery = szQuery + "trackingnumber, ";
+	szQuery = szQuery + "title, ";
+	szQuery = szQuery + "logfilename, ";
+	szQuery = szQuery + "logfilecontents, ";
+	szQuery = szQuery + "firstname, ";
+	szQuery = szQuery + "lastname, ";
+	szQuery = szQuery + "company, ";
+	szQuery = szQuery + "address1, ";
+	szQuery = szQuery + "city, ";
+	szQuery = szQuery + "state, ";
+	szQuery = szQuery + "country, ";
+	szQuery = szQuery + "zip, ";
+	szQuery = szQuery + "dayphone, ";
+	szQuery = szQuery + "nightphone, ";
+	szQuery = szQuery + "fax, ";
+	szQuery = szQuery + "email, ";
+	szQuery = szQuery + "product, ";
+	szQuery = szQuery + "version, ";
+	szQuery = szQuery + "issuetype, ";
+	szQuery = szQuery + "repro, ";
+	szQuery = szQuery + "area, ";
+	szQuery = szQuery + "subarea, ";
+	szQuery = szQuery + "compat, ";
+	szQuery = szQuery + "compatvendor, ";
+	szQuery = szQuery + "compatproduct, ";
+	szQuery = szQuery + "compatver, ";
+	szQuery = szQuery + "description, ";
+	szQuery = szQuery + "sample, ";
+	szQuery = szQuery + "language, ";
+	szQuery = szQuery + "opersystem, ";
+	szQuery = szQuery + "opersysver, ";
+	szQuery = szQuery + "compmake, ";
+	szQuery = szQuery + "compmodel, ";
+	szQuery = szQuery + "memram, ";
+	szQuery = szQuery + "cputype, ";
+	szQuery = szQuery + "compspeed, ";
+	szQuery = szQuery + "drives, ";
+	szQuery = szQuery + "printers, ";
+	szQuery = szQuery + "sysconfig, ";
+	szQuery = szQuery + "bios, ";
+	szQuery = szQuery + "display, ";
+	szQuery = szQuery + "monitor, ";
+	szQuery = szQuery + "multimedia, ";
+	szQuery = szQuery + "cdrom, ";
+	szQuery = szQuery + "modem, ";
+	szQuery = szQuery + "netcard, ";
+	szQuery = szQuery + "netclient, ";
+	szQuery = szQuery + "netservices, ";
+	szQuery = szQuery + "nettrans, ";
+	szQuery = szQuery + "pcmcia, ";
+	szQuery = szQuery + "devicesusb, ";
+	szQuery = szQuery + "devices1394, ";
+	szQuery = szQuery + "infrared, ";
+	szQuery = szQuery + "mouse, ";
+	szQuery = szQuery + "keyboard, ";
+	szQuery = szQuery + "diskcomp, ";
+	szQuery = szQuery + "scsiadapter, ";
+	szQuery = szQuery + "otherhw, ";
+	szQuery = szQuery + "idProgram) ";
+
+	szQuery = szQuery + " Values(";
+
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_betaid) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_trackingnumber) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_title) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_logfilename) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_logfilecontents) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_firstname) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_lastname) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_company) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_address1) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_city) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_state) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_country) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_zip) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_dayphone) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_nightphone) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_fax) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_email) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_product) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_version) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_issuetype) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_repro) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_area) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_subarea) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_compat) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_compatvendor) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_compatproduct) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_compatver) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_description) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_sample) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_language) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_opersystem) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_opersysver) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_compmake) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_compmodel) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_memram) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_cputype) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_compspeed) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_drives) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_printers) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_sysconfig) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_bios) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_display) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_monitor) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_multimedia) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_cdrom) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_modem) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_netcard) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_netclient) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_netservices) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_nettrans) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_pcmcia) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_devicesusb) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_devices1394) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_infrared) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_mouse) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_keyboard) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_diskcomp) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_scsiadapter) + "', ";
+	szQuery = szQuery + "'" + ConvertDoubleQuotes(sz_otherhw) + "', ";
+	szQuery = szQuery + "254" + ")";
+
+	Br549.SetDBQuery(szQuery);
+
+	Br549.SendAndExit();
+}
+
+function ConvertDoubleQuotes(szStr)
+{
+	szOut = "";
+
+	for(i=0; i < szStr.length; i++)
+	{
+		szOut = szOut + szStr.charAt(i);
+		if ( szStr.charAt(i) == "'" )
+			szOut = szOut + szStr.charAt(i);
+	}
+	return szOut;
+}
+
+function SplitName()
+{
+	sztmp = reportform.szName.value;
+
+	for(i=0; i < sztmp.length; i++)
+	{
+		if ( sztmp.charAt(i) == " " )
+		{
+			sz_firstname = sztmp.substring(0, i);
+			sz_lastname  = sztmp.substring(i, sztmp.length);
+			sz_firstname = sz_firstname.substring(0, 19);
+			sz_lastname  = sz_lastname.substring(0, 19);
+			return;
+		}
+	}
+	sz_firstname = sztmp;
+	sz_lastname  = "";
+	sz_firstname = sz_firstname.substring(0, 19);
+	sz_lastname  = sz_lastname.substring(0, 19);
+}
+
+function BailOut()
+{
+	Br549.Exit();
+}
+
+</SCRIPT>
+
+</BODY>
+</HTML>
+

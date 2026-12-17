@@ -1,0 +1,1188 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage 2.0">
+<title>CDibImage v1.0</title>
+</head>
+
+<body bgcolor="#FFFFFF">
+
+<p align="left"><font color="#000000" size="6" face="Verdana"><strong><img
+src="dibimage.gif" width="40" height="43"> CDibImage v1.0</strong></font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Welcome to
+CDibImage v1.0, A 32 bit MFC class to encapsulate Device
+Independent Bitmaps (DIB). Some of the features it include:</font></p>
+
+<ul>
+    <li><font color="#000000" size="2" face="Verdana">Support for
+        loading from file, resource and global memory. </font></li>
+    <li><font color="#000000" size="2" face="Verdana">Working
+        area support including a user extensible architecture.</font></li>
+    <li><font color="#000000" size="2" face="Verdana">Comprehensive
+        filter matrices including 3*3, 5*5 and 7*7.</font></li>
+    <li><font color="#000000" size="2" face="Verdana">User
+        defined filter support.</font></li>
+    <li><font color="#000000" size="2" face="Verdana">Comprehensive
+        undo and redo support including end user adjustment of
+        levels and description strings.</font></li>
+    <li><font color="#000000" size="2" face="Verdana">Built in
+        functions to convert between the RGB and HSL colour
+        spaces.</font></li>
+    <li><font color="#000000" size="2" face="Verdana">Full file
+        save support.</font></li>
+    <li><font color="#000000" size="2" face="Verdana">Full
+        clipboard support</font></li>
+    <li><font color="#000000" size="2" face="Verdana">Comprehensive
+        collection of image processing functions including
+        brightness, contrast, gamma, HSL, blur, edge, noise, RGB,
+        mirror, negate and greyscale plus many others.</font></li>
+    <li><font color="#000000" size="2" face="Verdana">Selection
+        of histogram &amp; channel functions</font></li>
+    <li><font color="#000000" size="2" face="Verdana">Single
+        function support for GDI drawing &amp; printing.</font></li>
+    <li><font color="#000000" size="2" face="Verdana">Includes
+        GetPixel and SetPixel functions to allow end user
+        modification of bitmap data.</font></li>
+    <li><font color="#000000" size="2" face="Verdana">Fully
+        supports the UNICODE programming model.</font></li>
+</ul>
+
+<p><font color="#000000" size="2" face="Verdana">Internally the
+class makes use of the Microsoft DIBAPI code which is supplied
+with CDibImage in an unmodified form. The Microsoft code is very
+C/SDK based and does not sit very well with the object oriented
+C++ paradigm, hence one of the reasons I developed CDibImage. I
+am also very interested in image processing and wanted to
+implement something concrete to use in my own test programs. I
+also wanted something which was reusable and extensible so that I
+could easily allow new filters and working areas to be added
+without modifying the base code. All the image processing,
+clipboard and undo/redo support is original code developed by the
+author. Currently only DIB (aka Windows Bitmap files) are
+supported by CDibImage but it would not be much work to extend it
+to support other image file formats.</font></p>
+
+<p>&nbsp;</p>
+
+<table border="0">
+    <tr>
+        <td><font size="4" face="Verdana"><strong>Contents:</strong></font></td>
+    </tr>
+    <tr>
+        <td><a href="#History"><font face="Verdana">History</font></a></td>
+    </tr>
+    <tr>
+        <td><a href="#Installation"><font face="Verdana">Installation
+        Requirements</font></a></td>
+    </tr>
+    <tr>
+        <td><a href="#Classes"><font face="Verdana">Classes
+        Provided</font></a></td>
+    </tr>
+    <tr>
+        <td><a href="#Enhancements"><font face="Verdana">Planned
+        Enhancements</font></a></td>
+    </tr>
+    <tr>
+        <td><a href="#Shareware"><font face="Verdana">Shareware
+        Notice</font></a></td>
+    </tr>
+    <tr>
+        <td><a href="#Contact"><font face="Verdana">Contacting
+        the Author</font></a></td>
+    </tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p><a name="History"></a><font color="#000000" size="4"
+face="Verdana"><strong>HISTORY:</strong></font></p>
+
+<p><font color="#000000" size="3" face="Verdana"><strong>V1.0 (18
+November 1997)</strong></font></p>
+
+<ul>
+    <li><font color="#000000" size="2" face="Verdana">Initial
+        public release.</font></li>
+</ul>
+
+<p>&nbsp;</p>
+
+<p><a name="Installation"></a><font color="#000000" size="4"
+face="Verdana"><strong>INSTALLATION:</strong></font></p>
+
+<p><font color="#000000" size="2" face="Verdana">The classes are
+for Win32 only and have been tested with the following compilers:
+VC 4.1, 4.2 &amp; VC 5. To help keep the download size to a
+minimum, there is no install program. All you need to do is unzip
+the &quot;dibimage.zip&quot; file into a directory on your hard
+disk. Please note that the zip file uses long filenames so you
+will need to run an unzip program which preserves long filenames
+such as WinZip. From there you can view the CDibImage
+documentation (this file), or load up the demo application
+&quot;DibEdit&quot;. This program uses the CDibImage classes to
+demonstrate most of the features of CDibImage. Please note that
+the binary version of DibEdit included in the zip file was build
+with VC 4.2b so you will need the obligatory MFC dll's installed
+to run it. If you want to recompile it with your copy of Visual
+C++, then just load up the &quot;dibedit.mak&quot; file into
+Developer Studio and do a &quot;Rebuild All&quot;.</font></p>
+
+<p>&nbsp;</p>
+
+<p><a name="Classes"></a><font color="#000000" size="4"
+face="Verdana"><strong>CLASSES PROVIDED:</strong></font></p>
+
+<table border="0">
+    <tr>
+        <td><a href="#CWorkingArea"><font face="Verdana">CWorkingArea</font></a></td>
+    </tr>
+    <tr>
+        <td><a href="#CRectWorkingArea"><font face="Verdana">CRectWorkingArea</font></a></td>
+    </tr>
+    <tr>
+        <td><a href="#CUserDefinedFilter"><font face="Verdana">CUserDefinedFilter</font></a></td>
+    </tr>
+    <tr>
+        <td><a href="#C3By3Filter"><font face="Verdana">C3By3Filter</font></a></td>
+    </tr>
+    <tr>
+        <td><a href="#C5By5Filter"><font face="Verdana">C5By5Filter</font></a></td>
+    </tr>
+    <tr>
+        <td><a href="#C3By3MedianFilter"><font face="Verdana">C3By3MedianFilter</font></a></td>
+    </tr>
+    <tr>
+        <td><a href="#C7By7Filter"><font face="Verdana">C7By7Filter</font></a></td>
+    </tr>
+    <tr>
+        <td><a href="#CDibImage"><font face="Verdana">CDibImage</font></a></td>
+    </tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p><a name="CWorkingArea"></a><font color="#000000" size="3"
+face="Verdana"><strong>CWorkingArea</strong></font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This class
+encapsulates a working area. This is the area which any operation
+on a dibimage will only affect. The class is pure virtual and has
+been implemented in such a way that the user of CDibImage can
+implement a new class derived from it which CDibImage can use
+straight away. Examples could include a CCircleWorkingArea or
+CPolygonWorkingArea.</font></p>
+
+<p><font size="3" face="Verdana">virtual BOOL
+CWorkingArea::PointInSelection(const CPoint&amp; point)=0;</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This pure
+virtual function should return TRUE if the point is inside the
+working area otherwise FALSE.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font size="3" face="Verdana">virtual CRect
+CWorkingArea::BoundingRectangle();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This pure
+virtual function should return the bounding rectangle for the
+working area. This is used by CDibImage to help improve
+performance when a image processing effect is being performed. </font></p>
+
+<p>&nbsp;</p>
+
+<p><font size="3" face="Verdana">virtual CWorkingArea*
+CWorkingArea::Clone();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This pure
+virtual function should return a pointer to a newly allocated
+copy of this working area. This is used by CDibImage when copying
+a DIB to a new variable.</font></p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p><a name="CRectWorkingArea"></a><font color="#000000" size="3"
+face="Verdana"><strong>CRectWorkingArea</strong></font></p>
+
+<p><font size="3" face="Verdana">CRectWorkingArea::CRectWorkingArea(CRect
+rect);</font></p>
+
+<p><font size="2" face="Verdana">Constructs a rectangular working
+area given a CRect.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font size="3" face="Verdana">virtual BOOL
+CRectWorkingArea::PointInSelection(const CPoint&amp; point);</font></p>
+
+<p><font size="2" face="Verdana">Override of the pure virtual
+function of the parent class. In the case of a simple rectangular
+selection, it returns TRUE if the point &quot;point&quot; is
+inside the rectangle.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font size="3" face="Verdana">virtual CRect
+CRectWorkingArea::BoundingRectangle();</font></p>
+
+<p><font size="2" face="Verdana">Override of the pure virtual
+function of the parent class. In the case of a simple rectangular
+selection, it returns TRUE if the point &quot;point&quot; is
+inside the rectangle.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font size="3" face="Verdana">virtual CWorkingArea*
+CRectWorkingArea::Clone();</font></p>
+
+<p><font size="2" face="Verdana">Returns a newly allocated copy
+of this class.</font></p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p><a name="CUserDefinedFilter"></a><font color="#000000"
+size="3" face="Verdana"><strong>CUserDefinedFilter</strong></font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This is the base
+class from which all filter objects should be derived. The base
+class defines one pure virtual method which must be overridden in
+derived classes to provide a concrete class. </font></p>
+
+<p>&nbsp;</p>
+
+<p><font size="3" face="Verdana">virtual COLORREF
+CUserDefinedFilter::Filter(CDibImage&amp; dibImage, LPSTR
+lpDibBits, int x, int y)=0;</font></p>
+
+<p><font size="2" face="Verdana">Virtual function which takes a
+dib image, a pointer to its data bits and a position to filter.
+The return value is the filtered result.</font></p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p><a name="C3By3Filter"></a><font color="#000000" size="3"
+face="Verdana"><strong>C3By3Filter : public CUserDefinedFilter</strong></font></p>
+
+<p><font size="2" face="Verdana">This class implements a simple
+3*3 convolution kernel filter. The class includes 3 public member
+variables which represent the filter values. They are:</font></p>
+
+<p><font size="2" face="Verdana">int m_nValues[3][3]: The actual
+filter values<br>
+int m_nDivision: A scaling value which is applied after the
+convolution<br>
+int m_nBias: A bias value to add after the convolution<br>
+</font></p>
+
+<p>&nbsp;</p>
+
+<p><font size="3" face="Verdana">C3By3Filter::C3By3Filter();</font></p>
+
+<p><font size="2" face="Verdana">Standard Constructor</font></p>
+
+<p>&nbsp;</p>
+
+<p><font size="3" face="Verdana">virtual COLORREF
+C3By3Filter::Filter(CDibImage&amp; dibImage, LPSTR lpDibBits, int
+x, int y);</font></p>
+
+<p><font size="2" face="Verdana">Reimplementaion of the virtual
+function which takes a dib image, a pointer to its data bits and
+a position to filter. The return value is the filtered result.</font></p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p><a name="C5By5Filter"></a><font color="#000000" size="3"
+face="Verdana"><strong>C5By5Filter : public CUserDefinedFilter</strong></font></p>
+
+<p><font size="2" face="Verdana">This class implements a simple
+5*5 convolution kernel filter. The class includes 3 public member
+variables which represent the filter values. They are:</font></p>
+
+<p><font size="2" face="Verdana">int m_nValues[5][5]: The actual
+filter values<br>
+int m_nDivision: A scaling value which is applied after the
+convolution<br>
+int m_nBias: A bias value to add after the convolution<br>
+</font></p>
+
+<p>&nbsp;</p>
+
+<p><font size="3" face="Verdana">C5By5Filter::C5By5Filter();</font></p>
+
+<p><font size="2" face="Verdana">Standard Constructor</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">virtual COLORREF
+C5By5Filter::Filter(CDibImage&amp; dibImage, LPSTR lpDibBits, int
+x, int y);</font></p>
+
+<p><font size="2" face="Verdana">Reimplementation of the virtual
+function which takes a dib image, a pointer to its data bits and
+a position to filter. The return value is the filtered result.</font></p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p><a name="C3By3MedianFilter"></a><font color="#000000" size="3"
+face="Verdana"><strong>C3By3MedianFilter : public
+CUserDefinedFilter</strong></font></p>
+
+<p><font size="2" face="Verdana">This class implements a simple
+3*3 median filter.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">C3By3MedianFilter::C3By3MedianFilter();</font></p>
+
+<p><font size="2" face="Verdana">Standard Constructor.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">virtual COLORREF
+C3By3MedianFilter::Filter(CDibImage&amp; dibImage, LPSTR
+lpDibBits, int x, int y);</font></p>
+
+<p><font size="2" face="Verdana">Reimplementation of the virtual
+function which takes a dib image, a pointer to its data bits and
+a position to filter. The return value is the filtered result.</font></p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p><a name="C7By7Filter"></a><font color="#000000" size="3"
+face="Verdana"><strong>C7By7Filter : public CUserDefinedFilter</strong></font></p>
+
+<p><font size="2" face="Verdana">This class implements a simple
+7*7 convolution kernel filter. The class includes 3 public member
+variables which represent the filter values. They are:</font></p>
+
+<p><font size="2" face="Verdana">int m_nValues[7][7]: The actual
+filter values<br>
+int m_nDivision: A scaling value which is applied after the
+convolution<br>
+int m_nBias: A bias value to add after the convolution<br>
+</font></p>
+
+<p><font color="#000000" size="3" face="Verdana">C7By7Filter::C7By7Filter();</font></p>
+
+<p><font size="2" face="Verdana">Standard constructor</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">virtual COLORREF
+C7By7Filter::Filter(CDibImage&amp; dibImage, LPSTR lpDibBits, int
+x, int y);</font></p>
+
+<p><font size="2" face="Verdana">Reimplementation of the virtual
+function which takes a dib image, a pointer to its data bits and
+a position to filter. The return value is the filtered result.</font></p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p><a name="CDibImage"></a><font color="#000000" size="3"
+face="Verdana"><strong>CDibImage</strong></font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This is the main
+class which provides an MFC C++ class interface to Device
+Independent Bitmaps. </font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">CDibImage::CDibImage();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Standard
+Constructor</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">CDibImage::~CDibImage();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Standard
+destructor</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::Attach(HGLOBAL hGlobal);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This function
+attaches to a piece of global memory which contains a DIB inside
+it. This is used internally by the routines which load from file.
+It is also used by the clipboard functions in CDibImage.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">void
+CDibImage::Destroy();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This is the
+complement of CDibImage::Attach and releases the memory
+associated with it. It is called as part of the cleanup sequence
+in CDibImage::~CDibImage()</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::Create(CSize size, WORD nBitCount);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This creates a
+new dib given a size and a bitcount (1 mono, 4, 16 colors, 8 256
+colors, 15 32k colors, 16 64k colors and 24 16 million colors).
+Please bear in mind that currently the CDibImage class requires
+all DIBs to be in 24 bit colour to support any of the image
+processing functions.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">static WORD
+CDibImage::GetVersion();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This returns the
+version number of the CDibImage project. It currently returns 1.0
+encoded as 0x0100.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">static void
+CDibImage::RGBtoHSL(COLORREF rgb, double* H, double* S, double*
+L);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This static
+function performs conversion from the RGB (Red Green Blue) to HSL
+(Hue Saturation Luminance) colour space. Values are returned in
+the H, S &amp; L parameters. Please bear in min the HSL
+components are represented by real numbers whereas the input
+value rgb uses a Windows integer representation of the RGB colour
+space.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">static COLORREF
+CDibImage::HLStoRGB(const double&amp; H, const double&amp; L,
+const double&amp; S);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This static
+function performs conversion from the HSL (Hue Saturation
+Luminance) to RGB (Red Green Blue) colour space.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::Load(LPCTSTR lpszPathName);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This function
+loads a DIB from file given a filename &quot;lpszPathName&quot;.
+Internally the CDibImage::Attach function is used to attach to
+the memory image of the DIB.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::Load(HINSTANCE hInst, LPCTSTR lpResourceName);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This function
+loads a DIB from a resource. Unlike CBitmap::LoadBitmap, the
+palette information is preserved. Hinst is the instance handle to
+load from and lpResourceName is the name of the resource to load.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::Load(HINSTANCE hInst, UINT uID);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This function
+loads a DIB from a resource. Unlike CBitmap::LoadBitmap, the
+palette information is preserved. Hinst is the instance handle to
+load from and uID is the resource ID of the resource to load.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::Save(LPCTSTR lpszPathName);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This function
+saves a DIB to disk file. </font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::CopyToClipboard();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Copies the
+current working area of this DIB onto the clipboard.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::PasteFromClipboard();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Pastes the DIB
+on the clipboard into the DIB. Please note that it will
+completely replace the current dib.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">static BOOL
+CDibImage::PasteAvailable();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Static function
+which returns TRUE if a DIB is available on the clipboard for
+pasting.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">CDibImage::CDibImage(const
+CDibImage&amp; ds);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Standard C++
+copy constructor which makes this instance a copy of the
+&quot;ds&quot; DIB.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">CDibImage&amp;
+CDibImage::operator=(const CDibImage&amp; ds);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Standard C++
+operator= which makes this instance a copy of the &quot;ds&quot;
+DIB.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::CopySelection(CDibImage&amp; dib);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Copies the
+working area of DIB &quot;dib&quot; into this DIB. Please note
+that it will completely replace the current dib.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">void
+CDibImage::SetUndoSize(int nUndoSize);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Sets the size of
+the undo stack to associate with this DIB. Please note that the
+bigger the undo size, the more memory that will be required. This
+is important as large DIBs could consume a lot of memory. If you
+are performing an image processing function and you are not
+worried about about undo capabilities then set the undo size to
+0. This will improve performance as well as reduce memory
+requirements for your program.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">int
+CDibImage::UndoSize() const;</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Returns the
+current undo size for this DIB.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::SaveState(const CString&amp; sDescription);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Pushes the
+current state of the DIB onto the the Undo stack. This is
+performed internally before any operation which can modify the
+state of the DIB. The sDescription string can be used to
+associate a name with the operation which is about to take place.
+This is useful for implement customised text on an edit menu
+which supports Undo. See the DibEdit sample for an example of
+this.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::SaveState(UINT nID);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Pushes the
+current state of the DIB onto the the Undo stack. This is
+performed internally before any operation which can modify the
+state of the DIB. The nID is the string resource ID of a string
+can be used to associate a name with the operation which is about
+to take place. This is useful for implement customised text on an
+edit menu which supports Undo. See the DibEdit sample for an
+example of this.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::UndoAvailable();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Returns TRUE if
+there is currently something is on the undo stack for this DIB.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::Undo();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Performs a undo
+by pushing the current image onto the redo stack and popping the
+top image from the undo stack into the current image.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::Redo();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Performs a redo
+by pushing the current image onto the undo stack and popping the
+top image from the redo stack into the current image.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::RedoAvailable();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Returns TRUE if
+there is currently something is on the redo stack for this DIB.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">CString
+CDibImage::UndoDescription() const;</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Returns a string
+describing what the next undo will perform.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">CString
+CDibImage::RedoDescription() const;</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Returns a string
+describing what the next redo will perform.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">CWorkingArea*
+CDibImage::GetWorkingArea();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Returns a
+pointer to the working area currently associated with this DIB.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">void
+CDibImage::SetWorkingArea(CWorkingArea* pWorkingArea);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Sets the working
+area currently associated with this DIB. The working area is the
+area outside of which processing functions will not affect this
+DIB. </font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">int
+CDibImage::ColorsUsed() const;</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Counts the
+number of unique colors in this DIB. <em>(Currently not
+implemented)</em></font></p>
+
+<p>&nbsp;</p>
+
+<p><font face="Verdana">LPSTR CDibImage::GetDIBBits()</font></p>
+
+<p><font size="2" face="Verdana">This returns a pointer to the
+actual DIB data. </font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::SetColor(COLORREF color);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Sets the colour
+of all the pixels inside the working area to &quot;color&quot;.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::Flip();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Flips the pixels
+inside the working area for this DIB vertically.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::Mirror();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Flips the pixels
+inside the working area for this DIB horizontally.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::AdjustBrightness(int Percentage);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Adjusts the
+brightness of the pixels inside the working area by a certain
+amount. 100 means no change, less than 100 will make the image
+darker and greater than 100 will make the image brighter.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::AdjustContrast(int Percentage);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Adjusts the
+contrast of the pixels inside the working area by a certain
+amount. 100 means no change, less than 100 will decrease the
+contrast and greater than 100 will increase the contrast of the
+image. This corresponds to stretching the histogram of the image
+horizontally about the centre point of 127.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::AdjustGammaCorrection(float Value);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Changes the
+gamma correction of the image to &quot;Value&quot;.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::AdjustHighLight(int Percentage);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This increases
+the brightness of the light areas (&gt; 170 value) by a certain
+percentage. This corresponds to increasing the height of the last
+1/3 of the histogram.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::AdjustMidtone(int Percentage);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This increases
+the brightness of the midtone areas (&gt;= 85 &amp; &lt;= 170
+value) by a certain percentage. This corresponds to increasing
+the height of the middle 1/3 of the histogram.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::AdjustShadow(int Percentage);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This increases
+the brightness of the dark areas (&lt; 85 value) by a certain
+percentage. This corresponds to increasing the height of the
+first 1/3 of the histogram.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::AdjustHue(int Percentage);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This increases
+the hue of the working area by a certain percentage. 100 means no
+change, less than 100 decreases the hue content and greater than
+100 will increase the image brighter.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::AdjustSaturation(int Percentage);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This increases
+the colour saturation of the working area by a certain
+percentage. 100 means no change, less than 100 decreases the
+saturation content and greater than 100 will increase the
+saturation content.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::AdjustHSL(int PercentHue, int PercentSaturation, int
+PercentLuminosity);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This increases
+the hue, saturation and luminosity of the working area in one
+function call. This function is provided in addition to the
+functions to individually changes the values as the 3 values are
+calculated for each individucal function, hence modifying the
+values at once is much quicker.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::AdjustRed(int Percentage);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This increases
+the red content of the working area by a certain percentage. 100
+means no change, less than 100 decreases the red content and
+greater than 100 will increase the content.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::AdjustGreen(int Percentage);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This increases
+the green content of the working area by a certain percentage.
+100 means no change, less than 100 decreases the green content
+and greater than 100 will increase the content.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::AdjustBlue(int Percentage);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This increases
+the blue content of the working area by a certain percentage. 100
+means no change, less than 100 decreases the green content and
+greater than 100 will increase the content.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::Greyscale();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This converts
+the contents of the working area to a greyscale.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::Negate();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This negates the
+contents of the working area.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::FindEdgesFilter();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Applying this
+filter to a dib will emphasise the edges found in the working
+area.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::FindVerticalEdgesFilter();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Applying this
+filter to a dib will emphasise the vertical edges found in the
+working area.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::FindHorizontalEdgesFilter();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Applying this
+filter to a dib will emphasise the horizontal edges found in the
+working area.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::BlurFilter();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Applying this
+filter to a dib will blur the working area.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::AddNoiseFilter(int Percentage);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Applying this
+filter to a dib will add a uniform noise to the working area. The
+Percentage will determine the coverage of the noise. A value of 1
+will mean every 100 pixel on average will have up to color value
+modified by up to 128.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::MedianFilter();</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Applying this
+filter to a dib will perform a median filter on the working area.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::UserDefinedFilter(CUserDefinedFilter&amp; Filter);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This function
+allows any user-defined filter to be applied to this DIB. You can
+develop you own filters by deriving from CUserDefinedFilter and
+implementing the pure virtual function Filter().</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::SplitChannels(CDibImage&amp; red, CDibImage&amp;
+green, CDibImage&amp; blue);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This function
+will separate the contents of this DIB into 3 new DIBs which
+represent the 3 constituent RGB channels. The three channels are
+returned in the variables &quot;red&quot;, &quot;green&quot;
+&amp; &quot;blue&quot;</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::CombineChannels(const CDibImage&amp; red, const
+CDibImage&amp; green, const CDibImage&amp; blue);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This function is
+the corollary of the function SplitChannels and will combine 3
+DIBs into this DIB which represents the 3 input channels.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::GetRedChannel(CDibImage&amp; red);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This function
+will extract the red channel from this DIB and put the result
+into the variable &quot;red&quot;.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::GetGreenChannel(CDibImage&amp; green);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This function
+will extract the green channel from this DIB and put the result
+into variable &quot;green&quot;.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::GetBlueChannel(CDibImage&amp; blue);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This function
+will extract the blue channel from this DIB and put the result
+into variable &quot;blue&quot;.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::Draw(CDC&amp; dc, const CRect* rcDst=NULL, const
+CRect* rcSrc=NULL, CPalette* pPal=NULL);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This function
+will draw this DIB unto the device context &quot;dc&quot;. The
+destination rectangle and source rectangles are rcDst amd rcSrc
+respectively. Leaving these values NULL will use the image
+rectangle as a default. The palette to use is represented by
+pPal. Again leaving this NULL, will use the palette associated
+with this DIB.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">CSize
+CDibImage::Size() const;</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Returns the size
+of this DIB as a CSize variable.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">CRect
+CDibImage::Rect() const;</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Returns the size
+of this DIB as a CRect variable.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">int
+CDibImage::Width() const;</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Returns the
+width of this DIB as an integer.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">int
+CDibImage::Height() const;</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Returns the
+height of this DIB as an integer.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">int
+CDibImage::ScanWidth() const;</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">Returns the scan
+line width associated with this DIB in bytes. This values is
+dependent on the color depth of this DIB and the DWORD alignment
+which is used for DIBs.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">int
+CDibImage::BitsPerPixel() const;</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This returns the
+number of bits used for each pixel. Possible values are 1 (Mono),
+4 (16 Colors), 8 (256 Colors), 16 (56K Color), 24 (16M Color) or
+32 (16M Color + transparency).</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::GetPixel(int x, int y, COLORREF&amp; value, LPSTR
+lpDibBits = NULL) const;</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This returns the
+pixel colour at a certain position at offset (x,y) in this DIB.
+The value is returned in &quot;value&quot;. The lpDibBits value
+is a pointer to the pixel data. Normally inside double loops for
+area image effects this should be calculated once outside of the
+loop by calling </font><font size="2" face="Verdana">GetDIBBits()</font><font
+color="#000000" size="2" face="Verdana">.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::SetPixel(int x, int y, const COLORREF&amp; value,
+LPSTR lpDibBits = NULL);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This sets the
+pixel colour at a certain position at offset (x,y) in this DIB.
+The lpDibBits value is a pointer to the pixel data. Normally
+inside double loops for area image effects this should be
+calculated once outside of the loop by calling </font><font
+size="2" face="Verdana">GetDIBBits()</font><font color="#000000"
+size="2" face="Verdana">.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::GetRedHistogram(int* RedChannel, int nSize);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This returns an
+array of values in &quot;RedChannel&quot; up to size
+&quot;nSize&quot; with a count in each which represents how many
+pixels in the working area had a red value equal to the offset
+into RedChannel.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::GetGreenHistogram(int* GreenChannel, int nSize);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This returns an
+array of values in &quot;GreenRedChannel&quot; up to size
+&quot;nSize&quot; with a count in each which represents how many
+pixels in the working area had a green value equal to the offset
+into GreenChannel.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::GetBlueHistogram(int* BlueChannel, int nSize);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This returns an
+array of values in &quot;BlueChannel&quot; up to size
+&quot;nSize&quot; with a count in each which represents how many
+pixels in the working area had a blue value equal to the offset
+into BlueChannel.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font color="#000000" size="3" face="Verdana">BOOL
+CDibImage::GetHistogram(int* RedChannel, int nRedSize, int*
+GreenChannel, int nGreenSize, int* BlueChannel, int nBlueSize);</font></p>
+
+<p><font color="#000000" size="2" face="Verdana">This returns 3
+arrays which contain the histogram information for each of the 3
+channels. This allows you to more quickly perform what
+GetRedHistogram, GetGreenHistogram and GetBlueHistogram allow you
+to do individually.</font></p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p><a name="Enhancements"></a><font color="#000000" size="4"
+face="Verdana"><strong>PLANNED ENHANCEMENTS:</strong></font></p>
+
+<ul>
+    <li><font color="#000000" size="2" face="Verdana">See the top
+        of dibimage.cpp for a list of functions which are being
+        considered for inclusion in the next version of
+        CDibImage.The &quot;DibEdit&quot; sample contains a
+        number of disabled menu items which match the functions
+        which are currently not implemented.</font></li>
+    <li><font color="#000000" size="2" face="Verdana">If you have
+        any other suggested additions, comments or bug fixes,
+        please let me know so that I can try my best to
+        incorporate them into the next version of CDibImage.</font><font
+        face="Verdana"> </font></li>
+</ul>
+
+<p>&nbsp;</p>
+
+<p><a name="Shareware"></a><font color="#000000" size="4"
+face="Verdana"><strong>SHAREWARE NOTICE:</strong></font></p>
+
+<p><font color="#000000" size="2" face="Verdana">CDibImage is
+shareware and this trial version is a fully functional evaluation
+copy. This means that you are free to evaluate CDibImage for up
+to 30 days. After this period if you are still using the
+CDibImage classes and/or wish to include it in a project of
+yours, then you are legally obliged to register CDibImage with
+the author. Registration will entitle you to comprehensive email
+support from the author. The cost is $30 US dollars. Payment
+should be made by cheque and be made out to:</font></p>
+
+<address>
+    <font color="#000000" size="2" face="Verdana">PJ Naughter,<br>
+    Cahore,<br>
+    Ballygarrett,<br>
+    Gorey,<br>
+    Co. Wexford.<br>
+    </font>
+</address>
+
+<p>&nbsp;</p>
+
+<p><a name="Contact"></a><font color="#000000" size="4"
+face="Verdana"><strong>CONTACTING THE AUTHOR</strong></font></p>
+
+<p><font color="#000000" size="2" face="Verdana">PJ Naughter<br>
+Email: </font><a href="mailto:pjn@indigo..ie"><font
+color="#000000" size="2" face="Verdana">pjn@indigo.ie</font></a><font
+color="#000000" size="2" face="Verdana"><br>
+Web: </font><a href="http://indigo.ie/~pjn"><font color="#000000"
+size="2" face="Verdana">http://indigo.ie/~pjn</font></a><font
+color="#000000" size="2" face="Verdana"><br>
+18th November 1997<br>
+</font></p>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+      package="exam.Widget"
+      android:versionCode="1"
+      android:versionName="1.0">
+    <application android:icon="@drawable/icon" android:label="@string/app_name">
+        <activity android:name=".Widget"
+                  android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ReadResource" android:label="ReadResource" />
+        <activity android:name=".ReadResource2" android:label="ReadResource2" />
+        <activity android:name=".StyleTest" android:label="StyleTest" />
+        <activity android:name="ThemeTest" 
+        	android:theme="@style/mytheme" 
+        	android:label="ThemeTest" />
+        <activity android:name=".SystemTheme" 
+        	android:theme="@android:style/Theme.Dialog" 
+        	android:label="SystemTheme" />
+        <activity android:name=".LandPort" android:label="LandPort" />
+        <activity android:name=".TextViewAttr" android:label="TextViewAttr" />
+        <activity android:name=".EditableTest" android:label="EditableTest" />
+        <activity android:name=".SpannableTest" android:label="SpannableTest" />
+        <activity android:name=".TextChange" android:label="TextChange" />
+        <activity android:name=".EditLimit" android:label="EditLimit" />
+        <activity android:name=".EditSelect" android:label="EditSelect" />
+        <activity android:name=".InputType" android:label="InputType" />
+        <activity android:name=".ShowHideKey" android:label="ShowHideKey" />
+        <activity android:name=".AdjustKey1" android:label="AdjustKey1" />
+        <activity android:name=".AdjustKey2" android:label="AdjustKey2" 
+        	android:windowSoftInputMode="adjustResize" 
+        	/>
+        <activity android:name=".NoNinePatch" android:label="NoNinePatch" />
+        <activity android:name=".NinePatch" android:label="NinePatch" />
+        <activity android:name=".RadioTest" android:label="RadioTest" />
+        <activity android:name=".ArrowButton" android:label="ArrowButton" />
+        <activity android:name=".ImageButtonTest" android:label="ImageButtonTest" />
+        <activity android:name=".ListTest" android:label="ListTest" />
+        <activity android:name=".ListFromArray" android:label="ListFromArray" />
+        <activity android:name=".ListAttr" android:label="ListAttr" />
+        <activity android:name=".ListAddDel" android:label="ListAddDel" />
+        <activity android:name=".ListIconText" android:label="ListIconText" />
+        <activity android:name=".ListOfViews" android:label="ListOfViews" />
+        <activity android:name=".ListOnly" android:label="ListOnly" />
+        <activity android:name=".SpinnerTest" android:label="SpinnerTest" />
+        <activity android:name=".GridTest" android:label="GridTest" />
+        <activity android:name=".GalleryTest" android:label="GalleryTest" />
+        <activity android:name=".ProgressBarTest" android:label="ProgressBarTest" />
+        <activity android:name=".ProgressTitle" android:label="ProgressTitle" />
+        <activity android:name=".ProgressTitle2" android:label="ProgressTitle2" />
+        <activity android:name=".SeekBarTest" android:label="SeekBarTest" />
+        <activity android:name=".Rating" android:label="Rating" />
+        <activity android:name=".SoundEdit" android:label="SoundEdit" />
+        <activity android:name=".NumEdit" android:label="NumEdit" />
+        <activity android:name=".Attribute" android:label="Attribute" />
+        <activity android:name=".SoundEdit2" android:label="SoundEdit2" />
+        <activity android:name=".Measuring" android:label="Measuring" />
+        <activity android:name=".RainbowTest" android:label="RainbowTest" />
+        <activity android:name=".ScrollViewTest" android:label="ScrollViewTest" />
+        <activity android:name=".HScrollViewTest" android:label="HScrollViewTest" />
+        <activity android:name=".WebViewTest" android:label="WebViewTest" />
+
+    </application>
+    <uses-sdk android:minSdkVersion="7" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+</manifest> 

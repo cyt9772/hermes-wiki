@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="fill_parent" android:layout_height="fill_parent"
+        android:orientation="vertical">
+        <TextView android:id="@+id/Example"
+             android:layout_width="fill_parent" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/UiDirect"
+            android:layout_width="fill_parent" android:layout_height="wrap_content"
+            android:text="@string/string_UiDirect"/>
+        <Button android:id="@+id/UiThread"
+            android:layout_width="fill_parent" android:layout_height="wrap_content"
+            android:text="@string/string_UiThread"/>
+        <Button android:id="@+id/UiHandler"
+            android:layout_width="fill_parent" android:layout_height="wrap_content"
+            android:text="@string/string_UiHandler"/>
+</LinearLayout>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================== -->
+<!--  app/dialog examples strings  -->
+<!-- ============================== -->
+<resources>
+    <string name="app_name">Dialog Two Button Sample</string>
+    <string name="activity_alert_dialog">App/Dialog</string>
+    <string name="alert_dialog_two_buttons">다이얼로그 메세지</string>
+    <string name="alert_dialog_two_buttons_title">
+        두가지 버튼를 사용하는 다이얼로그  샘플입니다.
+    </string>    
+    <string name="date_dialog_title">일자(DatePicker) 다이얼로그  샘플입니다.</string>
+    <string name="time_dialog_title">시간(TimePicker) 다이얼로그  샘플입니다.</string>
+    <string name="alert_dialog_ok">OK</string>
+    <string name="alert_dialog_cancel">Cancel</string>
+</resources>

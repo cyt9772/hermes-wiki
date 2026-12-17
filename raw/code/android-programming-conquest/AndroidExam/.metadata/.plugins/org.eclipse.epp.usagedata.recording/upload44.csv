@@ -1,0 +1,26 @@
+what,kind,bundleId,bundleVersion,description,time
+activated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266142038791
+executed,command,org.eclipse.ltk.ui.refactoring,3.4.100.v20090604,"org.eclipse.ltk.ui.refactoring.commands.deleteResources",1266142038799
+executed,command,org.eclipse.ui,3.5.1.M20090902-1000,"org.eclipse.ui.edit.delete",1266142038799
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039066
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039067
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039067
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039069
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039069
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039070
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039071
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039071
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039072
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039072
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039073
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039074
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039075
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039076
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039076
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039077
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039078
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039078
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039079
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039080
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039081
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039082

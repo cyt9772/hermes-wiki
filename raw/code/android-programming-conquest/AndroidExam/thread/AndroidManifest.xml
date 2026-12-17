@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+      package="exam.thread"
+      android:versionCode="1"
+      android:versionName="1.0">
+    <application android:icon="@drawable/icon" android:label="@string/app_name">
+        <activity android:name=".thread"
+                  android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ThreadTest" android:label="ThreadTest" />
+        <activity android:name=".HandlerTest" android:label="HandlerTest" />
+        <activity android:name=".LooperTest" android:label="LooperTest" />
+        <activity android:name=".Upload" android:label="Upload" />
+        <activity android:name=".Post" android:label="Post" />
+        <activity android:name=".ANR" android:label="ANR" />
+        <activity android:name=".ANR2" android:label="ANR2" />
+        <activity android:name=".LongTime" android:label="LongTime" />
+        <activity android:name=".LongTime2" android:label="LongTime2" />
+        <activity android:name=".LongTime3" android:label="LongTime3" />
+        <activity android:name=".LongTime4" android:label="LongTime4" />
+        <activity android:name=".LongTime5" android:label="LongTime5" />
+        <activity android:name=".BackWork" android:label="BackWork" />
+        <activity android:name=".BackWork2" android:label="BackWork2" />
+        <activity android:name=".BackWork3" android:label="BackWork3" />
+
+    </application>
+    <uses-sdk android:minSdkVersion="7" />
+
+</manifest> 

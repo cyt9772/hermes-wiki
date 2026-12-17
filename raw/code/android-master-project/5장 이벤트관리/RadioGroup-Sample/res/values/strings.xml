@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Radio Button Group Sample Project</string>
+    <string name="radio_group_breakfast">Breakfast</string>
+    <string name="radio_group_lunch">Lunch</string>
+    <string name="radio_group_dinner">Dinner</string>
+    <string name="radio_group_all">All of them</string>
+    <string name="radio_group_selection">"당신의 선택은  "</string>
+    <string name="radio_group_clear">Clear</string>
+    <string name="radio_group_snack">Snack</string>
+    <string name="radio_group_none">(none)</string>
+</resources>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:orientation="vertical"   
+  android:layout_width="fill_parent"
+  android:layout_height="fill_parent">
+  <TextView android:layout_width="fill_parent" 
+     android:layout_height="wrap_content"
+     android:text="Calulation NDK 데모" 
+     android:textSize="16sp"/>   
+     <LinearLayout	android:orientation="horizontal" 
+		android:layout_width="fill_parent" 
+		android:layout_height="wrap_content">
+        <EditText android:layout_width="wrap_content" 
+             android:layout_height="wrap_content" 
+             android:id="@+id/value1"
+             android:hint="Value 1">
+        </EditText>
+        <TextView android:layout_width="wrap_content"
+             android:layout_height="wrap_content" 
+             android:layout_marginLeft="5dip"     
+             android:text="+"
+             android:textSize="26sp"              
+             android:id="@+id/display"> 
+        </TextView>
+        <EditText android:layout_width="wrap_content"  
+             android:layout_height="wrap_content"
+             android:layout_marginLeft="5dip"     
+             android:id="@+id/value2"
+             android:hint="Value 2">
+        </EditText>
+        <Button android:layout_width="30dip"         
+             android:layout_height="wrap_content" 
+             android:layout_marginLeft="5dip"     
+             android:id="@+id/buttonCalc"
+             android:text="=">
+        </Button>  
+        <TextView android:layout_width="wrap_content"
+             android:layout_height="wrap_content" 
+             android:layout_marginLeft="5dip"
+             android:text="result"
+             android:textSize="26sp" 
+             android:id="@+id/result">
+        </TextView>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" 
+		android:layout_width="fill_parent"
+		android:layout_height="wrap_content">
+        <Button android:id="@+id/add" 
+             android:layout_width="40dip"
+             android:layout_height="wrap_content" 
+             android:text="+"
+             android:textSize="26sp">
+        </Button>
+        <Button android:id="@+id/mul" 
+             android:layout_width="40dip"
+             android:layout_height="wrap_content" 
+             android:layout_marginLeft="30dip"
+             android:text="*"
+             android:textSize="26sp">
+        </Button>
+        <Button android:id="@+id/div" 
+             android:layout_width="40dip"
+             android:layout_height="wrap_content" 
+             android:text="/"
+             android:layout_marginLeft="30dip"
+             android:textSize="26sp">
+        </Button>
+    </LinearLayout>
+</LinearLayout>

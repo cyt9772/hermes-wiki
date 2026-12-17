@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OptionMenu Sample Project</string>
+    <string name="layout_vertical">Vertical</string>
+    <string name="layout_horizontal">Horizontal</string>
+    <string name="layout_top">Top</string>
+    <string name="layout_middle">Middle</string>
+    <string name="layout_bottom">Bottom</string>
+    <string name="layout_left">Left</string>
+    <string name="layout_center">Center</string>
+    <string name="layout_right">Right</string>
+    <string name="layout_a">A</string>
+    <string name="layout_b">B</string>
+    <string name="layout_c">C</string>
+</resources>

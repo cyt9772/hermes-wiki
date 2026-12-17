@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Linear and Relative Layout Sample</string>
+    <string name="layout_instructions">Type Here:</string>
+    <string name="layout_cancel">Cancel</string>
+    <string name="layout_ok">OK</string>
+</resources>

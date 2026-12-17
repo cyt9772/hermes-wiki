@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Progress Dialog Thread 예제 Sample</string>
+    <string name="activity_alert_dialog">App/Dialog</string>
+    <string name="string_UiDirect">첫번째  UI 관리 샘플입니다.</string>
+    <string name="string_UiThread">두번째 runOnUiThread 샘플입니다..</string>    
+    <string name="string_UiHandler">세번째 Handler 샘플입니다.</string>
+
+    <string name="alert_dialog_hide">Hide</string>     
+    <string name="alert_dialog_cancel">Cancel</string>
+</resources>

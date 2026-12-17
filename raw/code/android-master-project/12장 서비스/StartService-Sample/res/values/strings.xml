@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hello">Hello World, notifyActivity!</string>
+    <string name="app_name">Start Service Sample</string>
+    <string name="notifying_service">This service will update a notification
+                  every 5 seconds for a minute</string>
+    <string name="status_bar_happy_message">I am happy</string>
+    <string name="status_bar_ok_message">I am ok</string>
+    <string name="status_bar_sad_message">I am sad</string>
+    <string name="status_bar_mood_title">Mood ring</string>
+</resources>

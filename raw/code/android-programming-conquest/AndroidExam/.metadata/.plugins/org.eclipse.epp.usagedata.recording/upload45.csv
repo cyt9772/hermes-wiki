@@ -1,0 +1,26 @@
+what,kind,bundleId,bundleVersion,description,time
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039083
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039084
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039084
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039085
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039086
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039087
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039088
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039088
+error,log,,,"Unable to get nature of project 'LunarLander'.",1266142039089
+activated,view,org.eclipse.mylyn.tasks.ui,3.3.1.v20091215-0000-e3x,"org.eclipse.mylyn.tasks.ui.views.tasks",1266142040863
+activated,view,org.eclipse.ui.views,3.4.1.M20090826-0800,"org.eclipse.ui.views.ContentOutline",1266142043350
+activated,editor,org.eclipse.jdt.ui,3.5.1.r351_v20090821-0800,"org.eclipse.jdt.ui.CompilationUnitEditor",1266142046097
+deactivated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266142054085
+activated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266142057974
+deactivated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266142058979
+activated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266142102590
+deactivated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266142106863
+activated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266142120680
+deactivated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266142136315
+activated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266142139466
+deactivated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266142157505
+executed,command,org.eclipse.ui,3.5.1.M20090902-1000,"org.eclipse.ui.edit.copy",1266142164490
+executed,command,org.eclipse.ui,3.5.1.M20090902-1000,"org.eclipse.ui.edit.paste",1266142166471
+executed,command,org.eclipse.ui,3.5.1.M20090902-1000,"org.eclipse.ui.edit.paste",1266142169712
+executed,command,org.eclipse.ui,3.5.1.M20090902-1000,"org.eclipse.ui.edit.paste",1266142171023

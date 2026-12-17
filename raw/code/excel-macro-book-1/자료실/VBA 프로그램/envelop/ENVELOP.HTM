@@ -1,0 +1,84 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=ks_c_5601-1987">
+<META NAME="Generator" CONTENT="Microsoft Word 97">
+<TITLE>편지봉투쓰기</TITLE>
+<META NAME="Version" CONTENT="8.0.3720">
+<META NAME="Date" CONTENT="1/29/97">
+<META NAME="Template" CONTENT="C:\Program Files\Microsoft Office\Office\HTML.DOT">
+</HEAD>
+<BODY TEXT="#000000" LINK="#0000ff" VLINK="#800080" BGCOLOR="#ccffcc">
+
+<TABLE CELLSPACING=0 BORDER=0 CELLPADDING=6 WIDTH=615>
+<TR><TD VALIGN="TOP">
+<FONT FACE="System" LANG="KO"><P></FONT><B><FONT FACE="돋움" LANG="KO" SIZE=5>편지봉투쓰기</B></FONT></TD>
+</TR>
+</TABLE>
+
+<FONT FACE="돋움" LANG="KO"><P>이 프로그램은 필자가 필자 및 필자의 회사에서 사용하기 위하여 만든 것이며 실제 사용하고 있는 것으로 Excel VBA 독자의 요청에 의해 배포해 드리는 것입니다. 외부에 배포를 위해 만든 것이 아니므로 혹시 미흡한 점이 있더라도 양해하여 주시기 바라며 의문 사항은 </FONT><FONT FACE="System" LANG="KO">필자에게</FONT><FONT FACE="돋움" LANG="KO"> 문의하여 주시기 바랍니다. 마지막에서 다운로드를 받으시면 아래의 내용 및 프로그램과 연습파일 등 모두 들어 있으므로 아래의 내용들은 다운을 받지 않으셔도 됩니다. - 필자 -</P>
+<P>이 프로그램은 편지봉투에 붙일 받는 사람의 이름, 직위, 회사명, 우편번호, 주소 등을 인쇄용지 또는 스티커에 프린트하기 위하여 제작하였습니다. </P>
+</FONT><FONT FACE="System" LANG="KO"><P><IMG SRC="env_1.gif" WIDTH=450 HEIGHT=216></P>
+</FONT><FONT FACE="돋움" LANG="KO"><P>1. 주소록작성</P>
+<P>봉투쓰기에 사용할 주소록은 별도의 Excel Sheet에 작성하는 것을 원칙으로 하며 필요하다면 프로그램 내의 '주소_ST' 시트에 직접 작성할 수 있습니다. 별도의 Excel Sheet에 작성하는 경우 다음 사항에 유의하여야 합니다.</P>
+<P>(1) 반드시 다음표의 타이틀을 모두 포함하여야 하며 표와 같은 문자로 작성된 타이틀이어야 합니다. 타이틀은 모두 표와 같이 글자 사이를 붙여서 써야 합니다. 순서는 상관이 없으며 아래 6개의 타이틀 이외의 타이틀이 더 있어도 상관이 없습니다. 그러나 아래 6개의 타이틀에 대하여는 자료가 없는 경우에도 타이틀은 있어야 합니다. 주소는 반드시 자료가 기록되어 있어야 합니다. 주소에 자료가 없으면 그 사람의 자료는 제외되게 됩니다. 주소록이 기록된 시트에는 타이틀을 가진 표 이외에 다른 불필요한 내용이 있어서는 안됩니다. 작성된 주소록은 적절한 이름으로 저장을 합니다.</P></FONT>
+<TABLE BORDER CELLSPACING=1 CELLPADDING=6 WIDTH=738>
+<TR><TD WIDTH="17%" VALIGN="TOP">
+<FONT FACE="System" LANG="KO"><P></FONT><FONT FACE="돋움" LANG="KO">성명</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<FONT FACE="돋움" LANG="KO"><P>회사</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<FONT FACE="돋움" LANG="KO"><P>직위</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<FONT FACE="돋움" LANG="KO"><P>부서</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<FONT FACE="돋움" LANG="KO"><P>우편번호</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<FONT FACE="돋움" LANG="KO"><P>주소</FONT></TD>
+</TR>
+<TR><TD WIDTH="17%" VALIGN="TOP">
+<FONT FACE="System" LANG="KO"><P>　</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<FONT FACE="System" LANG="KO"><P>　</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<FONT FACE="System" LANG="KO"><P>　</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<FONT FACE="System" LANG="KO"><P>　</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<FONT FACE="System" LANG="KO"><P>　</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<FONT FACE="System" LANG="KO"><P>　</FONT></TD>
+</TR>
+</TABLE>
+
+<FONT FACE="System" LANG="KO"><P><IMG SRC="env_2.gif" WIDTH=461 HEIGHT=128></P>
+</FONT><FONT FACE="돋움" LANG="KO"><P>2. 주소록 읽어 들이기</P>
+<P>프로그램의 표지에서 '열기'버튼을 누릅니다. 파일상자가 나오면 주소록이 저장된 파일을 선택하고 확인버튼을 누릅니다. 잠시 후에 읽어 들이기가 완료됩니다. 프로그램 내의 '주소_ST' 시트에 직접 작성한 경우에는 '열기'버튼을 사용하실 필요가 없습니다. </P>
+</FONT><FONT FACE="System" LANG="KO"><P><IMG SRC="env_4.gif" WIDTH=296 HEIGHT=132></P>
+</FONT><FONT FACE="돋움" LANG="KO"><P>3. 봉투쓰기</P>
+<P>프로그램의 표지에서 '봉투쓰기'버튼을 누릅니다. 대화상자가 나오면서 주소록에 기록된 이름이 가나다순으로 정렬되어 두개의 목록상자에 나타납니다. 좌측상자는 프린트를 시작할 이름이고 우측상자는 프린트를 마칠 이름입니다. 즉, 누구부터 누구까지 프린트할 것인지를 정하는 것입니다. </P>
+</FONT><FONT FACE="System" LANG="KO"><P><IMG SRC="env_5.gif" WIDTH=297 HEIGHT=162></P>
+</FONT><FONT FACE="돋움" LANG="KO"><P>4. 프린트하기</P>
+<P>프린트 버튼을 누르면 프린트가 됩니다.</P>
+<P>&lt;서식설정하기&gt;</P>
+<P>프린트할 서식을 설정하지 않았으면 '규격설정' 버튼을 눌러 규격을 설정합니다. </P>
+</FONT><FONT FACE="System" LANG="KO"><P><IMG SRC="env_3.gif" WIDTH=391 HEIGHT=197></P>
+</FONT><FONT FACE="돋움" LANG="KO"><P>(1) 페이지당 주소갯수</P>
+<P>한 페이지에 프린트할 주소의 갯수는 20개까지 선택할 수 있습니다. </P>
+<P>(2) 글씨크기</P>
+<P>글씨크기는 24규격까지 선택하여 설정할 수 있습니다. 숫자를 선택하면 글씨크기를 즉시 볼 수 있습니다.</P>
+<P>(3) 존칭어 지정</P>
+<P>님, 귀하, 님께 등과 같이 직위에 붙을 존칭어를 기록할 수 있습니다. 직위가 공난일 경우에는 이름 뒤에 붙습니다.</P>
+<P>(4) 좌측여백 및 상측여백 지정</P>
+<P>용지의 좌측 및 상측의 여백을 지정할 수 있습니다. 인쇄시의 쪽설정에서 여백설정시와 같은데 이 여백의 단위는 Cm로 추정됩니다.</P>
+<P>(5) 가로길이 지정</P>
+<P>주소가 기록될 가로 길이를 지정할 수 있습니다. 이 길이는 시트에서 열넓이를 지정하는 경우와 같이 표준 글꼴의 글자수로 지정합니다. 세로 길이는 주어진 조건에 따라 자동으로 계산됩니다. </P>
+<P>(6) 가로간격 및 세로간격 지정</P>
+<P>주소와 주소 사이의 여백을 지정할 수 있습니다. 가로간격은 표준 글꼴의 글자수로 지정되며 세로간격은 시트에서 행높이를 지정하는 경우와 같은데 Point수로 추정됩니다.</P>
+<P>(7) 시험인쇄</P>
+<P>여백, 길이, 간격 등을 숫자로 지정하기 때문에 이것만으로 규격을 설정하기에는 무리가 있습니다. 따라서 시험인쇄 버튼을 눌러 인쇄를 시험하여 보고 다시 조정하는 방법으로 하는 것이 좋을 것입니다. </P>
+<P>(8) 규격세팅</P>
+<P>종료버튼을 누르면 규격이 세팅되고 저장됩니다. 이후 같은 규격으로 프린트할 경우에는 규격설정을 다시 할 필요가 없습니다.</P>
+<P>　</P>
+<P>다운로드 : </FONT><A HREF="envelop.zip"><FONT FACE="돋움" LANG="KO" COLOR="#ff0000">봉투쓰기 프로</FONT></A></P>
+<FONT FACE="System" LANG="KO"><P>사용문의는 </FONT><A HREF="mailto:jwkim@tinc.co.kr"><FONT FACE="System" LANG="KO">필자에게</FONT></A></P></BODY>
+</HTML>

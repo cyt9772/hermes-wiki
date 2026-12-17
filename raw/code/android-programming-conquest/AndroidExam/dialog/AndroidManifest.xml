@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+      package="exam.dialog"
+      android:versionCode="1"
+      android:versionName="1.0">
+    <application android:icon="@drawable/icon" android:label="@string/app_name">
+        <activity android:name=".dialog"
+                  android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".DialogTest" android:label="DialogTest" />
+        <activity android:name=".DialogButton" android:label="DialogButton" />
+        <activity android:name=".Cancelable" android:label="Cancelable" />
+        <activity android:name=".ShowDialog" android:label="ShowDialog" />
+        <activity android:name=".ErrorMessage1" android:label="ErrorMessage1" />
+        <activity android:name=".ErrorMessage2" android:label="ErrorMessage2" />
+        <activity android:name=".Question1" android:label="Question1" />
+        <activity android:name=".Question2" android:label="Question2" />
+        <activity android:name=".SelectDialog1" android:label="SelectDialog1" />
+        <activity android:name=".SelectDialog2" android:label="SelectDialog2" />
+        <activity android:name=".SelectDialog3" android:label="SelectDialog3" />
+        <activity android:name=".OrderDialog" android:label="OrderDialog" />
+        <activity android:name=".PopupTest" android:label="PopupTest" />
+
+    </application>
+    <uses-sdk android:minSdkVersion="7" />
+
+</manifest> 

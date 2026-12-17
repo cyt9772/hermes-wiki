@@ -1,0 +1,26 @@
+what,kind,bundleId,bundleVersion,description,time
+java.runtime.name,sysinfo,,,"Java(TM) SE Runtime Environment",1266134869447
+java.runtime.version,sysinfo,,,"1.6.0_18-b07",1266134869447
+java.specification.name,sysinfo,,,"Java Platform API Specification",1266134869447
+java.specification.vendor,sysinfo,,,"Sun Microsystems Inc.",1266134869447
+java.specification.version,sysinfo,,,"1.6",1266134869447
+java.vendor,sysinfo,,,"Sun Microsystems Inc.",1266134869447
+java.version,sysinfo,,,"1.6.0_18",1266134869447
+java.vm.info,sysinfo,,,"mixed mode",1266134869447
+java.vm.name,sysinfo,,,"Java HotSpot(TM) Client VM",1266134869447
+java.vm.specification.name,sysinfo,,,"Java Virtual Machine Specification",1266134869447
+java.vm.specification.vendor,sysinfo,,,"Sun Microsystems Inc.",1266134869447
+java.vm.specification.version,sysinfo,,,"1.0",1266134869447
+java.vm.vendor,sysinfo,,,"Sun Microsystems Inc.",1266134869447
+java.vm.version,sysinfo,,,"16.0-b13",1266134869447
+started,bundle,com.android.ide.eclipse.ddms,0.9.5.v200911191123-20404,"com.android.ide.eclipse.ddms",1266135005183
+started,bundle,com.android.ide.eclipse.adt,0.9.5.v200911191123-20404,"com.android.ide.eclipse.adt",1266135005230
+deactivated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266135013857
+activated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266135691552
+deactivated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266135692956
+activated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266135750467
+deactivated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266135753353
+activated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266135754757
+closed,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266135754898
+stopped,bundle,org.eclipse.jst.ws.axis.creation.ui,1.0.406.v200903031852,"org.eclipse.jst.ws.axis.creation.ui",1266135755179
+stopped,bundle,org.eclipse.jst.ws.axis.consumption.ui,1.0.405.v200901261650,"org.eclipse.jst.ws.axis.consumption.ui",1266135755194

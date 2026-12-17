@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="battery">배터리 잔량이 얼마입니까?</string>
+    <string name="app_name">Broadcast Receiver Sample Project</string>
+</resources>

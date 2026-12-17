@@ -1,0 +1,26 @@
+what,kind,bundleId,bundleVersion,description,time
+deactivated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266271051985
+activated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266271053534
+executed,command,org.eclipse.debug.ui,3.5.1.v20090811_r351,"org.eclipse.debug.ui.commands.RunLast",1266271053544
+deactivated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266271062891
+activated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266271093209
+executed,command,org.eclipse.debug.ui,3.5.1.v20090811_r351,"org.eclipse.debug.ui.commands.ToggleBreakpoint",1266271097961
+deactivated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266271100473
+activated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266271101749
+executed,command,org.eclipse.debug.ui,3.5.1.v20090811_r351,"org.eclipse.debug.ui.commands.DebugLast",1266271101760
+deactivated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266271109067
+activated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266271115477
+deactivated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266271115489
+activated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266271159476
+error,log,,,"Referenced part does not exist yet: org.eclipse.ui.views.ProblemView.",1266271159494
+opened,view,org.eclipse.debug.ui,3.5.1.v20090811_r351,"org.eclipse.debug.ui.DebugView",1266271159818
+opened,view,org.eclipse.debug.ui,3.5.1.v20090811_r351,"org.eclipse.debug.ui.VariableView",1266271159901
+opened,view,org.eclipse.ui.views,3.4.1.M20090826-0800,"org.eclipse.ui.views.ContentOutline",1266271160025
+activated,perspective,org.eclipse.debug.ui,3.5.1.v20090811_r351,"org.eclipse.debug.ui.DebugPerspective",1266271160079
+opened,view,org.eclipse.debug.ui,3.5.1.v20090811_r351,"org.eclipse.debug.ui.BreakpointView",1266271160986
+deactivated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266271209468
+activated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266271235849
+executed,command,org.eclipse.debug.ui,3.5.1.v20090811_r351,"org.eclipse.debug.ui.commands.StepOver",1266271247278
+deactivated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266271263501
+activated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266271307975
+deactivated,workbench,org.eclipse.ui.workbench,3.5.1.M20090826-0800a,"",1266271309434

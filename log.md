@@ -612,3 +612,5 @@
 
 [2026-12-17] ingest | raw/code/* 13 슬러그 — /Down/교재자료 예제 코드 수집: 위키 raw/books 330여 권과 폴더명을 대조해 일치 13권(ARM 임베디드 리눅스·이형배 Java2·Teach Yourself C·아날로그/디지털 통신이론 MATLAB·UML Rational Rose·C++17·MATLAB 입문과 활용·QT5 가이드·DSP First CD-ROM·도커쿠버네티스 실전입문 ch7·이것이 코딩테스트다 공식 저장소·사물인터넷 리눅스 프로그래밍·AI 신경망 MATLAB)의 예제 코드를 raw/code/<slug>/에 선별 복사(5102개 파일, 코드/텍스트 확장자·1MB 이하만). entities 13페이지에 예제 코드 섹션 추가. 미대조 폴더(마이크로소프트웨어 기획기사 보관함·html5·Excel 매크로 2종·MFCBible·VC++6 완벽가이드·MultiSoundPro·안드로이드 계열 4종·pandas 강의자료 등 20개)는 위키에 해당 없어 제외
 
+[2026-12-17] ingest | /Down/교재자료 제외 20폴더 → 책·컨텐츠 20건 추가: 코드 12폴더 rsync 선별복사 → raw/code/(VC6완벽가이드 3,215·MFCBible 1,505·안드로이드 3종 2,064·Excel VBA 2종 49·코딩테스트 DSA C++ 114·파이썬 실전 148·판다스 강의 156·MultiSoundPro 229 등, 총 ~7,300파일 27MB) + PDF 8종 pdftotext 추출 → raw/books/(iWork'09 가이드 4종·RFDH RF기초 36p·Matlab교재 121p·Sheppard 금융노트 131p·판다스 강의자료 192p) + 구조기록만 5건(마이크로소프트웨어 잡지 아카이브 PDF 3,294건·html5 교육 묶음(영문 원서 22권 포함)·PPT 자산·Presentation 300선·Photoshop course 자산) = entities 20페이지 신규(Programming 17·Engineering 3), index 667→687
+

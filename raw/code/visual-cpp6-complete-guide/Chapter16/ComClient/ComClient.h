@@ -1,0 +1,50 @@
+// ComClient.h : main header file for the COMCLIENT application
+//
+
+#if !defined(AFX_COMCLIENT_H__A85E4A3D_D9A7_45F9_BBB4_FB246AB37965__INCLUDED_)
+#define AFX_COMCLIENT_H__A85E4A3D_D9A7_45F9_BBB4_FB246AB37965__INCLUDED_
+
+#if _MSC_VER > 1000
+#pragma once
+#endif // _MSC_VER > 1000
+
+#ifndef __AFXWIN_H__
+	#error include 'stdafx.h' before including this file for PCH
+#endif
+
+#include "resource.h"		// main symbols
+
+/////////////////////////////////////////////////////////////////////////////
+// CComClientApp:
+// See ComClient.cpp for the implementation of this class
+//
+
+class CComClientApp : public CWinApp
+{
+public:
+	CComClientApp();
+
+// Overrides
+	// ClassWizard generated virtual function overrides
+	//{{AFX_VIRTUAL(CComClientApp)
+	public:
+	virtual BOOL InitInstance();
+	virtual int ExitInstance();
+	//}}AFX_VIRTUAL
+
+// Implementation
+
+	//{{AFX_MSG(CComClientApp)
+		// NOTE - the ClassWizard will add and remove member functions here.
+		//    DO NOT EDIT what you see in these blocks of generated code !
+	//}}AFX_MSG
+	DECLARE_MESSAGE_MAP()
+};
+
+
+/////////////////////////////////////////////////////////////////////////////
+
+//{{AFX_INSERT_LOCATION}}
+// Microsoft Visual C++ will insert additional declarations immediately before the previous line.
+
+#endif // !defined(AFX_COMCLIENT_H__A85E4A3D_D9A7_45F9_BBB4_FB246AB37965__INCLUDED_)

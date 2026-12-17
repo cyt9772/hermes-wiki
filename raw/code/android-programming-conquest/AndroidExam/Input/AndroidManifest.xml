@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+      package="exam.Input"
+      android:versionCode="1"
+      android:versionName="1.0">
+    <application android:icon="@drawable/icon" android:label="@string/app_name"
+    	android:debuggable="true">
+        <activity android:name=".Input"
+                  android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".HandleEvent" android:label="HandleEvent" />
+        <activity android:name=".HandlerOrder" android:label="HandlerOrder" />
+        <activity android:name=".HandlerAccess" android:label="HandlerAccess" />
+        <activity android:name=".MoveCircle" android:label="MoveCircle" />
+        <activity android:name=".FreeLine" android:label="FreeLine" />
+        <activity android:name=".Fruit" android:label="Fruit" />
+        <activity android:name=".FocusTest" android:label="FocusTest" />
+        <activity android:name=".FocusTest2" android:label="FocusTest2" />
+        <activity android:name=".Timer" android:label="Timer" />
+        <activity android:name=".OptionMenu" android:label="OptionMenu" />
+        <activity android:name=".OptionMenu2" android:label="OptionMenu2" />
+        <activity android:name=".MenuCheck" android:label="MenuCheck" />
+        <activity android:name=".ContextMenuTest" android:label="ContextMenuTest" />
+        <activity android:name=".MemoryPower" android:label="MemoryPower" />
+        <activity android:name=".MemoryPower2" android:label="MemoryPower2" />
+        <activity android:name=".LogTest" android:label="LogTest" />
+
+    </application>
+    <uses-sdk android:minSdkVersion="7" />
+
+</manifest> 

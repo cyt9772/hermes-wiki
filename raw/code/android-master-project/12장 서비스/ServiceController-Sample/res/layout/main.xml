@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" 
+	android:orientation="vertical" android:padding="4dip"
+    android:gravity="center_horizontal"
+    android:layout_width="fill_parent" android:layout_height="fill_parent">
+
+    <TextView
+        android:layout_width="fill_parent" android:layout_height="wrap_content"
+        android:layout_weight="0"
+        android:paddingBottom="4dip"
+        android:text="Call binding remote_service"/>
+
+    <Button android:id="@+id/bind"
+        android:layout_width="fill_parent" android:layout_height="wrap_content" 
+        android:text="리모트 바인드 서비스와 컨넥션 요청">
+        <requestFocus />
+    </Button>
+    <Button android:id="@+id/unbind"
+        android:layout_width="fill_parent" android:layout_height="wrap_content" 
+        android:text="리모트 바인드 서비스와 컨넥션 해제 ">
+    </Button>
+    <Button android:id="@+id/kill"
+        android:layout_width="fill_parent" android:layout_height="wrap_content" 
+        android:text="서비스 프로세스 강제 종료">
+    </Button>
+    <TextView android:id="@+id/callback"
+        android:layout_width="fill_parent" android:layout_height="wrap_content"
+        android:layout_weight="0"
+        android:gravity="center_horizontal" android:paddingTop="4dip"/>
+</LinearLayout>

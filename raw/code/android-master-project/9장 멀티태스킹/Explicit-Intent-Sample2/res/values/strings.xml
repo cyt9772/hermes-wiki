@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Explicit Intent startActivityForResult Sample</string>
+    <string name="pick_result">Pick a result to send, or BACK to cancel.</string>
+    <string name="corky">Corky</string>
+    <string name="violet">Violet</string>
+    <string name="receive_result_instructions">다음 액티비티를 위하여 버튼을 누르시기 바랍니다.</string>
+    <string name="receive_result_result">Get Result</string>
+</resources>

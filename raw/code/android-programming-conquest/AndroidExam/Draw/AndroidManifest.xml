@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+      package="exam.Draw"
+      android:versionCode="1"
+      android:versionName="1.0">
+    <application android:icon="@drawable/icon" android:label="@string/app_name">
+        <activity android:name=".Draw"
+                  android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".LinearGrad" android:label="LinearGrad" />
+        <activity android:name=".RadialGrad" android:label="RadialGrad" />
+        <activity android:name=".SweepGrad" android:label="SweepGrad" />
+        <activity android:name=".BitmapSdr" android:label="BitmapSdr" />
+        <activity android:name=".ComposeSdr" android:label="ComposeSdr" />
+        <activity android:name=".ShapeTest" android:label="ShapeTest" />
+        <activity android:name=".BlurFlt" android:label="BlurFlt" />
+        <activity android:name=".EmbossFlt" android:label="EmbossFlt" />
+        <activity android:name=".ColorFlt" android:label="ColorFlt" />
+        <activity android:name=".ColorM" android:label="ColorM" />
+        <activity android:name=".GrayScale" android:label="GrayScale" />
+        <activity android:name=".Porter" android:label="Porter" />
+        <activity android:name=".DashPathEft" android:label="DashPathEft" />
+        <activity android:name=".CornerPathEft" android:label="CornerPathEft" />
+        <activity android:name=".PathDashEft" android:label="PathDashEft" />
+        <activity android:name=".DashAnim" android:label="DashAnim" />
+        <activity android:name=".Xfer" android:label="Xfer" />
+        <activity android:name=".Dither" android:label="Dither" />
+        <activity android:name=".Translate" android:label="Translate" />
+        <activity android:name=".Translate2" android:label="Translate2" />
+        <activity android:name=".SaveCanvas" android:label="SaveCanvas" />
+        <activity android:name=".Skew" android:label="Skew" />
+        <activity android:name=".Scale" android:label="Scale" />
+        <activity android:name=".TransOrder" android:label="TransOrder" />
+        <activity android:name=".Rotate" android:label="Rotate" />
+        <activity android:name=".FrameAni" android:label="FrameAni" />
+        <activity android:name=".Tween" android:label="Tween" />
+        <activity android:name=".TweenListener" android:label="TweenListener" />
+        <activity android:name=".Reflection" android:label="Reflection" />
+        <activity android:name=".Reflection2" android:label="Reflection2" />
+        <activity android:name=".ReDraw1" android:label="ReDraw1" />
+        <activity android:name=".ReDraw2" android:label="ReDraw2" />
+        <activity android:name=".ReDraw3" android:label="ReDraw3" />
+        <activity android:name=".ReDraw4" android:label="ReDraw4" />
+        <activity android:name=".ReDraw5" android:label="ReDraw5" />
+
+    </application>
+    <uses-sdk android:minSdkVersion="7" />
+
+</manifest> 

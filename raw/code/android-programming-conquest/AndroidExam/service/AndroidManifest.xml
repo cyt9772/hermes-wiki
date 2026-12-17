@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+      package="exam.service"
+      android:versionCode="1"
+      android:versionName="1.0">
+    <application android:icon="@drawable/icon" android:label="@string/app_name">
+        <activity android:name=".service"
+                  android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".NapAlarm" android:label="NapAlarm" />
+        <activity android:name=".NapEnd" android:label="NapEnd" />
+        <activity android:name=".CustomNotiView" android:label="CustomNotiView" />
+        <activity android:name=".DetectFree" android:label="DetectFree" />
+        <activity android:name=".DetectSaveZone" android:label="DetectSaveZone" />
+        <activity android:name=".OnSaveZone" android:label="OnSaveZone" />
+        <activity android:name=".WatchBattery" android:label="WatchBattery" />
+        <activity android:name=".WatchSdcard" android:label="WatchSdcard" />
+        <activity android:name=".AlarmTest" android:label="AlarmTest" />
+        <receiver android:name=".AlarmReceiver" />
+        <receiver android:name=".DisplayScore" />
+        <service android:name=".NewsService" android:enabled="true">
+        	<intent-filter>
+        		<action android:name="exam.service.NEWS" />
+        	</intent-filter>
+        </service>
+        <activity android:name=".NewsController" android:label="NewsController" />
+        <service android:name=".CalcService" android:enabled="true">
+        	<intent-filter>
+        		<action android:name="exam.service.CALC" />
+        	</intent-filter>
+        </service>
+        <activity android:name=".CalcClient" android:label="CalcClient" />
+        
+
+        <!--  
+        <receiver android:name=".BRSdcard">
+	        <intent-filter>
+	        	<action android:name="android.intent.action.MEDIA_MOUNTED" />
+	        	<data android:scheme="file" />
+	        </intent-filter>
+        </receiver>
+        -->
+
+    </application>
+    <uses-sdk android:minSdkVersion="7" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+ 
+</manifest> 

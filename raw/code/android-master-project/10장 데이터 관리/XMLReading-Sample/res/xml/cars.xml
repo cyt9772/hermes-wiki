@@ -1,0 +1,6 @@
+<cars>
+    <!-- 자동차에 대한 모델 넘버와 모델명                 -->
+	<car position="1" brand="Mercedes-Benz" />
+	<car position="2" brand="BMW" />
+	<car position="3" brand="Audi" />
+</cars>
