@@ -623,3 +623,5 @@
 [2026-12-17] query | queries/hermes-light-theme-switch.md 후속 — "hermes webapp skin은 흰색만 있나요?" Q&A: hermes skin list 실측(내장 9종 — 다크/컬러 default·poseidon·slate·ares·charizard·mono·sisyphus, 라이트 daylight·warm-lightmode), 활성 daylight-custom이라 웹앱이 흰색으로 보인 것. 사용자 선택 → display.skin poseidon 복귀 적용, hermes config get으로 확인. 웹앱 포함 전 표면 ~1초 내 재페인팅
 
 [2026-12-17] query | queries/hermes-light-theme-switch.md 후속 2 — 전체 스킨 메뉴 재표시 후 사용자 선택 slate 적용(hermes config set display.skin slate, hermes config get 확인). 최종 활성 slate(쿨블루), 웹앱 포함 전 표면 ~1초 내 재페인팅
+
+[2026-12-17] query | queries/hermes-light-theme-switch.md 후속 3 — 사용자 요청으로 display.skin poseidon 최종 복귀(slate 경유 3연속 전환, hermes config get 확인). 최종 활성 poseidon(딥블루)
