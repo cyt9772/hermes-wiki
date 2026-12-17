@@ -1,0 +1,1 @@
+Cascading FIR FiltersLTI FIR filters are used to process images, thus demonstratingthat low-pass filtering is blurring, while high-pass filteringwill sharpen edges.

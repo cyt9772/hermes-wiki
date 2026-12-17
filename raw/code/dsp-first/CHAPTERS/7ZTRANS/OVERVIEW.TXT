@@ -1,0 +1,1 @@
+The <em>z</em>-Transform is introduced.  Thisalgebraic method introduces polynomials into the analysis of linearsystems.

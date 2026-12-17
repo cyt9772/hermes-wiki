@@ -1,0 +1,1 @@
+Sine_DrillThis is a <cd-matlabname> program that tests your ability to calculatethe parameters of a sine wave.

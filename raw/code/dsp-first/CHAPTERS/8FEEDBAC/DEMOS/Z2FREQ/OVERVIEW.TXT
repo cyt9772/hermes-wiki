@@ -1,0 +1,1 @@
+Z to FreqA demo that illustrates the connection between the complexZ-plane and the frequency response of a system. The frequencyresponse is obtained by evaluating H(z) on the unit circlein the complex Z-plane.

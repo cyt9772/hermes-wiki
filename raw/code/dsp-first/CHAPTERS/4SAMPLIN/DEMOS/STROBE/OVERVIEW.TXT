@@ -1,0 +1,1 @@
+Strobe MoviesThese movies give an alternate view of the sampling processby using the strobing nature of a camcorder (30 frames persecond) to show aliasing of a pattern on a rotating disk.

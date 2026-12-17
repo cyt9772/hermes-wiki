@@ -1,7 +1,7 @@
 ---
 title: 사물인터넷(IoT)을 위한 리눅스 프로그래밍 (개정판)
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-17
 type: entity
 tags: [book, raspberry-pi, iot, linux-programming, sockets, ai, deep-learning]
 sources: [raw/books/raspberry-pi4-iot-linux.md]
@@ -48,3 +48,6 @@ confidence: high
 - 저자: 서영진
 - 개념: [[raspberry-pi-iot]], [[microcontroller-arduino]], [[iot]], [[linux-shell-scripting]]
 - 보드: [[raspberry-pi3-iot]], [[raspberry-pi-iot-im]], [[arduino-complete]]
+
+## 예제 코드
+- **원 교재 예제 소스 수집 (2026-12-17)**: [raw/code/raspberry-pi4-iot-linux/](../raw/code/raspberry-pi4-iot-linux/README.md) — `/Down/교재자료`에서 책과 대조해 선별 복사한 예제 코드(코드/텍스트 파일만).

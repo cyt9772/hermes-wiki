@@ -1,0 +1,1 @@
+Lab 9:  Sampling and Zooming of ImagesIn this lab FIR filters are applied to 2D signals (images).  Differentinterpolation pulses are developed and tested for their effectivenessin "zooming" an image.

@@ -1,0 +1,1 @@
+The collection of demos in Chapter 5 are designed to illustrate theconcepts of sampling, aliasing and reconstruction.

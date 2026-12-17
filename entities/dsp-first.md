@@ -1,7 +1,7 @@
 ---
 title: DSP First (A Multimedia Approach) — McClellan·Schafer·Yoder 원저, 한국어판 1999
 created: 2026-10-31
-updated: 2026-10-31
+updated: 2026-12-17
 type: entity
 tags: [book, engineering, dsp, signal-processing, dft-fft]
 sources: [raw/books/dsp-first.md]
@@ -25,3 +25,6 @@ DSP **입문 실습 교과**. 수학·알고리즘보다는 실제 소리/영상
 ## 관련
 - 개념: [[digital-signal-processing]]
 - 책: [[signals-processing-first]] (같은 원저 2005 Pearson 한국어판, 후속) · [[dsp-matlab-young-cho]] (MATLAB DSP 한국 축)
+
+## 예제 코드
+- **원 교재 예제 소스 수집 (2026-12-17)**: [raw/code/dsp-first/](../raw/code/dsp-first/README.md) — `/Down/교재자료`에서 책과 대조해 선별 복사한 예제 코드(코드/텍스트 파일만).

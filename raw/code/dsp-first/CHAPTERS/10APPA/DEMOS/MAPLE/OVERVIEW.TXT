@@ -1,0 +1,1 @@
+Complex Numbers via Maple.Examples of how the complex number math presented in chapter 2 can bedone by Maple.

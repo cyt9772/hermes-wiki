@@ -1,0 +1,1 @@
+In chapter three, the graphical representation of signalsvia their frequency content is treated.  In addition, we will synthesize more complicated sinusoidal waveformscomposed of sums of sinusoidal signals, each with a different frequency.

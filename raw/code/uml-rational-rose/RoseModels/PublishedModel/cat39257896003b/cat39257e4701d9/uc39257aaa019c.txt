@@ -1,0 +1,1 @@
+The allows the customer to view all items in their shopping cart as well as the pricing totals of the items.

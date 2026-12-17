@@ -1,0 +1,1 @@
+function playithandlesA   = get(gh(h_A),   'Value');f0  = get(gh(h_f0),  'Value');phi = get(gh(h_phi), 'Value');fs  = get(gh(h_Aux), 'Value');tt = 0:1/fs:1;sound(A*cos(2*pi*f0*tt+phi), fs)

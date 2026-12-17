@@ -1,0 +1,1 @@
+The class of FIR (finite-impulse-response)filters is introduced.  These filters use a running weighted average to form the output from the input.

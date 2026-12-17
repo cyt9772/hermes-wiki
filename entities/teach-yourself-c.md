@@ -1,7 +1,7 @@
 ---
 title: Teach Yourself C++ (정보문화사 번역판)
 created: 2026-11-14
-updated: 2026-11-14
+updated: 2026-12-17
 type: entity
 tags: [book, programming, c-plus, oop, self-study]
 sources: [raw/books/teach-yourself-c.md]
@@ -23,6 +23,10 @@ confidence: medium
 - 21일 구성의 13일 차 다형성(polymorphism) — Horse·Bird 기반 Pegasus 클래스 예제와 생성자 호출 순서 (p429).
 - 모호성 해결(Ambiguity Resolution) — Horse와 Bird가 같은 메소드를 공유할 때 Pegasus에서 발생하는 문제 (p429).
 - 저자 Jesse Liberty가 객체지향 분석·설계에 관해 6권의 책을 썼고 AT&T·Xerox·PBS에서 소프트웨어 엔지니어 경험 (p858).
+
+
+## 예제 코드
+- **원 교재 예제 소스 수집 (2026-12-17)**: [raw/code/teach-yourself-c/](../raw/code/teach-yourself-c/README.md) — `/Down/교재자료`에서 책과 대조해 선별 복사한 예제 코드(코드/텍스트 파일만).
 
 ## 관련 페이지
 - [[object-oriented-programming]] — 비주얼 C++ 객체지향 프로그래밍 계열

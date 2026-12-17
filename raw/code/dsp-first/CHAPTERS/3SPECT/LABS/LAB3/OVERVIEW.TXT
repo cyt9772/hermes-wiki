@@ -1,0 +1,1 @@
+Lab 3: Synthesis of Sinusoidal SignalsIn this lab, we will synthesize more complicated sinusoidal waveformscomposed of sums of sinusoidal signals, each with a differentfrequency.  The sounds synthesized will one of several songs.

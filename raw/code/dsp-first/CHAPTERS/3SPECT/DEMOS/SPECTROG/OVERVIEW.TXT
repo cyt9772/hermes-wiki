@@ -1,0 +1,1 @@
+Sounds and SpectrogramsThis demo illustrates the connection between a variety ofsounds  and their spectrograms.  Among the differentsounds are simple tones and waveforms, real and synthesized music,and chirp signals.

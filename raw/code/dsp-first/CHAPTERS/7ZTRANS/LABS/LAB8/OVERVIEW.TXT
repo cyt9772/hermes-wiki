@@ -1,0 +1,1 @@
+Lab8:  Filtering and Edge Detection of ImagesThe "frequency content" of images is described.  The method of synthetichighs and some nonlinear filters are also introduced.  Various techniquesfor edge detection and enhancement are presented.

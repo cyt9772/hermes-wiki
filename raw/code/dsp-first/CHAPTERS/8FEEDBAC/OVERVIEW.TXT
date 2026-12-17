@@ -1,0 +1,1 @@
+The class of feedback filters is introduced.These filters have infinite-length impulse responses, sothey are usually referred to asinfinite-impulse-response (IIR) filters. Their Z-transforms contain both poles and zeros, so theirfrequency reponse can have very sharp peaks, as well as nulls.

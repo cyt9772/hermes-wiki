@@ -1,0 +1,1 @@
+function wavscale(x, fs, file)% wavscale(x, fs, file) scales x and saves it as a wav file.xmin = min(x);xmax = max(x);wavwrite((x-xmin)/(xmax-xmin) * 127, fs, file)

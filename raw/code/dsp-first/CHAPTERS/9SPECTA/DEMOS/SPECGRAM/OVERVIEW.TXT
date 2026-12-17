@@ -1,0 +1,1 @@
+Resolution of the SpectrogramThese movies illustrate the inherent trade-offs betweentime and frequency resolution of the spectrogram whenit is computed by a sliding-window FFT.

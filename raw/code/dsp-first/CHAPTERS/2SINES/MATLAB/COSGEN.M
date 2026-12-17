@@ -1,0 +1,1 @@
+fbig=440; % big is wrt tuning forkfsmall=880; % small is wrt tuning forktt=[0:1/8000:2];v=[-5e-3 2e-2 -1 1];axis(v)xxbig=.75*cos(2*pi*fbig*tt);xxsmall=.75*cos(2*pi*fsmall*tt);plot(tt(1:8000/fbig*6),xxbig(1:8000/fbig*6)) %<-- 6 periodsaxis(v)keyboardplot(tt(1:8000/fsmall*12),xxsmall(1:8000/fsmall*12)) %<-- 8 periodsaxis(v)

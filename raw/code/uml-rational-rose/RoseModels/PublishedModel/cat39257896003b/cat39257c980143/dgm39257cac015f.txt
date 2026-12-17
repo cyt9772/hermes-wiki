@@ -1,0 +1,1 @@
+This is the main business use case model for the main functions of the organization.

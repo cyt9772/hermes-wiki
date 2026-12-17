@@ -1,0 +1,1 @@
+The customer purchase items from the organization.  The credit card bank receives the financial transaction.

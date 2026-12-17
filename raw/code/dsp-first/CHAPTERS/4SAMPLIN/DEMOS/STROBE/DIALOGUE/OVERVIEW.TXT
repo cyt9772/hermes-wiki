@@ -1,0 +1,1 @@
+These two movies provide an alternate view of sampling and aliasing.In each of the movies a disk with one or more arrows is rotated at varying speeds while a digital video camera samples at a fixedrate of 30 frames per second.The resultant aliasing produces a wagon wheel effect that should be familiarto you from old movies or television shows.

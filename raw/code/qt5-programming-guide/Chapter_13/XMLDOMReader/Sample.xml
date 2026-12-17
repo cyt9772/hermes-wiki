@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xbel>
+<xbel version="1.0">
+    <title>Phone Book</title>
+    <Name TelNo="0108-6651-3333">
+        <title>YoungJin Suh</title>
+    </Name>
+</xbel>

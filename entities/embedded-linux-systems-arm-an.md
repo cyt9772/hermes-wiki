@@ -1,7 +1,7 @@
 ---
 title: ARM으로 배우는 임베디드 리눅스 시스템 (IT EXPERT)
 created: 2026-11-01
-updated: 2026-11-01
+updated: 2026-12-17
 type: entity
 tags: [book, embedded-linux, arm, soc, linux-kernel, device-driver, android, it-expert]
 sources: [raw/books/embedded-linux-systems-arm-an.md]
@@ -50,3 +50,6 @@ ARM 아키텍처에서 Android 애플리케이션까지, 하드웨어-소프트�
 ## Related
 - 저자: 안효복 (IT EXPERT 시리즈)
 - 개념: [[embedded-linux-build]]
+
+## 예제 코드
+- **원 교재 예제 소스 수집 (2026-12-17)**: [raw/code/embedded-linux-systems-arm-an/](../raw/code/embedded-linux-systems-arm-an/README.md) — `/Down/교재자료`에서 책과 대조해 선별 복사한 예제 코드(코드/텍스트 파일만).

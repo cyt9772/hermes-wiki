@@ -1,0 +1,1 @@
+This use case allows the Purchasing Manager to add a new item for sale to a customer.

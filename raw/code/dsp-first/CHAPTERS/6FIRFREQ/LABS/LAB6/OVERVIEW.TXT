@@ -1,0 +1,1 @@
+Lab6:  Filtering Sampled WaveformsIn this lab you will begin to understand how a filter's frequencyresponse relates to the action of the filter for smoothing orsharpening. In addition, you will verify that the cascade connectionsof LTI systems can be re-ordered without changing the overallfrequency response.

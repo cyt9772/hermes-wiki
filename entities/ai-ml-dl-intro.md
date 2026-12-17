@@ -1,7 +1,7 @@
 ---
 title: 인공지능·머신러닝·딥러닝 입문
 created: 2026-11-14
-updated: 2026-11-14
+updated: 2026-12-17
 type: entity
 tags: [book, deep-learning, tensorflow, ai-intro, machine-learning]
 sources: [raw/books/ai-ml-dl-intro.md]
@@ -24,6 +24,10 @@ confidence: medium
 - 머신러닝의 정의: "사전에 정의된 절차나 사용자가 그때그때 매개변수를 변경해서 데이터를 분석하는 방식 대신 학습 프로세스 규칙을 만들어 사용자가 컴퓨터를 직접 학습시켜 분석하는 범용적인 분석 모델" (p87).
 - 지도학습 예: 세포 형태학(HeLa 세포)에서 metaphase/interphase 레이블 학습 후 새로운 데이터의 세포 분열 단계 예측 (p87).
 - 강화학습: 알파고의 학습 모델. 행동심리학의 '시행착오'와 최적 제어(리처드 벨먼의 동적 계획)에서 유래하며, 환경의 보상·벌칙 피드백으로 학습해 세 번째 머신러닝 모델로 분류한다 (p88~89).
+
+
+## 예제 코드
+- **원 교재 예제 소스 수집 (2026-12-17)**: [raw/code/ai-ml-dl-intro/](../raw/code/ai-ml-dl-intro/README.md) — `/Down/교재자료`에서 책과 대조해 선별 복사한 예제 코드(코드/텍스트 파일만).
 
 ## 관련 페이지
 - [[deep-learning-nvidia-guide]] — 이 개념서 다음으로 이어지는 DL 구현 입문서

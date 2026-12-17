@@ -1,0 +1,1 @@
+The customer may complete the transaction by providing their credit card information and purchasing all items in their shopping cart.  This will alert the Warehouse Manager to preparing the order for shipping.

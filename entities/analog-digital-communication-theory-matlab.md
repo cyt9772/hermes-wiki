@@ -1,7 +1,7 @@
 ---
 title: MATLAB 실습과 함께 배우는 아날로그 및 디지털 통신이론 (김명진, 2007)
 created: 2026-10-25
-updated: 2026-10-25
+updated: 2026-12-17
 type: entity
 tags: [book, telecom-systems, signal-processing, stochastic-processes, dsp, matlab-simulation]
 sources: [raw/books/analog-digital-communication-theory-matlab.md]
@@ -50,3 +50,6 @@ confidence: high
 
 ## 추출/OCR 신뢰도
 text-layer 전반 양호(목차·서문·본문 가독), 목차 OCR 노이즈("Matlab" → 깨진 토큰, "Pulse Shaping" → 깨진 토큰)만 존재. 11.2·13.1 소절 페이지는 목차 OCR으로 누락. 원문 PDF: `/work/wiki/raw/books/analog-digital-communication-theory-matlab.pdf`.
+
+## 예제 코드
+- **원 교재 예제 소스 수집 (2026-12-17)**: [raw/code/analog-digital-communication-theory-matlab/](../raw/code/analog-digital-communication-theory-matlab/README.md) — `/Down/교재자료`에서 책과 대조해 선별 복사한 예제 코드(코드/텍스트 파일만).

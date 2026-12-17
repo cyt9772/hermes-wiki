@@ -1,0 +1,1 @@
+Aliasing and FoldingHere are some movies that illustrate the concepts of aliasing and folding when a sinusoid is sampledbelow the Nyquist rate.

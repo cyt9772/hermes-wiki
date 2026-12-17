@@ -1,0 +1,1 @@
+This use case allows the customer to remove an item for sale from their shopping cart for purchase.

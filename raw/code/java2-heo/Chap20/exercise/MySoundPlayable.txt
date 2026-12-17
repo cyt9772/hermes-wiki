@@ -1,0 +1,3 @@
+interface MySoundPlayabe extends MyMediaPlayable {
+    String getSoundName();
+}

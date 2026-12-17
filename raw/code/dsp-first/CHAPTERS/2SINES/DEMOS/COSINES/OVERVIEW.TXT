@@ -1,0 +1,1 @@
+SinusoidsThis is an introduction to plotting sinusoids (both sineand cosine waves) from equations.In addition, the tutorial reviews how to write theequation given a plot of the sinusoid.

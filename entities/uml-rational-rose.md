@@ -1,7 +1,7 @@
 ---
 title: UML과 Rational Rose 비주얼 모델링 (Mastering UML with Rational Rose 2002)
 created: 2026-10-25
-updated: 2026-10-25
+updated: 2026-12-17
 type: book
 tags: [book, uml-oo-modeling, object-oriented, software-quality, programming]
 sources: [raw/books/uml-rational-rose.md]
@@ -47,3 +47,6 @@ Wendy Boggs와 Michael Boggs(벤디·마이클 보그스 부부)가 저술한 `M
 - 클러스터: [[uml-oo-design-cluster]] — 이 클러스터의 UML·OO 설계 5권 비교(표준 3인 vs 실무 도구서 대비).
 - UML 표준: [[uml-user-guide]] — UML 1.x 표준(Booch·Rumbaugh·Jacobson)의 User's Guide.
 - 기존 관련: [[software-configuration-management]] (개발 프로세스와 접점; Rose는 형상관리/요구관리 도구와의 통합을 지원하는 도구)
+
+## 예제 코드
+- **원 교재 예제 소스 수집 (2026-12-17)**: [raw/code/uml-rational-rose/](../raw/code/uml-rational-rose/README.md) — `/Down/교재자료`에서 책과 대조해 선별 복사한 예제 코드(코드/텍스트 파일만).

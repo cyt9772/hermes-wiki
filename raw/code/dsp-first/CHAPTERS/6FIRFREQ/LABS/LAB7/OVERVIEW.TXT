@@ -1,0 +1,1 @@
+Lab7:  Everyday Sinusoidal Signals This lab introduces two practical applications where sinusoidalsignals are used to transmit information: a touch-tone dialer andamplitude modulation (AM) for radio.  In both cases, FIR filters canbe used to extract the information encoded in the waveforms.

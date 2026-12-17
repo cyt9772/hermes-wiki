@@ -1,0 +1,17 @@
+sun
+Sun
+moon
+Moon
+star
+Star
+sun moon
+sun moon star
+sun
+Sun
+moon
+Moon
+star
+Star
+sun moon
+sun moon star
+

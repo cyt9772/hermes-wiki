@@ -1,0 +1,33 @@
+
+
+1. Add driver source to kernel inside
+1) copy extio.c to linux/drivers/char directory
+2) modify Kconfig
+	config EXTIO
+        	bool "External I/O driver support"
+        	depends on MACH_DTK4412
+        	help
+          	  This is driver implementation practice, led and interrupt
+
+3) modify Makefile
+	obj-$(CONFIG_EXTIO)       += extio-plat.o
+
+2. Add device information
+1) copy dev-extio.c to arch/arm/mach-exynos directory
+2) modify arch/arm/mach-exynos/Makefile
+	obj-$(CONFIG_EXTIO)                     += dev-extio.o
+3) modify arch/arm/mach-exynos/mach-dtk4412.c
+	#ifdef CONFIG_EXTIO
+	extern struct platform_device dtk4412_extio_device; //hbahn
+	#endif
+
+	static struct platform_device *dtk4412_devices[] __initdata = {
+	~~~~~~~~~
+	#ifdef CONFIG_EXTIO
+        	&dtk4412_extio_device, //hbahn
+	#endif
+
+
+Automatically application start
+1) copy app to myroot/bin
+2) modify myroot/etc/rc.d/rc.local

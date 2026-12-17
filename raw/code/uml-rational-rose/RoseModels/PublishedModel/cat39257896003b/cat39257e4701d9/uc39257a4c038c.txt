@@ -1,0 +1,1 @@
+This allows the customer to view all details about a particular item for sale.

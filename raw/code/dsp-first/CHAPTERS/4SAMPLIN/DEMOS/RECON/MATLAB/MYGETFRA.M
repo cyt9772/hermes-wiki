@@ -1,0 +1,1 @@
+function y = mygetframe(x,kkk)%hh = get(gca,'child');Lhh = length(hh);if(kkk>0), set(hh(Lhh-kkk+1:Lhh),'LineWidth',1); endset(hh(1:Lhh-kkk),'LineWidth',2);y = getframe(gcf);

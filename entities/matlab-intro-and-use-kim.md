@@ -1,7 +1,7 @@
 ---
 title: MATLAB 입문과 활용 (김용수 2002, 높이깊이)
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-17
 type: entity
 tags: [book, engineering, matlab-simulation]
 sources: [raw/books/matlab-intro-and-use-kim.md]
@@ -24,3 +24,6 @@ MATLAB **입문과 활용**을 목적으로 하는 한국 교재(803p). 기본 �
 - 책: [[matlab-guide-korean]] (MATLAB 5, 1990s) · [[matlab-statistical-analysis]] (통계) · [[matlab-financial-analysis]] (금융)
 - 개념: [[analog-filter-design]] (MATLAB/Simulink 연계) — DSP/영상 실습서와 도구 공유
 - 인접: [[circuits-diagnosis-practice]] (MATLAB 시뮬레이션)
+
+## 예제 코드
+- **원 교재 예제 소스 수집 (2026-12-17)**: [raw/code/matlab-intro-and-use-kim/](../raw/code/matlab-intro-and-use-kim/README.md) — `/Down/교재자료`에서 책과 대조해 선별 복사한 예제 코드(코드/텍스트 파일만).

@@ -1,0 +1,1 @@
+When products are received either from a supplier, the Warehouse Manager is responsible for stocking those items in the warehouse for future shipment.

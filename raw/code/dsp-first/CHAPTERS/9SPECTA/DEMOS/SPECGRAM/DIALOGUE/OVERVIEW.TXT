@@ -1,0 +1,1 @@
+This collection of movies illustrates the tradeoffsbetween time and frequency resolution in a spectrogram.You should notice that shorter windows yield goodtime localization while longer windows provide goodfrequency resolution.

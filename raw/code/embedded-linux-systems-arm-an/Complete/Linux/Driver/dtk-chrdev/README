@@ -1,0 +1,21 @@
+
+This directory is for include driver to kernel inside
+This file is same with extio-irq 
+
+
+modify kernel inside
+1) copy extio.c to linux/drivers/char directory
+2) modify Kconfig
+config EXTIO
+        bool "External I/O driver support"
+        depends on MACH_DTK4412
+        help
+          This is driver implementation practice, led and interrupt
+
+3) modify Makefile
+obj-$(CONFIG_EXTIO)       += extio.o
+
+
+Automatically application start
+1) copy app to myroot/bin
+2) modify myroot/etc/rc.d/rc.local

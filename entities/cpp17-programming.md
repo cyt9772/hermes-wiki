@@ -1,7 +1,7 @@
 ---
 title: 시작하자! C++17 프로그래밍 (개정판)
 created: 2026-11-14
-updated: 2026-11-14
+updated: 2026-12-17
 type: entity
 tags: [book, programming, c-plus, c-plus-17, template-metaprogramming]
 sources: [raw/books/cpp17-programming.md]
@@ -23,6 +23,10 @@ confidence: medium
 - 의존 타입(Dependent type)과 `enable_if` 구조체 템플릿을 이용한 `min()` 오버로딩 — 템플릿 인수가 lvalue 참조 여부에 따라 활성화/비활성화, 의존 타입은 `typename` 지정자로 명시 (p397).
 - '템플릿은 프로그램이 아니고 컴파일 시점에 확정되는 메타 프로그램이기 때문에' 같은 템플릿 매개변수 두 함수도 문제가 안 되며, 두 구조체가 동시에 활성화되면 에러 (p397).
 - 스마트 포인터, 스레드 컨트롤 블록, 유니버셜 참조, 임계구역, 제네릭 등 C++17 핵심 주제를 색인으로 확인 (p792).
+
+
+## 예제 코드
+- **원 교재 예제 소스 수집 (2026-12-17)**: [raw/code/cpp17-programming/](../raw/code/cpp17-programming/README.md) — `/Down/교재자료`에서 책과 대조해 선별 복사한 예제 코드(코드/텍스트 파일만).
 
 ## 관련 페이지
 - [[object-oriented-programming]] — C++ 객체지향 프로그래밍 계열

@@ -1,7 +1,7 @@
 ---
 title: 이형배의 Java2
 created: 2026-11-14
-updated: 2026-11-14
+updated: 2026-12-17
 type: entity
 tags: [book, programming, java, beginner]
 sources: [raw/books/java2-heo.md]
@@ -18,6 +18,10 @@ confidence: medium
 - '이해되지 않는 것을 추구하는 자세는 좋으나, 시작부터 전부를 이해하려고 하면 도중에 지쳐버립니다' — '진행하는 동안 저절로 이해할 수 있게 된다'는 단계 학습법 (p74).
 - 세미콜론 규칙: 'Java는 하나의 명령을 종료할 때는 반드시 문의 끝에 ;(세미콜론)를 붙인다' — '이 명령을 여기까지로 끝냄니다'를 컴파일러에 전하기 위함 (p73).
 - 클래스명·파일명 규칙: 'Java 언어에서는 통상 클래스명의 처음 한 문자를 대문자로 하므로' 이름이 `Welcome`로 되어 있고, 파일명 `Welcome.java`와 처음이 일치 (p74).
+
+## 예제 코드
+- **원 교재 예제 소스 수집 (2026-12-17)**: [raw/code/java2-heo/](../raw/code/java2-heo/README.md) — `/Down/교재자료`에서 책과 대조해 선별 복사한 예제 코드(코드/텍스트 파일만).
+
 ## 관련 페이지
 - [[java2]] — 같은 시대의 자바 입문서
 - [[windows-sockets-network-programming]] — Windows 환경 프로그래밍 계열

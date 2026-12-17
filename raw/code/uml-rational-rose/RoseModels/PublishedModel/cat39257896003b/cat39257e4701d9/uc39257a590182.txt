@@ -1,0 +1,1 @@
+When returns are received by customers, the item may be returned to stock if the return is received undamaged.

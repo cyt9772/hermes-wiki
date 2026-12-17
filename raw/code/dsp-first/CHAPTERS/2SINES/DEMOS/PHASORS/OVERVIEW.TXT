@@ -1,0 +1,1 @@
+Rotating PhasorsHere are four movies showing rotating phasors andhow the real part of the phasor traces out a sinusoidversus time.Two of the movies show how rotating phasors of different frequencies interact to produce complicatedwaveforms such as beat signals.

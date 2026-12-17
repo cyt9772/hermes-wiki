@@ -1,0 +1,1 @@
+FM Synthesis of Instrument SoundsThis demo gives the mathematical derivationof how instrument sounds can besynthesized using the principles of frequency modulation.The example sounds include a bell and a clarinet.

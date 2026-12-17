@@ -1,0 +1,1 @@
+Three-DomainsThe connection between the Z-transform domain of poles and zerosand the time domain, and also the frequency domain is illustrated with several movies where individual zeros or zero pairs are movedcontinuously.

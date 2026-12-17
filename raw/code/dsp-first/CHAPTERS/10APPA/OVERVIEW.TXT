@@ -1,0 +1,1 @@
+In Appendix A, you are introduced to the basic manipulations of complex numbers.  The algebraic rules for combiningcomplex numbers are reviewed, and then a geometric viewpoint is taken to explain various operations by drawing vector diagrams.

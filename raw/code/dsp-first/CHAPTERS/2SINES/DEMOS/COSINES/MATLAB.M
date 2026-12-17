@@ -1,0 +1,1 @@
+A = 10; f0 = 1000; phi = pi/2;T0 = 1/f0;tt = -2*T0 : T0/40 : 2*T0;xx = A*cos(2*pi*f0*tt + phi);plot(tt,xx)title('Sinusoid: x(t) = 10 cos(2*pi*1000*t + pi/2)');xlabel('Time (sec)');grid on

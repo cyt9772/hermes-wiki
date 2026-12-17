@@ -1,0 +1,1 @@
+The Purchasing Manager determines which items from which suppliers will be sold and at what price.

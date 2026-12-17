@@ -1,0 +1,1 @@
+This use case allows the customer to add an item for sale to their shopping cart for purchase.

@@ -1,0 +1,1 @@
+Linearity PropertyThis block diagram demo illustrates the property of linearityin FIR filters.Click on any of the blocks, the input or the output for a close-up.

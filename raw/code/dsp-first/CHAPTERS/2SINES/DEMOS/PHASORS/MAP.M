@@ -1,0 +1,1 @@
+function x = map(f, list)x = [];for k = list	eval(['x = [x ' f '(' num2str(k) ')];'])end

@@ -1,0 +1,1 @@
+Lab11:  Extracting Frequencies of Musical TonesThis lab is built around a project that involves the implementationof a system for automatically writing a musical score by analyzing thefrequency content of a recording (a sampled signal). A primary component of such a system is the spectrogram which produces atime-frequency representation of the recorded waveform.

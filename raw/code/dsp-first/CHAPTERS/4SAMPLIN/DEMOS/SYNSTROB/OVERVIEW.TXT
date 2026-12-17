@@ -1,0 +1,1 @@
+Synthetic Strobe MoviesThese movies were generated in MATLAB to show the strobe/samplingeffect on a rotating disk.  With MATLAB the rotation rate can becalibrated exactly, so that forward and backward movement of thespokes on the disk (due to aliasing) can be tracked.

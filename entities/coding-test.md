@@ -1,7 +1,7 @@
 ---
 title: 이것이 코딩 테스트다 with 파이썬
 created: 2026-11-14
-updated: 2026-11-14
+updated: 2026-12-17
 type: entity
 tags: [book, algorithm, interview]
 sources: [raw/books/coding-test.md]
@@ -24,6 +24,10 @@ confidence: medium
 - PART 02 주요 알고리즘: "CHAPTER 03 그리디 — 실전문제 큰수의 법칙" (p16).
 - 탐색: "CHAPTER 05 DFS/BFS — 실전문제 음료수 얼려 먹기 · 미로 탈출" (p17).
 - DP/최단경로: "CHAPTER 08 다이나믹 프로그래밍"·"CHAPTER 09 최단 경로" 등 이론+실전 문제 체계 (p17).
+
+
+## 예제 코드
+- **원 교재 예제 소스 수집 (2026-12-17)**: [raw/code/coding-test/](../raw/code/coding-test/README.md) — `/Down/교재자료`에서 책과 대조해 선별 복사한 예제 코드(코드/텍스트 파일만).
 
 ## 관련 페이지
 - [[algorithms-basic]] — 데이터구조·알고리즘 기초 계열

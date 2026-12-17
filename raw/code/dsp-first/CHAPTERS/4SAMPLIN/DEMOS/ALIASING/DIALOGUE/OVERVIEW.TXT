@@ -1,0 +1,1 @@
+The two movies below illustrate the ideas of folding and aliasing by presenting a frequency domain view of the sampling process.

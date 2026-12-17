@@ -1,0 +1,1 @@
+Lab10:  The Z, n and Omega DomainsA Matlab tool called Pez (short for Pole/Zero) is introduced andused to "design" filters.  Interesting properties concerning FIRand feedback filters can also be observed via pez.

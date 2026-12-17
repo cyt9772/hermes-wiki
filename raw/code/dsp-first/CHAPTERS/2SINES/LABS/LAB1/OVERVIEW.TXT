@@ -1,0 +1,1 @@
+Lab 1:  Introduction to MatlabIn this lab we introduce the fundamentals of Matlab.  Matlab isa programming environment that you will find helpful for many ofthe exercises in this text.

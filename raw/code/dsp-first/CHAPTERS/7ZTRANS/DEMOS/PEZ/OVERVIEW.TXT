@@ -1,0 +1,1 @@
+PEZA MATLAB tool for pole/zero manipulation.Poles and zeros can be placed anywhere on a map of thez-plane.The corresponding time domain (n) and frequencydomain (omega)  plots will be displayed.When a zero pair (or pole pair) is dragged, theimpulse response and frequency response plots willbe updated in real time.

@@ -1,7 +1,7 @@
 ---
 title: 실전 도커와 쿠버네티스
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-17
 type: entity
 tags: [book, docker, kubernetes, container, devops, immutable-infrastructure, vagrant]
 sources: [raw/books/docker-kubernetes-practical.md]
@@ -38,3 +38,6 @@ confidence: medium
 ## Related
 - 개념: [[docker-kubernetes-essentials]], [[cloud-computing]]
 - 관련: [[start-docker-kubernetes]]
+
+## 예제 코드
+- **원 교재 예제 소스 수집 (2026-12-17)**: [raw/code/docker-kubernetes-practical/](../raw/code/docker-kubernetes-practical/README.md) — `/Down/교재자료`에서 책과 대조해 선별 복사한 예제 코드(코드/텍스트 파일만).
