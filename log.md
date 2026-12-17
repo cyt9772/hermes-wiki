@@ -637,3 +637,5 @@
 [2026-12-17] query | concepts/stock-invest-mail-digest.md 신규 — 주식·투자 메일 폴더(Label_6)+데일리 요약 cron(매일 08:30, 채팅 전달) 설정. helper 스크립트 제목 필터로 과매치 방지(본문 키워드 오수집·증권 회사명 오매치 해결), dry-run/end-to-end 검증 완료
 
 [2026-12-17] query | entities/presentation-300-assets.md 보강 — PowerPoint 템플릿 미리보기 Q&A: /Down/교재자료 실자산에서 bgTemplate 2종 + startData/diagramData .ppt 2종 렌더링 제시. snap LibreOffice hidden-path 로딩 실패 회피법 기록
+
+[2026-12-17] query | entities/powerpoint-asset-collection.md 보강 — 전체 template 수량 실측 Q&A: zip 4개 + presentation_300선 합계 .pot 917 + .ppt 863 = 1,780개(전체 파일 7,116: zip 6,459 + 300선 657). zip별 확장자 분포 표 기록
