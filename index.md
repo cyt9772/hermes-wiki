@@ -607,6 +607,7 @@
 - [[business-english]] — 비즈니스 영어: 업무 회화·어휘·문법 6유닛 — Profile 1 (OUP)가 훈련하는 영역
 - [[email-english]] — 글로벌 비즈니스를 위한 E-mail 영어 (Mitsuyo Arimoto, 298p): 국제 비즈니스 영문 메일 실례 — 답장 지연 사과/실적 통
 - [[ending-english-in-one-shot]] — 한방에 끝내는 영어 (임영근·박영아, 문예림 408p): 역대 미국 대통령/맥아더 연설 5장·16 Unit, 발음·받아쓰기·소기관석·수동태 48
+- [[ending-english-in-one-shot-drill]] — 한방에 끝내는 영어 드릴 로그 (2026-12-18): Unit 2 (FDR, 1939-09-03 유럽 전쟁 노변정담) phrase drill 진행 상태
 - [[english-econ-headlines]] — 네이티브는 쉬운 영어를 말한다 — 경제뉴스 헤드라인 (정세미, 길벗이지톡 420p): 경기·주가 헤드라인 → 표현 복습 루프
 - [[english-exam-toeic]] — TOEIC/TOEFL 수험 영어의 공통 철학 — '대중의 올바른 영어공부'를 시험이라는 장치로 구조화. ## 해커스 TOEIC (David Cho) - 서문: '토익을 통한 대중의 올바른 영어공부' — '취업시장의 선발 기준'으로서 토익 (hackers-toeic-reading p6, hackers-toeic-listening p6). - 독해: 진단고사 → 취약점 공략 (p8); 부사·유사 형태 의미 차이 (p5). - 리스닝: 명사절·형용사절 귀에 익히기, Paraphrasing으로 문장 이해 (hackers-toeic-listening p5); Part3/4 추론 유형 (p30). ## 유학 수험 (geo-reading-workshop) - TOEFL·GRE·GMAT 대상 — 질문유형별 독해 분류 (p4). ## 생활 회화와 대비 (lee-bo-yeong-conversation) - 시험 영어(해커스) vs '말할 내용' 사전(이보영) — 평가형 vs 산출형 학습 축 (p4). ## 관련 페이지 - [[english-reading-strategy]] — 독해 기법 - [[english-listening-strategy]] — 리스닝 기법 - [[english-grammar-patterns]] — 문법 파트 이론
 - [[english-grammar-patterns]] — 영어 문법 패턴: 5형식 동사·준동사·시제·문형 재분류 — Graduate English·신경향 TOEFL
