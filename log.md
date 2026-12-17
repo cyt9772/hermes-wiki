@@ -641,3 +641,5 @@
 [2026-12-17] query | entities/powerpoint-asset-collection.md 보강 — 전체 template 수량 실측 Q&A: zip 4개 + presentation_300선 합계 .pot 917 + .ppt 863 = 1,780개(전체 파일 7,116: zip 6,459 + 300선 657). zip별 확장자 분포 표 기록
 
 [2026-12-17] query | entities/powerpoint-asset-collection.md 보강 — 임원 보고 개발 현황용 Blue 계열 템플릿 제안 Q&A: 후보 .pot 8종 렌더링+PIL blue score 랭킹 → BabyBlue(본문)·SmoothBlu(표지)·SFUSI_Blue(테크 표지) 제안, deepsea/bluebar/deadline 탈락 근거 기록
+
+[2026-12-17] query | entities/presentation-300-assets.md 보강 — presentation_300선 blue 배경 추가 검색 Q&A: 이미지 507장 전수 PIL blue score 랭킹, 상위 5종 vision 검증 → template08_1·17_1(본문), 24_1·50_1(표지) 제안. colorCode200(색 견본) 제외 근거 기록
