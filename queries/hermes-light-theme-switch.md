@@ -1,7 +1,7 @@
 ---
 title: Hermes 라이트 테마 전환과 스킨(skin) 관리
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-17
 type: query
 tags: [linux, system-admin, shell]
 confidence: high
@@ -91,6 +91,18 @@ confidence: high
   - `webapp.*` 등 게이트웨이 기동 시점 설정은 재시작 없이는 미적용 — 웹앱 리스너는
     핫 attach 불가(스킨의 `skin.changed` 라이브 브로드캐스트와 다름).
   - 세션 호스트 게이트웨이 재시작은 대화를 끊으므로 systemd-run 지연 유닛 예약이 정석.
+
+## 전 스킨 목록 확인과 poseidon 복귀 (후속 Q&A, 2026-12-17)
+- 질문: "hermes webapp skin은 흰색만 있나요?"
+- 확인(`hermes skin list`): 내장 9개 + 사용자 스킨 `daylight-custom`(활성) — 라이트 계열이라
+  웹앱이 흰색으로 보인 것. 흰색만 있는 것은 아님.
+  - 다크/컬러: `default`(골드 클래식), `poseidon`(딥블루 + 씨포암), `slate`(쿨블루),
+    `ares`(진홍 + 청동), `charizard`(번오렌지), `mono`·`sisyphus`(그레이스케일)
+  - 라이트: `daylight`, `warm-lightmode`
+- 조치: 사용자가 `poseidon` 선택 → `hermes config set display.skin poseidon` 적용,
+  `hermes config get display.skin`으로 `poseidon` 확인. 게이트웨이 워처가 ~1초 내
+  웹앱 포함 전 표면 재페인팅(웹앱은 데스크톱과 동일 테마 시스템 공유 — 위 섹션 참조).
+- 라이트로 되돌리려면: `hermes config set display.skin daylight-custom` (또는 `daylight`).
 
 ## 관련
 - [[hermes-llm-config]] — 같은 호스트의 Hermes 설정 실측 (config.yaml 경로·수정 규칙)
