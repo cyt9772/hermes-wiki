@@ -423,7 +423,7 @@
 
 ### 페이지 (170)
 - [[matlab-functions-reference]] — MATLAB 공식 함수 레퍼런스 리스트 (MathWorks R2026a, 한국어): 고유 함수 2,951개 알파벳순 + 한줄 설명 + 문서 링크. web_extract로 referencelist 페이지 전체 추출 (headless는 봇 차단)
-- [[gate-gateway-accounts]] — 게이트웨이(gate, 포트 1725) 계정 체계: admin/guest 구분, gate_auth.json, 게스트 추가 절차
+- [[gate-gateway-accounts]] — 게이트웨이(gate, 포트 1725) 계정 체계: admin/guest 구분, gate_auth.json, 게스트 추가 절차, 홈 메뉴 구조(Application 그룹).
 - [[matweb-variables-value-display]] — MATLAB Web(포트 8082) Variables 패널 값 표시 수정: var_info 프리뷰 + 문자열 mat_display 버그
 - [[algorithm-problem-solving-adv]] — 알고리즘 문제해결 중급과정 해설 — 심화 알고리즘 풀이 예제
 - [[algorithm-problem-solving-theory]] — 알고리즘 문제해결 — 이론 (OCR, 310쪽)
