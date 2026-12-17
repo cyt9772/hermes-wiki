@@ -2,7 +2,7 @@
 
 > Content catalog. Every page listed under its **domain** (with a one-line summary).
 > 태그·분류 규칙은 `SCHEMA.md` 참고. Read this first to find relevant pages.
-> Last updated: 2026-12-17 · Total pages: 687
+> Last updated: 2026-12-17 · Total pages: 715
 
 | 도메인 | 페이지 수 |
 |--------|---------|
@@ -416,12 +416,12 @@
 - [[matlab-lecture-manual]] — Matlab 교재(한국어 입문 매뉴얼) 121쪽: 전문 raw/books 추출 (수집, 2026-12-17)
 - [[matlab-financial-notes-sheppard]] — Financial Econometrics MFE Matlab Notes(Kevin Sheppard, Oxford 2006) 131쪽 영문: 전문 raw/books 추출 (수집, 2026-12-17)
 ## Programming · 프로그래밍
-> OS/컴파일러/디버거, Windows·VB·유닉스·리눅스, UML·소프트웨어공학, 네트워크·XML, 파이썬·금융공학
+> OS/컴파일러/디버거, Windows·VB·유닉스·리눅스, UML·소프트웨어공학, 네트워크·XML, 파이썬·금융공학 + 웹/프론트엔드(HTML5·CSS3·JavaScript·Canvas/WebGL·모바일 웹·안드로이드 웹)·C/C++ 입문 (2026-12-17 html5 묶음 영문 원서 23권)
 
-**도메인 태그 (registry 110개):**
-`android, arduino, arm, author, backtesting, bash, beaglebone, bitbake, book, bootloader, build-system, bus-architecture, comparison, compiler, concept, container, container-swarm, cross-development, cross-toolchain, data-analysis, data-communication, database, debugger, debug, debugging, deep-learning, derivatives, device-driver, device-tree, devops, docker, drivers, embedded, embedded-linux, exam, finance-engineering, firmware, flash, gnu-toolchain, gpio, gps, gui, hardware, i2c, image, immutable-infrastructure, intro, ipc, it-expert, kernel, kernel-programming, korea-kospi, kubernetes, led, linux, linux-kernel, linux-programming, memory, microservices, mips, modules, mp3, networking, network, nfc, object-oriented, openembedded, orchestration, os, pod, project, programming, programming-mindset, python, quant, quant-investing, quickstart, raspberry-pi, rootfs, sensor, serial, service, shell, shell-scripting, signals, smart-home, soc, software-quality, software-testing-process, sparc, spi, stock, strategy, syscalls, system-admin, system-management, task, tutorial, uml-oo-modeling, unix, us-stocks, usb, vagrant, version-control, web-server, windows-api, x-window, xml, zigbee, yocto`
+**도메인 태그 (registry 121개):**
+`** android, android-web, arduino, arm, author, backtesting, bash, beaglebone, bitbake, book, bootloader, build-system, bus-architecture, c, c-plus, canvas, comparison, compiler, concept, container, container-swarm, cross-development, cross-toolchain, css3, data-analysis, data-communication, database, debugger, debug, debugging, deep-learning, derivatives, device-driver, device-tree, devops, docker, drivers, embedded, embedded-linux, exam, finance-engineering, firmware, flash, gnu-toolchain, gpio, gps, gui, hardware, html5, i2c, image, immutable-infrastructure, intro, ipc, it-expert, javascript, kernel, kernel-programming, korea-kospi, kubernetes, led, linux, linux-kernel, linux-programming, memory, microservices, mips, mobile-web, modules, mp3, networking, network, nfc, object-oriented, openembedded, orchestration, os, pattern, pod, project, programming, programming-mindset, python, quant, quant-investing, quickstart, raspberry-pi, reference, rootfs, sensor, serial, service, shell, shell-scripting, signals, smart-home, soc, software-quality, software-testing-process, sparc, spi, stock, strategy, syscalls, system-admin, system-management, task, tutorial, uml-oo-modeling, unix, us-stocks, usb, vagrant, version-control, web-server, webgl, windows-api, x-window, xml, zigbee, yocto`
 
-### 페이지 (142)
+### 페이지 (170)
 - [[matlab-functions-reference]] — MATLAB 공식 함수 레퍼런스 리스트 (MathWorks R2026a, 한국어): 고유 함수 2,951개 알파벳순 + 한줄 설명 + 문서 링크. web_extract로 referencelist 페이지 전체 추출 (headless는 봇 차단)
 - [[gate-gateway-accounts]] — 게이트웨이(gate, 포트 1725) 계정 체계: admin/guest 구분, gate_auth.json, 게스트 추가 절차
 - [[matweb-variables-value-display]] — MATLAB Web(포트 8082) Variables 패널 값 표시 수정: var_info 프리뷰 + 문자열 mat_display 버그
@@ -561,10 +561,38 @@
 - [[python-pandas-ml-lecture]] — 파이썬 머신러닝 판다스 데이터분석(정보문화사 2018): 강의자료 텍스트+part0~7 코드 156개 (수집, 2026-12-17)
 - [[iwork-09-user-guides]] — iWork '09 한국어 사용 설명서 4종(Keynote·Numbers·Pages·함수): 전문 raw/books 추출 (수집, 2026-12-17)
 - [[microsoft-software-magazine-archive]] — 마이크로소프트웨어 잡지 아카이브 1997~2002: 기사 3,293건 전량 텍스트 추출 완료 — raw/magazine 월호 래퍼 71건 (13,443쪽) (아카이브, 2026-12-17)
-- [[html5-training-bundle]] — HTML5 교육 묶음: 실습 예제+교재 PDF 영어 원서 22권+도구, 구조 기록 (아카이브, 2026-12-17)
+- [[html5-training-bundle]] — HTML5 교육 묶음: 실습 예제+교재 PDF 영어 원서 23권 개별 ingest 완료(래퍼 23·entities 23·concepts 5)+도구 (아카이브, 2026-12-17)
 - [[powerpoint-asset-collection]] — 파워포인트 서식·클립아트·템플릿 모음 zip 4개(836M): 자산 모음 기록 (아카이브, 2026-12-17)
 - [[presentation-300-assets]] — Presentation 300선 자산(jpg 304·bmp 200·ppt 143): 구조 기록 (아카이브, 2026-12-17)
 - [[photoshop-follow-along-assets]] — Photoshop '무작정 따라하기' course 자산(swf 강의+psd 예제): 구조 기록 (아카이브, 2026-12-17)
+- [[pro-html5-programming]] — Pro HTML5 Programming (Peter Lubbers·Brian Albers·Frank Salim, Apress 2010, 1판): HTML5 API 11장 — Canvas·오디오비디오·지오·WebSocket·Forms·Workers·Storage·오프라인 [book, programming, html5, javascript]
+- [[pro-html5-programming-2nd]] — Pro HTML5 Programming 2판 (Apress 2011): 13장 확장 — SVG·drag-and-drop 신설, ISBN 978-1-4302-3864-5 [book, programming, html5, javascript, comparison]
+- [[head-first-html5-programming]] — Head First HTML5 Programming (Eric Freeman·Elisabeth Robson, O'Reilly 2011): DOM·이벤트·지오·Canvas·비디오·Web Storage·Workers 시각 학습 10장 [book, programming, html5, javascript, intro]
+- [[head-first-html-css]] — Head First HTML and CSS (Elisabeth Robson·Eric Freeman, O'Reilly 2012): HTML→CSS→박스 모델→레이아웃→HTML5 마크업 14장 [book, programming, html5, css3, intro]
+- [[html5-css3-visual-quickstart-7th]] — HTML5 and CSS3 Visual QuickStart Guide 7판 (Elizabeth Castro·Bruce Hyslop, Peachpit 2012): 태스크 기반 참조 19장 [book, programming, html5, css3, quickstart]
+- [[practical-css3]] — Practical CSS3: Develop and Design (Chris Mills, Peachpit 2013): CSS3 실무 9장 — Flexbox·Grid·미디어 쿼리·HTML5 미디어 [book, programming, css3, html5, tutorial]
+- [[css3-solutions]] — CSS3 Solutions (Marco Casario 외 7인, Apress 2012): 테크닉 해법 12장 — 타이포·박스 모델·멀티디바이스·UX 패턴 [book, programming, css3, html5, tutorial]
+- [[pro-html5-css3-design-patterns]] — Pro HTML5 and CSS3 Design Patterns (Michael Bowers 등, Apress 2011): 디자인 패턴 20장 — 표지 기준 350개 패턴 [book, programming, css3, html5, pattern]
+- [[html5-css3-real-world]] — HTML5 & CSS3 for the Real World (Alexis Goldstein·Louis Lazaris·Estelle Weyl, SitePoint 2011): 실전 11장 — 시맨틱·폼→CSS3→지오·오프라인·Canvas/SVG/D&D [book, programming, html5, css3, javascript, tutorial]
+- [[practical-html5-projects]] — Practical HTML5 Projects (Adrian West, Apress 2012): 프로젝트 19장 — 롤오버·콜라주→접근성·SEO·검증·트러블슈팅 [book, programming, html5, css3, project]
+- [[html5-javascript-projects]] — HTML5 and JavaScript Projects (Jeanine Meyer, Apress 2011): 프로젝트 10개 — Canvas 로고·Google Maps·지오+PHP·게임·MySQL [book, programming, html5, javascript, project]
+- [[html5-canvas-oreilly]] — HTML5 Canvas (Steve·Jeff Fulton, O'Reilly 2011): Canvas 전문 11장 — 드로잉·Text API·물리 애니메이션·게임·PhoneGap [book, programming, html5, canvas, javascript, tutorial]
+- [[foundation-html5-canvas]] — Foundation HTML5 Canvas (Rob Hawkes, Apress 2011): Canvas 입문 10장 — JS 기초→캔버스→게임 2종 [book, programming, html5, canvas, javascript, intro]
+- [[webgl-up-and-running]] — WebGL: Up and Running (Tony Parisi, O'Reilly 2012): WebGL 입문 8장 — Graphics·Animation·Interaction·2D/3D 통합·프로덕션·게임 [book, programming, webgl, javascript, intro]
+- [[javascript-definitive-guide-6th]] — JavaScript: The Definitive Guide 6판 (David Flanagan, O'Reilly 2011): 4부 구성 1,098p — 코어·클라이언트(jQuery·HTML5 API)·2개 레퍼런스 파트 [book, programming, javascript, reference]
+- [[beginning-javascript]] — Beginning JavaScript 4판 (Paul Wilton·Jeremy McPeak, Wrox/Wiley 2010): 입문 15장 — 타입·제어흐름·DOM·쿠키·Ajax·프레임워크 [book, programming, javascript, intro]
+- [[head-first-mobile-web]] — Head First Mobile Web (Lyza Danger Gardner·Jason Grigsby, O'Reilly 2012): 모바일 웹 전략 9장 — 반응형·mobile-first·WURFL·PhoneGap 하이브리드 [book, programming, mobile-web, html5, tutorial]
+- [[mobile-javascript-app-dev]] — Mobile JavaScript Application Development (Adrian Kosmaczewski, O'Reilly 2012): 컴팩트 6장 — 모바일 프레임워크·Sencha Touch·PhoneGap [book, programming, mobile-web, javascript, html5]
+- [[pro-android-web-apps]] — Pro Android Web Apps (Damon Oehlman·Sébastien Blanc, Apress 2011): 안드로이드 웹 앱 실무 13장 — 스토리지·클라우드 동기화·폰갭 브리징·소셜 API·패키징 [book, programming, android-web, mobile-web, html5, javascript]
+- [[beginning-android-web-apps]] — Beginning Android Web Apps Development (Jon Westfall·Rocco Augusto·Grant Allen, Apress 2012): 입문 13장 — 트위터 앱 2연작·jQuery Mobile·지오·AJAX·패키징 [book, programming, android-web, mobile-web, html5, intro]
+- [[absolute-c-plus-plus-5th]] — Absolute C++ 5판 (Walter Savitch·Kenrick Mock, Pearson Addison-Wesley 2013): 대학 교재 981p — walkthrough·solution 동봉 [book, programming, c-plus, intro, tutorial]
+- [[c-for-dummies]] — C For Dummies 2판 (Dan Gookin, Wiley 2004): C 입문 — Part I~III(변수·제어흐름·switch), 말장난 장 제목 [book, programming, c, intro]
+- [[c-all-in-one-for-dummies-2nd]] — C++ All-in-One For Dummies 2판 (John Paul Mueller·Jeff Cogswell, Wiley 2009): C++ 올인원 828p — 다 Book 구조: 기초·UML·디버깅·자료구조 [book, programming, c-plus, intro, tutorial]
+- [[html5-css3-web-development]] — HTML5·CSS3 웹 개발 클러스터 허브 (2026-12-17): 묶음 11권 서별 전개·층위 구성 [concept, programming, html5, css3]
+- [[web-graphics-canvas-webgl]] — 웹 그래픽스 Canvas·WebGL 클러스터 허브 (2026-12-17): 2D→3D 사다리, 게임 중심 실습 3권 [concept, programming, canvas, webgl, html5, javascript]
+- [[javascript-language]] — JavaScript 언어 클러스터 허브 (2026-12-17): 레퍼런스+입문 쌍, 파생 클러스터 기반 2권 [concept, programming, javascript]
+- [[mobile-web-development]] — 모바일 웹 개발 클러스터 허브 (2026-12-17): 전략→플랫폼 2층, PhoneGap 공통 축 4권 [concept, programming, mobile-web, html5, android-web, javascript]
+- [[c-cpp-programming]] — C·C++ 프로그래밍 클러스터 (html5 묶음 편) 허브 (2026-12-17): 입문 3권 + 기존 C/C++ 계열 연결 [concept, programming, c, c-plus, intro]
 
 ## Language · 외국어(영어)
 > 어휘·문법·독해·쓰기·회화·발음, TOEIC/TOEFL, 영문 e-mail, 문학 영한대역

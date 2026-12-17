@@ -616,3 +616,4 @@
 
 
 [2026-12-17] ingest | 마이크로소프트웨어 매거진 아카이브 전량 추출 — /Down/교재자료/마이크로소프트웨어_기획기사 기사 3,293건 PDF(1997~2002, 71개 월호) 내장 텍스트 레이어 pdftotext 전량 추출 → raw/magazine/<YYYY-MM>.md 월호별 래퍼 71건(합계 13,443쪽·약 5,000만 자·95MB). 래퍼별 frontmatter(sha256·기사 수·쪽수) + 기사 목록 테이블 + 전문, 기사 ARTICLE 마커·페이지 PAGE 마커 보존. entities/microsoft-software-magazine-archive 추출완료로 갱신, 건수 정정 3,294→3,293, index 설명행 교정
+[2026-12-17] ingest | html5 묶음 영문 원서 23권 개별 인제스트 — /Down/교재자료/html5/교재_pdf PDF 23권(11,643쪽) 내장 텍스트 레이어 pdftotext 전량 추출 → raw/books/<slug>.md 래퍼 23건(약 26MB·532,435줄). 메타데이터(저자·출판사·판수·ISBN) 전권 원문 대조 확정(Apress AFTER-index 특성으로 full-text grep), entities 23페이지 생성 + 클러스터 concepts 5종(html5-css3-web-development·web-graphics-canvas-webgl·javascript-language·mobile-web-development·c-cpp-programming), SCHEMA·index 태그 registry 110→121(웹/C 9 + pattern·reference), index Programming +28행·Total 687→715, html5-training-bundle ingest 완료 갱신
