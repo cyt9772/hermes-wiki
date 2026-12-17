@@ -30,6 +30,7 @@ confidence: high
 - Phase 1 제시: "Tonight my single duty is to speak to the whole of America." (p92) — 번역: "오늘밤 저의 유일한 의무는 모든 미국인들에게 말하는 것입니다." (p93 번역 1)
 - 포인트: 시작 인사 "My fellow Americans and my friends" 실제 발음은 "My countrymen and my friends"에 가까움 — 원고대로 읽지 않고 말투에 맞게 조정 (소리분석 ①, p93); duty ⑬·miracle ⑭ 각주 (p92); -t 유음화(duty), 연음(of America 등) (소리분석 ②③, p93).
 - Phase 2 제시(사용자 '1'): "Until four-thirty o'clock this morning I had hoped against hope that some miracle would prevent a devastating war in Europe and bring to an end the invasion of Poland by Germany." (p92) — 번역: "오늘 아침 4시 30분 이전에 저는 요행을 바라며 어떤 기적이 유럽에서의 파괴적인 전쟁을 막아주고 독일에 의한 폴란드 침공을 끝내주기를 기원하였습니다." (p93 번역 1). 포인트: hoped against hope(요행을 바라다)·bring to an end(끝내다) 관용구, miracle ⑭ 각주, 연음(hoped against, prevent a, in Europe, invasion of) (소리분석 ③, p93).
+- Phase 3 제시(사용자 '1'): "For four long years a succession of actual wars and constant crises have shaken the entire world and have threatened in each case to bring on the gigantic conflict which is today unhappily a fact." (p92) — 번역: "4년 동안 계속된 사실상의 전쟁과 끊임없는 위기들이 온 세상을 뒤흔들었으며 각 사건들이 오늘날 불행하게도 사실로 드러난 거대한 충돌을 가져올 것으로 위협하였습니다." (p93 번역 1, OCR '통곡들'→'위기들' 교정). 포인트: 주어(a succession of actual wars and constant crises)+술어 2개(and 연결) 혼합문 (구문분석 p93), 문미 관계절 which~a fact, 연음(succession of actual, in each)·-nt/-nd 생략(constant, and) (소리분석 ③④, p93).
 
 ## 학습 패턴 노트
 - 사용자는 Unit 1을 건너뛰고 Unit 2부터 시작 요청.
