@@ -614,3 +614,5 @@
 
 [2026-12-17] ingest | /Down/교재자료 제외 20폴더 → 책·컨텐츠 20건 추가: 코드 12폴더 rsync 선별복사 → raw/code/(VC6완벽가이드 3,215·MFCBible 1,505·안드로이드 3종 2,064·Excel VBA 2종 49·코딩테스트 DSA C++ 114·파이썬 실전 148·판다스 강의 156·MultiSoundPro 229 등, 총 ~7,300파일 27MB) + PDF 8종 pdftotext 추출 → raw/books/(iWork'09 가이드 4종·RFDH RF기초 36p·Matlab교재 121p·Sheppard 금융노트 131p·판다스 강의자료 192p) + 구조기록만 5건(마이크로소프트웨어 잡지 아카이브 PDF 3,294건·html5 교육 묶음(영문 원서 22권 포함)·PPT 자산·Presentation 300선·Photoshop course 자산) = entities 20페이지 신규(Programming 17·Engineering 3), index 667→687
 
+
+[2026-12-17] ingest | 마이크로소프트웨어 매거진 아카이브 전량 추출 — /Down/교재자료/마이크로소프트웨어_기획기사 기사 3,293건 PDF(1997~2002, 71개 월호) 내장 텍스트 레이어 pdftotext 전량 추출 → raw/magazine/<YYYY-MM>.md 월호별 래퍼 71건(합계 13,443쪽·약 5,000만 자·95MB). 래퍼별 frontmatter(sha256·기사 수·쪽수) + 기사 목록 테이블 + 전문, 기사 ARTICLE 마커·페이지 PAGE 마커 보존. entities/microsoft-software-magazine-archive 추출완료로 갱신, 건수 정정 3,294→3,293, index 설명행 교정

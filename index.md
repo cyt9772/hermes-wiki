@@ -560,7 +560,7 @@
 - [[python-practical-examples]] — 실전 예제로 배우는 파이썬 프로그래밍: chapter02~10 lecture/step 파일 148개 (수집, 2026-12-17)
 - [[python-pandas-ml-lecture]] — 파이썬 머신러닝 판다스 데이터분석(정보문화사 2018): 강의자료 텍스트+part0~7 코드 156개 (수집, 2026-12-17)
 - [[iwork-09-user-guides]] — iWork '09 한국어 사용 설명서 4종(Keynote·Numbers·Pages·함수): 전문 raw/books 추출 (수집, 2026-12-17)
-- [[microsoft-software-magazine-archive]] — 마이크로소프트웨어 잡지 아카이브 1997~2002: PDF 3,294건, 연도/월호/섹션 구조 기록 (아카이브, 2026-12-17)
+- [[microsoft-software-magazine-archive]] — 마이크로소프트웨어 잡지 아카이브 1997~2002: 기사 3,293건 전량 텍스트 추출 완료 — raw/magazine 월호 래퍼 71건 (13,443쪽) (아카이브, 2026-12-17)
 - [[html5-training-bundle]] — HTML5 교육 묶음: 실습 예제+교재 PDF 영어 원서 22권+도구, 구조 기록 (아카이브, 2026-12-17)
 - [[powerpoint-asset-collection]] — 파워포인트 서식·클립아트·템플릿 모음 zip 4개(836M): 자산 모음 기록 (아카이브, 2026-12-17)
 - [[presentation-300-assets]] — Presentation 300선 자산(jpg 304·bmp 200·ppt 143): 구조 기록 (아카이브, 2026-12-17)
