@@ -644,3 +644,4 @@
 
 [2026-12-17] query | entities/presentation-300-assets.md 보강 — presentation_300선 blue 배경 추가 검색 Q&A: 이미지 507장 전수 PIL blue score 랭킹, 상위 5종 vision 검증 → template08_1·17_1(본문), 24_1·50_1(표지) 제안. colorCode200(색 견본) 제외 근거 기록
 [2026-12-17] ops | Mattermost 최신버전 재확인(추가 요청): 실행 12.2.1 == Hub latest 태그(digest 일치), 12.3/12.2.2 부재 → 업그레이드 불필요. concepts/mattermost-server-upgrade-12-2.md 재확인 섹션 추가. queries/hermes-webapp-ui-signin.md 검증상태 완료로 갱신(0.0.0.0:9120 바인드, /login gate, LAN 접근 OK)
+[2026-12-17] ops | Hermes 1.0.6 업데이트 확인: 今日 13:02 적용 완료 상태(reflog checkout bfc3c81caa=v1.0.6 태그, 게이트웨이 13:02:28 재시작, dist 13:02/13:03 재빌드) — 재검증으로 확인. 레거시 대시보드 비활성화(disable --now hermes-dashboard.service, :9119 freed). queries/hermes-webapp-ui-signin.md 섹션 추가

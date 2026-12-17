@@ -47,6 +47,13 @@ confidence: high
 - **미변경**: 기존 대시보드 :9119(`hermes-dashboard.service`)는 계속 동작 — 원하면 비활성화 가능.
 - 검증 상태: **완료 (12:39 KST 검증 로그)** — switch 커맨드 exit 0, 게이트웨이 재시작 후 0.0.0.0:9120 리스닝(신규 pid), `/` → 302 `/login?next=/`(sign-in gate 발동 확인), LAN `192.168.0.3:9120` → 302, `/login` 200, `hermes webapp --status` serving. 로그: `/tmp/webapp-switch.log`, `/tmp/webapp-switch-verify.log`. 게이트웨이 재시작은 systemd 독립 유닛(`webapp-host-switch.service`, systemd-run)으로 실행해 재시작 자체를 생존 — 에이전 세션도 재시작 후 정상 유지.
 
+## 1.0.6 업데이트 확인 + 레거시 대시보드 비활성화 (2026-12-17 23:10 KST)
+
+- **업데이트는 이미 13:02에 적용 완료 상태** (사용자/병렬 세션 실행으로 추정): reflog `checkout: moving from main to bfc3c81caa`(12-17 13:02), gateway.log "Stopping gateway for restart"(13:01:51), 신규 게이트웨이 pid 1108923(13:02:28 시작), 웹앱 dist 재빌드(`hermes_cli/web_dist` 13:02, `apps/desktop/dist-webapp` 13:03), 업데이트 복구 포인터 `.git/hermes-update-recovery/542e159...`(이전 커밋 보존).
+- 확인 결과: HEAD == **v1.0.6 태그**(bfc3c81caa, describe `canary.20261216T232433Z-v1.0.6`), `hermes --version` → v1.0.6 stable. origin/main 대비 236커밋 뒤 = v1.0.6 고정 상태(최신 main 아님). package.json version은 0.0.0 placeholder — 실제 버전은 런타임 주입(푸터는 로그인 후 확인 가능).
+- **레거시 대시보드 비활성화**: `systemctl --user disable --now hermes-dashboard.service` → :9119 freed, inactive/disabled. 게이트 hermes 엔트리는 이미 9120을 가리키므로 dangling 참조 없음. 복원: `systemctl --user enable --now hermes-dashboard.service` 또는 온디맨드 `hermes dashboard`.
+- 최종 구성: 웹앱 0.0.0.0:9120(v1.0.6 dist, sign-in gate=dashboard.basic_auth) + 게이트 "Hermes Webapp" 버튼 → 9120. 원거리: `http://cyt9772.iptime.org:1725` → 게이트 로그인 → Hermes Webapp → 대시보드 계정. LAN: `http://192.168.0.3:9120`.
+
 ## 관련
 
 - [[hermes-light-theme-switch]] — 웹앱 활성화·dist-webapp 빌드 (2026-12-15)
