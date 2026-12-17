@@ -45,7 +45,7 @@ confidence: high
 - **웹앱 호스트 바인드 전환(예약)**: `webapp.host: 0.0.0.0` — non-loopback 바인드는 sign-in gate를 발동(`should_require_auth`)하고 `dashboard.basic_auth` 비밀번호 provider를 공유(`dashboard_password.py`: "every listener" 동일 provider). 0.0.0.0 바인드는 Host 검증을 어떤 호스트든 허용(`_is_accepted_host`). 분리 실행 예약: `sleep 30; hermes webapp --host 0.0.0.0 --skip-build --no-open` (게이트웨이 재시작 포함, 로그 `/tmp/webapp-switch*.log`).
 - **게이트 프록시 호환성 근거**: gate.py가 프록시 시 `Host`/`Origin`을 `127.0.0.1:{port}`로 재작성(line 649-651) + Location 재작성(726) → 웹앱 인증/오리진 검사가 게이트 경유로 통과. WS 프록시 지원 확인(ws_connect, line 673/713).
 - **미변경**: 기존 대시보드 :9119(`hermes-dashboard.service`)는 계속 동작 — 원하면 비활성화 가능.
-- 검증 상태: 예약됨(세션 종료 후 실행) — 다음 세션에서 `/tmp/webapp-switch-verify.log`로 확인 필요: 9120이 0.0.0.0에 바인드, `/`가 `/login`으로 302, LAN 접근 200/302.
+- 검증 상태: **완료 (12:39 KST 검증 로그)** — switch 커맨드 exit 0, 게이트웨이 재시작 후 0.0.0.0:9120 리스닝(신규 pid), `/` → 302 `/login?next=/`(sign-in gate 발동 확인), LAN `192.168.0.3:9120` → 302, `/login` 200, `hermes webapp --status` serving. 로그: `/tmp/webapp-switch.log`, `/tmp/webapp-switch-verify.log`. 게이트웨이 재시작은 systemd 독립 유닛(`webapp-host-switch.service`, systemd-run)으로 실행해 재시작 자체를 생존 — 에이전 세션도 재시작 후 정상 유지.
 
 ## 관련
 
