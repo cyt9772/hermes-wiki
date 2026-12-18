@@ -647,3 +647,4 @@
 [2026-12-17] ops | Hermes 1.0.6 업데이트 확인: 오늘 13:02 적용 완료 상태(reflog checkout bfc3c81caa=v1.0.6 태그, 게이트웨이 13:02:28 재시작, dist 13:02/13:03 재빌드) — 재검증으로 확인. 레거시 대시보드 비활성화(disable --now hermes-dashboard.service, :9119 freed). queries/hermes-webapp-ui-signin.md 섹션 추가
 [2026-12-17] query | queries/hermes-webapp-ui-signin.md 웹앱 sign-in id/pass 설정 방법 추가 — 현재 자격증명(yutae+scrypt hash, 조회 불가), hermes webapp password 절차(hidden prompt, --username), 게이트웨이 재시작 적용, 채팅 전달 금지 보안 원칙
 [2026-12-18] query | 한방에 끝내는 영어 Unit 2 드릴 시작 — concepts/ending-english-in-one-shot-drill.md 신규 생성: Unit 2 (FDR 노변정담 2, 1939-09-03 유럽 전쟁, p92) phase 1 제시 'Tonight my single duty is to speak to the whole of America.' + 소리분석/단어 포인트. index.md Language 섹션에 드릴 로그 행 추가
+[2026-12-19] ops | 일일 정리: 12-18 Unit 2 드릴 Q&A 기록 검증·보완 — concepts/ending-english-in-one-shot-drill.md 진행 표 'phase 1 제시'→'phase 1~3 제시, phase 3 메뉴 대기(재개 지점 phase 4)' 갱신, 세션 종료 시점 노트 추가. 1차 기록은 세션 실시간 커밋(d6bc99e·97d78dc·04d6d80)
