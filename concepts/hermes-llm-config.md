@@ -105,5 +105,18 @@
 - 트레이드오프: 4슬롯 × 256K 동시 포화 시 expert cache(16.9 GiB, elastic)와 KV가 VRAM을 공유하므로 expert 스왑 증가 → 속도 저하 가능. 단일 대화·소규모 병렬은 기존과 동일
 - 반영 타이밍: 게이트웨이는 턴마다 config.yaml을 fresh 로드 → 다음 메시징부터 256K 적용. 엔진 측 상향은 재시작 완료 시점부터
 
+## LAN 노출 상태 (2026-12-19 실측)
+- 배경: 같은 네트워크의 다른 PC에서 이 호스트 LLM에 접속하는 엔드포인트 설정 문의
+- 이 호스트 LAN IP `192.168.0.3`, ufw inactive (차단 없음)
+- **Ollama 11434**: 이미 `*:11434` (전 인터페이스) 리스닝 → LAN 접속 즉시 가능. 엔드포인트 `http://192.168.0.3:11434` (OpenAI 호환 `/v1`). 주 용도는 임베딩(qwen3-embedding:8b)
+- **basalt 8080 (주력 qwen4)**: `127.0.0.1:8080` 로컬 전용 바인딩 → LAN 접속 불가
+- basalt LAN 여는 절차 (소스 검증 완료, 미적용 상태):
+  1. `basalt_config.json`의 `"server"` 블록에 `"host": "0.0.0.0"` 추가 (host는 server 옵션, serve/config.py의 server 옵션 검증 통과 확인)
+  2. API 키는 config 파일에 설정 불가 (config.py 명시 차단) → systemd 유닛 ExecStart에 `--api-key-file <경로>` 추가 권장. 키 없으면 서버가 "no api key, open to the network" 경고 출력
+  3. `systemctl --user restart basalt` — 모델(~20GB) 리로드 시간만큼 LLM 연결 일시 중단
+  4. 다른 PC 엔드포인트: `http://192.168.0.3:8080/v1`, 모델 `qwen4`, 인증 `Authorization: Bearer <key>` 또는 `x-api-key` 헤더
+  5. DNS rebinding 보호: non-loopback 바인딩 시 LAN IP가 Host 허용 목록에 자동 포함 (serve/security.py의 host_names_for가 lan_addresses() 추가) → 별도 `--allowed-host` 불필요
+- 상태: 2026-12-19 사용자 결정 대기 중 — 미적용
+
 ## 관련
 - [[local-llm-model-selection]]
