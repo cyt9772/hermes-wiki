@@ -39,20 +39,23 @@ confidence: high
 | GET / | UI (Explorer형 열기 대화상자 + iframe 뷰어, light/dark 자동) |
 | GET /api/fs?path=... | 대화상자 폴더 목록 — 하위 디렉터리 + .pdf만 (ancestors/parent/root·roots/places 포함). fs_roots 밖 403, 없는 폴더 404 |
 | GET /api/local | 로컬 PDF 평탄 목록 JSON (레거시 — 현재 UI는 /api/fs 사용) |
-| GET /api/drive | Drive PDF 목록 JSON (60초 캐시, `?refresh=1` 강제 갱신) |
+| GET /api/drive | Drive PDF 목록 JSON (60초 캐시, `?refresh=1` 강제 갱신) — 레거시 평탄 목록 (현재 UI는 browse 사용) |
+| GET /api/drive/browse?folder=... | Drive 폴더 트리 탐색 — 한 폴더의 하위 폴더+PDF만 (폴더별 60초 캐시, `?refresh=1`). 응답: id/name/parent/ancestors(조상 경로 체인)/folders/files. 'root' 쿼리 별칭과 실제 루트 폴더 ID 정규화 |
 | GET /api/drive/prepare/<id> | 백그라운드 다운로드 시작 (`?refresh=1` 재다운로드), state 즉시 반환 |
 | GET /api/drive/status/<id> | 다운로드 상태 폴링 (cached / downloading+bytes·total / error) |
 | GET /pdf/local?path=... | 로컬 PDF 서빙. HTTP Range(206) 지원, `?download=1` 첨부 |
 | GET /pdf/drive/<id> | Drive PDF 서빙 (캐시 미스 시 동기 다운로드 — UI는 prepare/status 선사용) |
 
-## UI (2026-12-19 2차 개편: Windows '열기' 대화상자형 폴더 탐색)
+## UI (2026-12-19 개편: Windows '열기' 대화상자형 폴더 탐색 · Drive 트리 · 뒤로가기)
 
 사용자 요청(첨부 그림: 오래된 Windows 열기 대화상자, "pdf만 필터")으로 탭식 리스트를 탐색기형 대화상자로 재구성:
 - **상단**: `열기` 제목 + `PDF 파일 (*.pdf)` + ✕ ｜ `위치:` 드롭다운(현재 폴더의 조상 경로 체인) + `↑`상위 + `홈` ｜ 이름 검색.
-- **왼쪽 '장소' 사이드바**: 장소 = fs_roots 홈 + local_roots 북마크(books) ｜ 바로가기 = `내 기기에서 열기…`(네이티브 OS 대화상자, blob 재생·세션 한정), `Google Drive`(평탄 목록), `최근 연 파일`.
+- **왼쪽 '장소' 사이드바**: 장소 = fs_roots 홈 + local_roots 북마크(books) ｜ 바로가기 = `내 기기에서 열기…`(네이티브 OS 대화상자, blob 재생·세션 한정), `Google Drive`(폴더 트리), `최근 연 파일`.
 - **중앙 목록**: 하위 폴더(📁 클릭=이동) + .pdf 파일(📄 클릭=선택, 더블클릭=열기)만 표시. books 안의 `.ocr` OCR 작업 폴더도 그대로 노출됨(탐색기 동작 동일) — 검색어로 좁히기.
-- **하단**: `파일 이름:`(선택 반영, readonly) ｜ `파일 형식: PDF 문서 (*.pdf)` + `열기`/`취소`. 상태줄: 폴더/PDF 건수, Drive 모드 전용 `목록 새로고침`.
-- 모드 3종: fs(기본, 루트=/work부터)/drive/recent — drive·recent에선 위치 행 숨김. Esc·오버레이·✕·취소로 종료.
+- **하단**: `파일 이름:`(선택 반영, readonly) ｜ `파일 형식: PDF 문서 (*.pdf)` + `열기`/`취소`. 상태줄: 폴더/PDF 건수, Drive 모드 전용 `목록 새로고침`(현재 폴더 강제 갱신).
+- 모드 3종: fs(기본, 루트=/work부터)/drive/recent — 위치 행은 recent에서만 숨김 (drive도 조상 브레드크럼으로 위치 행 사용). Esc·오버레이·✕·취소로 종료.
+- **Drive 폴더 트리 모드(3차 개편)**: Drive 클라이언트와 동일한 내 드라이브 트리 탐색 — `/api/drive/browse`로 현재 폴더의 하위 폴더+PDF만. 위치 드롭다운=조상 체인, ↑=부모, 홈=루트, 검색어는 현재 폴더 안에서만 필터. 대화상자를 다시 열면 마지막 폴더 유지(탐색기 관례).
+- **처음 화면 복귀(3차 개편)**: 문서 툴바 `← 처음` 버튼 + 헤더 타이틀 클릭 → 랜딩으로 (진행 중 폴링 중단, 현재 문서 폐기 — 최근 연 파일로 재열기 가능).
 - 1차 개편 자산 유지: 랜딩 패널(`파일 열기…`/`내 기기에서 열기…`/최근 연 파일), 문서 툴바(파일 열기·새 탭·다운로드·다시 받기), Drive 백그라운드 다운로드 폴링, localStorage 최근 목록.
 - 레이아웃 교훈(1차에서 검증): flex 세로 스크롤 컨테이너에는 `min-height:0` 필수 — 고정 min-height는 저뷰포트에서 하단 행을 컨테이너 밖으로 민다.
 
@@ -83,6 +86,7 @@ confidence: high
 - 게이트: admin 홈 PDF Viewer 버튼 + `open/pdfviewer` 폼 렌더, 게스트 홈 disabled "(관리자 전용)" 렌더, gate.service 재시작 후 active + 1725 수신.
 - 2차 개편 검증(2026-12-19): /api/fs — /work 24폴더, books 159폴더+376PDF, /etc 403, 없는 폴더 404, traversal 차단. 서비스 범위 확장 확인(books 외 /work 내 PDF 200, /etc/passwd 시도 403). 브라우저 플로우 전체 통과: /work→wiki 이동→↑→books 장소, 검색·선택·더블클릭 열기, Drive 모드 738건→열기→캐시 재생, 최근 모드, Esc/취소, 랜딩 최근 목록.
 - 게이트 경유 실제 사용(로그인→Application→PDF Viewer)은 사용자 확인 대기.
+- 3차 개편 검증(2026-12-19): Drive 트리 — 루트 14폴더, AI문서(2 PDF) 열기 재생, work(11 하위폴더) 이동, ↑/홈/루트 검색('work' 1건), 문서→`← 처음`→랜딩, 타이틀 클릭→랜딩 모두 통과. 버그 2건 수정: ① 실제 루트 폴더 ID(`files().get('root')`.id)가 조상 체인에 'My Drive' 별도 단계로 끼던 문제 → 루트 ID 정규화, ② 백그라운드 트리 워크+브라우저 테스트 동시 요청 중 서버 SEGV(core-dump) 1회 → Drive 메타데이터 호출을 RLock(`_drive_api_lock`)으로 직렬화, 재시작 후 재발 없음.
 
 ## 관련
 
