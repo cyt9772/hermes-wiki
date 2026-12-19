@@ -650,3 +650,4 @@
 [2026-12-19] ops | 일일 정리: 12-18 Unit 2 드릴 Q&A 기록 검증·보완 — concepts/ending-english-in-one-shot-drill.md 진행 표 'phase 1 제시'→'phase 1~3 제시, phase 3 메뉴 대기(재개 지점 phase 4)' 갱신, 세션 종료 시점 노트 추가. 1차 기록은 세션 실시간 커밋(d6bc99e·97d78dc·04d6d80)
 
 [2026-12-19] query | concepts/stock-invest-mail-digest.md 상태 갱신 — 데일리 요약 cron 첫 2회 정상 실행 (12-17·12-18 종가분 요약 채팅 전달), 폴더 34건 확인
+[2026-12-19] ops | concepts/pdf-viewer-app.md 신규 — 게이트웨이 Application 메뉴 PDF Viewer 앱 기록: 로컬 PDF(raw/books 376건)+Google Drive PDF(738건) 뷰어, 포트 8766(127.0.0.1 loopback), systemd pdfviewer.service, gate.py BACKENDS 등록(관리자 전용). index.md Programming 카운트 재검증 172(표 125→172, Total 736)

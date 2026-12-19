@@ -2,13 +2,13 @@
 
 > Content catalog. Every page listed under its **domain** (with a one-line summary).
 > 태그·분류 규칙은 `SCHEMA.md` 참고. Read this first to find relevant pages.
-> Last updated: 2026-12-17 · Total pages: 718
+> Last updated: 2026-12-19 · Total pages: 736
 
 | 도메인 | 페이지 수 |
 |--------|---------|
 | Investing · 투자 | 186 |
 | Engineering · 공학 | 234 |
-| Programming · 프로그래밍 | 125 |
+| Programming · 프로그래밍 | 172 |
 | Language · 외국어(영어) | 43 |
 | Network · 네트워크 | 17 |
 | AI · AI/에이전트 | 53 |
@@ -421,7 +421,8 @@
 **도메인 태그 (registry 121개):**
 `** android, android-web, arduino, arm, author, backtesting, bash, beaglebone, bitbake, book, bootloader, build-system, bus-architecture, c, c-plus, canvas, comparison, compiler, concept, container, container-swarm, cross-development, cross-toolchain, css3, data-analysis, data-communication, database, debugger, debug, debugging, deep-learning, derivatives, device-driver, device-tree, devops, docker, drivers, embedded, embedded-linux, exam, finance-engineering, firmware, flash, gnu-toolchain, gpio, gps, gui, hardware, html5, i2c, image, immutable-infrastructure, intro, ipc, it-expert, javascript, kernel, kernel-programming, korea-kospi, kubernetes, led, linux, linux-kernel, linux-programming, memory, microservices, mips, mobile-web, modules, mp3, networking, network, nfc, object-oriented, openembedded, orchestration, os, pattern, pod, project, programming, programming-mindset, python, quant, quant-investing, quickstart, raspberry-pi, reference, rootfs, sensor, serial, service, shell, shell-scripting, signals, smart-home, soc, software-quality, software-testing-process, sparc, spi, stock, strategy, syscalls, system-admin, system-management, task, tutorial, uml-oo-modeling, unix, us-stocks, usb, vagrant, version-control, web-server, webgl, windows-api, x-window, xml, zigbee, yocto`
 
-### 페이지 (170)
+### 페이지 (172)
+- [[pdf-viewer-app]] — PDF Viewer 앱 (게이트웨이 Application 메뉴): 로컬 PDF·Google Drive PDF 뷰어 — 포트 8766, systemd pdfviewer.service, 관리자 전용 (2026-12-19)
 - [[matlab-functions-reference]] — MATLAB 공식 함수 레퍼런스 리스트 (MathWorks R2026a, 한국어): 고유 함수 2,951개 알파벳순 + 한줄 설명 + 문서 링크. web_extract로 referencelist 페이지 전체 추출 (headless는 봇 차단)
 - [[gate-gateway-accounts]] — 게이트웨이(gate, 포트 1725) 계정 체계: admin/guest 구분, gate_auth.json, 게스트 추가 절차, 홈 메뉴 구조(Application 접이식 메뉴).
 - [[matweb-variables-value-display]] — MATLAB Web(포트 8082) Variables 패널 값 표시 수정: var_info 프리뷰 + 문자열 mat_display 버그
