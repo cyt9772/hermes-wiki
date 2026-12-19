@@ -87,6 +87,7 @@ confidence: high
 - 2차 개편 검증(2026-12-19): /api/fs — /work 24폴더, books 159폴더+376PDF, /etc 403, 없는 폴더 404, traversal 차단. 서비스 범위 확장 확인(books 외 /work 내 PDF 200, /etc/passwd 시도 403). 브라우저 플로우 전체 통과: /work→wiki 이동→↑→books 장소, 검색·선택·더블클릭 열기, Drive 모드 738건→열기→캐시 재생, 최근 모드, Esc/취소, 랜딩 최근 목록.
 - 게이트 경유 실제 사용(로그인→Application→PDF Viewer)은 사용자 확인 대기.
 - 3차 개편 검증(2026-12-19): Drive 트리 — 루트 14폴더, AI문서(2 PDF) 열기 재생, work(11 하위폴더) 이동, ↑/홈/루트 검색('work' 1건), 문서→`← 처음`→랜딩, 타이틀 클릭→랜딩 모두 통과. 버그 2건 수정: ① 실제 루트 폴더 ID(`files().get('root')`.id)가 조상 체인에 'My Drive' 별도 단계로 끼던 문제 → 루트 ID 정규화, ② 백그라운드 트리 워크+브라우저 테스트 동시 요청 중 서버 SEGV(core-dump) 1회 → Drive 메타데이터 호출을 RLock(`_drive_api_lock`)으로 직렬화, 재시작 후 재발 없음.
+- '뒤로가기' 재보고 조사(2026-12-19): 서빙 HTML에 homeBtn/goHome 존재 확인(GET /는 매 요청 최신 파일 읽기 + no-store), CDP 실파일 업로드(`DOM.setFileInputFiles`)로 기기 파일 플로우 검증 — `← 처음`·타이틀 클릭·Esc 모두 랜딩 복귀 동작. 구버전 탭 잔류를 원인으로 추정해 보강: 헤더에 버전 태그 `v3 · 12-19` 추가(신구버전 판별용), `← 처음` 버튼 accent 강조(#bar #homeBtn — `#bar button` 규칙보다 높은 우선순위 필요), Esc 키가 문서 뷰에서 랜딩 복귀(대화상자 열림 시엔 종전대로 닫기).
 
 ## 관련
 
