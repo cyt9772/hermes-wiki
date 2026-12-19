@@ -25,7 +25,8 @@ confidence: high
 | 키 | 기본값 | 설명 |
 |---|---|---|
 | bind / port | 127.0.0.1 / 8766 | 수신 주소 |
-| local_roots | ["/work/wiki/raw/books"] | 로컬 PDF 검색 루트 (하위 디렉터리 재귀, 숨김 디렉터리 제외). 루트 추가 = 여기에 경로 넣고 서비스 재시작 |
+| local_roots | ["/work/wiki/raw/books"] | 대화상자 '장소' 북마크 + 평탄 목록(/api/local)용 검색 루트 |
+| fs_roots | ["/work"] | 폴더 탐색 루트이자 PDF 서비스 경계 — 이 안의 .pdf만 열 수 있음 |
 | drive_max | 2000 | Drive 목록 최대 건수 |
 | drive_cache_ttl | 60 | Drive 목록 캐시 초 |
 
@@ -35,26 +36,29 @@ confidence: high
 
 | 경로 | 설명 |
 |---|---|
-| GET / | UI (사이드바 목록·검색, iframe 뷰어, light/dark 자동) |
-| GET /api/local | 로컬 PDF 목록 JSON (path/name/rel/size/mtime) |
+| GET / | UI (Explorer형 열기 대화상자 + iframe 뷰어, light/dark 자동) |
+| GET /api/fs?path=... | 대화상자 폴더 목록 — 하위 디렉터리 + .pdf만 (ancestors/parent/root·roots/places 포함). fs_roots 밖 403, 없는 폴더 404 |
+| GET /api/local | 로컬 PDF 평탄 목록 JSON (레거시 — 현재 UI는 /api/fs 사용) |
 | GET /api/drive | Drive PDF 목록 JSON (60초 캐시, `?refresh=1` 강제 갱신) |
 | GET /api/drive/prepare/<id> | 백그라운드 다운로드 시작 (`?refresh=1` 재다운로드), state 즉시 반환 |
 | GET /api/drive/status/<id> | 다운로드 상태 폴링 (cached / downloading+bytes·total / error) |
 | GET /pdf/local?path=... | 로컬 PDF 서빙. HTTP Range(206) 지원, `?download=1` 첨부 |
 | GET /pdf/drive/<id> | Drive PDF 서빙 (캐시 미스 시 동기 다운로드 — UI는 prepare/status 선사용) |
 
-## UI (2026-12-19 개편: 상시 리스트 → 대화상자 선택)
+## UI (2026-12-19 2차 개편: Windows '열기' 대화상자형 폴더 탐색)
 
-사용자 피드백("구조파악이 어려워 어떤 파일인지 파악 어렵다")으로 전체 리스트 즉시 노출 방식을 폐기하고 재구성:
-- **랜딩 화면**: 중앙 패널만 표시 — `파일 열기…`(대화상자), `내 기기에서 열기…`(`<input type=file>` 네이티브 OS 대화상자 — 클라이언트 기기 PDF를 blob URL로 재생, 세션 한정·미리보기 미저장), `최근 연 파일`(localStorage `pdfviewer.recent`, 최대 8건, 서버 파일만, 지우기 가능).
-- **열기 대화상자**: 탭 `로컬 PDF | Google Drive | 최근` + 파일명 검색 + 하단 건수 표시/`목록 새로고침`(Drive 탭, `?refresh=1`). Esc·오버레이 클릭·닫기 버튼으로 종료. 항목 클릭 → 대화상자 닫히고 재생.
-- **문서 툴바**: `파일 열기`(대화상자 재호출) · 파일명 · `새 탭` · `다운로드` · Drive 파일 전용 `다시 받기`.
-- Drive 파일 클릭 시 먼저 백그라운드 전체 다운로드(진행률 MB/% 표시) 후 완료되면 iframe 재생 — 브라우저 네이티브 PDF 뷰어. 대용량 파일(1GB급 스캔서 포함)은 첫 열람 시 전체 다운로드 대기, 이후 캐시 재사용.
-- 레이아웃 교훈: 대화상자 `max-height:82vh` 안에서 리스트가 스크롤되려면 flex 자식에 `min-height:0`이 필요함 (`min-height:220px` 지정 시 키가 낮은 뷰포트에서 푸터가 대화상자 밖으로 밀려냄 — 실제 발생을 측정해 확인 후 수정). 랜딩 패널은 `margin:auto` 중앙정렬 + 오버플로 스크롤.
+사용자 요청(첨부 그림: 오래된 Windows 열기 대화상자, "pdf만 필터")으로 탭식 리스트를 탐색기형 대화상자로 재구성:
+- **상단**: `열기` 제목 + `PDF 파일 (*.pdf)` + ✕ ｜ `위치:` 드롭다운(현재 폴더의 조상 경로 체인) + `↑`상위 + `홈` ｜ 이름 검색.
+- **왼쪽 '장소' 사이드바**: 장소 = fs_roots 홈 + local_roots 북마크(books) ｜ 바로가기 = `내 기기에서 열기…`(네이티브 OS 대화상자, blob 재생·세션 한정), `Google Drive`(평탄 목록), `최근 연 파일`.
+- **중앙 목록**: 하위 폴더(📁 클릭=이동) + .pdf 파일(📄 클릭=선택, 더블클릭=열기)만 표시. books 안의 `.ocr` OCR 작업 폴더도 그대로 노출됨(탐색기 동작 동일) — 검색어로 좁히기.
+- **하단**: `파일 이름:`(선택 반영, readonly) ｜ `파일 형식: PDF 문서 (*.pdf)` + `열기`/`취소`. 상태줄: 폴더/PDF 건수, Drive 모드 전용 `목록 새로고침`.
+- 모드 3종: fs(기본, 루트=/work부터)/drive/recent — drive·recent에선 위치 행 숨김. Esc·오버레이·✕·취소로 종료.
+- 1차 개편 자산 유지: 랜딩 패널(`파일 열기…`/`내 기기에서 열기…`/최근 연 파일), 문서 툴바(파일 열기·새 탭·다운로드·다시 받기), Drive 백그라운드 다운로드 폴링, localStorage 최근 목록.
+- 레이아웃 교훈(1차에서 검증): flex 세로 스크롤 컨테이너에는 `min-height:0` 필수 — 고정 min-height는 저뷰포트에서 하단 행을 컨테이너 밖으로 민다.
 
 ## 보안
 
-- 로컬 경로: `resolve()` 후 `local_roots` 내 + `.pdf` 확장자일 때만 서비스 → 외 403 (path traversal·임의 파일 차단 검증됨).
+- 로컬 경로: `resolve()` 후 `fs_roots`(/work) 내 + `.pdf` 확장자일 때만 서비스 → 외 403. `/api/fs` 목록도 동일 경계 — traversal resolve 후 차단, `/etc`·범위 밖 폴더 접근 검증됨(403/404).
 - Drive file id: `[A-Za-z0-9_-]{1,128}` 정규식만 허용.
 - 게이트 세션 검증은 기존 프록시 계층이 처리 — 앱 자체 인증 없음 (loopback 바인드가 대신하는 구조).
 
@@ -77,7 +81,8 @@ confidence: high
 - 로컬: 목록 376건, Range 요청 206 (Content-Range 정확), traversal 2종 403.
 - Drive: 목록 738건, 최소 파일(106KB) prepare→downloading→cached 전이, %PDF- 매직바, 한글 파일명 UTF-8 disposition, meta sidecar 확인.
 - 게이트: admin 홈 PDF Viewer 버튼 + `open/pdfviewer` 폼 렌더, 게스트 홈 disabled "(관리자 전용)" 렌더, gate.service 재시작 후 active + 1725 수신.
-- 남은 확인: 브라우저 실제 클릭 엔드투엔드 (로그인 → PDF Viewer → PDF 열기)는 사용자 확인 대기.
+- 2차 개편 검증(2026-12-19): /api/fs — /work 24폴더, books 159폴더+376PDF, /etc 403, 없는 폴더 404, traversal 차단. 서비스 범위 확장 확인(books 외 /work 내 PDF 200, /etc/passwd 시도 403). 브라우저 플로우 전체 통과: /work→wiki 이동→↑→books 장소, 검색·선택·더블클릭 열기, Drive 모드 738건→열기→캐시 재생, 최근 모드, Esc/취소, 랜딩 최근 목록.
+- 게이트 경유 실제 사용(로그인→Application→PDF Viewer)은 사용자 확인 대기.
 
 ## 관련
 
