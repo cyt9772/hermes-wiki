@@ -19,6 +19,8 @@
 - `--dry-run`: 정리하지 않고 대상만 출력 (안전 테스트).
 - 검증: dry-run (과매치 없음, NO_NEW_STOCK_MAIL) + end-to-end (리포트 1건 재정리, 폴더 카운트 32 유지, FILED 1).
 
+- 실행 검증: 첫 자동 실행 2회 성공 — 12-18 08:30 (12-17 종가분), 12-19 08:30 (12-18 종가분) 리포트 요약이 채팅 전달 + 폴더 34건 정리 확인.
+
 ## Cross-links
 - [[hermes-google-integration-status]] — 같은 세션의 Google 재연동 기록
 - [[gmail-ad-spam-cleanup]] — 같은 세션의 Gmail 광고·스팸 정리
