@@ -80,7 +80,7 @@
 - 서버 측(basalt 8080)은 `/v1/models`에서 reasoning efforts 지원을 표시 → effort 등급 수신 확인
 
 ## 기타 로컬 모델 스택
-- Ollama (11434 포트)에도 `qwen4:35b-a3b` (GGUF Q4_K_M), `qwen3-embedding:8b` 등 존재 — Hermes의 주 프로바이더는 아님 (Hermes는 8080/basalt 경유)
+- Ollama (11434 포트): 2026-12-19 실측 기준 **임베딩 모델만 존재** (qwen3-embedding:8b, qwen3-embedding:8b-cpu, qwen3-embedding:0.6b, nomic-embed-text, bge-m3) — 예전 기록의 `qwen4:35b-a3b` GGUF는 사라짐. 임베딩 모델은 chat 미지원이라 LAN 클라이언트에서 chat 시도 시 `"does not support chat"` 에러 발생 (2026-12-19 사용자 문의의 원인). Hermes의 주 프로바이더는 아님 (Hermes는 8080/basalt 경유)
 - STT: 활성화됨 (local whisper 자동 감지 설정)
 
 ## 임베딩 서비스 (2026-12-13 실측)
@@ -114,9 +114,11 @@
   1. `basalt_config.json`의 `"server"` 블록에 `"host": "0.0.0.0"` 추가 (host는 server 옵션, serve/config.py의 server 옵션 검증 통과 확인)
   2. API 키는 config 파일에 설정 불가 (config.py 명시 차단) → systemd 유닛 ExecStart에 `--api-key-file <경로>` 추가 권장. 키 없으면 서버가 "no api key, open to the network" 경고 출력
   3. `systemctl --user restart basalt` — 모델(~20GB) 리로드 시간만큼 LLM 연결 일시 중단
-  4. 다른 PC 엔드포인트: `http://192.168.0.3:8080/v1`, 모델 `qwen4`, 인증 `Authorization: Bearer <key>` 또는 `x-api-key` 헤더
+  4. 다른 PC 엔드포인트: `http://192.168.0.3:8080/v1`, 모델 `qwen4` (키 적용 시 인증 `Authorization: Bearer <key>` 또는 `x-api-key` 헤더)
   5. DNS rebinding 보호: non-loopback 바인딩 시 LAN IP가 Host 허용 목록에 자동 포함 (serve/security.py의 host_names_for가 lan_addresses() 추가) → 별도 `--allowed-host` 불필요
-- 상태: 2026-12-19 사용자 결정 대기 중 — 미적용
+- 상태: **2026-12-19 적용 완료** — `"host": "0.0.0.0"` 추가 후 `systemctl --user restart basalt`, 재시작~로드 완료 ~20s. 검증: `0.0.0.0:8080` 리스닝, LAN IP(`192.168.0.3`)로 `/v1/models` + chat completion 성공 (non-loopback 바인딩 시 LAN IP의 Host DNS rebinding 자동 허용 확인)
+- 키 미적용 결정 근거: basalt `_authorized()`는 키 설정 시 **루프백 요청에도 동일 적용** → 키를 걸면 Hermes 측 `model.api_key` 동시 동기화가 필수이고 세션 중단 위험. 우선 미적용(LAN 오픈, 기존 Ollama 노출 수준과 동일)으로 진행하고 필요 시 키 추가 예정
+- 다른 PC 클라이언트 설정: base_url `http://192.168.0.3:8080/v1`, 모델 `qwen4`, 인증 불필요 (클라이언트가 API 키 필드를 요구하면 더미 값 입력)
 
 ## 관련
 - [[local-llm-model-selection]]
