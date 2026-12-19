@@ -651,3 +651,4 @@
 
 [2026-12-19] query | concepts/stock-invest-mail-digest.md 상태 갱신 — 데일리 요약 cron 첫 2회 정상 실행 (12-17·12-18 종가분 요약 채팅 전달), 폴더 34건 확인
 [2026-12-19] ops | concepts/pdf-viewer-app.md 신규 — 게이트웨이 Application 메뉴 PDF Viewer 앱 기록: 로컬 PDF(raw/books 376건)+Google Drive PDF(738건) 뷰어, 포트 8766(127.0.0.1 loopback), systemd pdfviewer.service, gate.py BACKENDS 등록(관리자 전용). index.md Programming 카운트 재검증 172(표 125→172, Total 736)
+[2026-12-19] ops | concepts/pdf-viewer-app.md UI 개편 기록 — 상시 사이드바 리스트 → 대화상자 선택(탭 로컬/Drive/최근+검색, 랜딩 패널: 파일 열기·내 기기에서 열기·최근 연 파일 localStorage), stopPoll 누락 수정 + 저viewport 대화상자 푸터 오버플로(min-height:0) 수정. 브라우저 플로우 전체 검증 통과(로컬/Drive 열기·최근·Esc)
