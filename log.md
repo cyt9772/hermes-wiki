@@ -656,3 +656,4 @@
 [2026-12-19] ops | concepts/pdf-viewer-app.md 3차 개편 — Drive 모드를 평탄 목록에서 내 드라이브 폴더 트리 탐색으로 전환(/api/drive/browse 신설: 한 폴더의 하위 폴더+PDF, 폴더별 캐시, 브레드크럼·↑·홈·현재폴더 검색), 문서 화면 뒤로가기 추가(`← 처음` 버튼+헤더 타이틀 클릭→랜딩). 버그 수정: 실제 루트 폴더 ID의 'My Drive' 중복 단계(정규화), 동시 요청 중 SEGV(core-dump) 1회 → Drive 메타데이터 호출 RLock 직렬화. 브라우저 검증 통과
 [2026-12-19] ops | concepts/pdf-viewer-app.md 뒤로가기 재보고 조사 — 서빙 HTML 검증+CDP 실파일 업로드 플로우 테스트 통과(← 처음/타이틀/Esc→랜딩), 구버전 탭 잔류 추정 보강: 헤더 버전 태그 v3·12-19, ← 처음 accent 강조, Esc 문서뷰→랜딩 복귀
 [2026-12-19] ops | concepts/pdf-viewer-app.md Drive 커버리지 검증 — 738 PDF가 51개 부모 폴더에 분포, 49/51 루트 도달 가능(도달 불가 7건: 고아 폴더 체인 2곳 3건+부모 없는 파일 4건) → '모든 PDF' 평탄 장소 폴백 추가(기본은 트리 탐색 유지) — 738행/고아 검색 노출/열기+복귀 검증 통과
+[2026-12-21] query | queries/gate-access-7day-report.md 신규 — 최근 7일(12-14~12-21) 계정별 접속현황 보고: 게이트(yutae admin 로그인12·오픈42·터미널1, guest youngho.kim 로그인2, 익명 redirect4, fail 0) + 허메스 sign-in(yutae success7·fail7 오입력패턴·ws ticket28). dashboard-auth.log UTC 유의, 게이트 open-ok 백엔드 미기록 한계 기록
