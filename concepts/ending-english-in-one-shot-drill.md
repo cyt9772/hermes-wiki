@@ -1,7 +1,7 @@
 ---
 title: 한방에 끝내는 영어 — 드릴 로그
 created: 2026-12-18
-updated: 2026-12-19
+updated: 2026-12-21
 type: concept
 tags: [book, english, listening, speech, drill-log]
 source_book: ending-english-in-one-shot
@@ -18,7 +18,7 @@ confidence: high
 | Unit | 연설 (날짜) | 연사 | 상태 |
 |---|---|---|---|
 | 1 | Fireside Chats on Reorganization of the Judiciary (1937-03-09) | FDR | 미학습 — 사용자가 Unit 2부터 시작 요청 |
-| 2 | Fireside Chats on the European War (1939-09-03) | FDR | 진행 중 — 2026-12-18 phase 1~3 제시, phase 3 메뉴에서 대기 (재개 지점: phase 4 문장) |
+| 2 | Fireside Chats on the European War (1939-09-03) | FDR | 진행 중 — 12-18 phase 1~3, 12-21 phase 4~5 제시, phase 5 메뉴에서 대기 |
 | 3 | Address before a joint session of Congress (1939-09-21) | FDR | 대기 |
 | 4–16 | Truman·MacArthur·Kennedy·LBJ 연설 | 각 연사 | 대기 |
 
@@ -31,10 +31,15 @@ confidence: high
 - 포인트: 시작 인사 "My fellow Americans and my friends" 실제 발음은 "My countrymen and my friends"에 가까움 — 원고대로 읽지 않고 말투에 맞게 조정 (소리분석 ①, p93); duty ⑬·miracle ⑭ 각주 (p92); -t 유음화(duty), 연음(of America 등) (소리분석 ②③, p93).
 - Phase 2 제시(사용자 '1'): "Until four-thirty o'clock this morning I had hoped against hope that some miracle would prevent a devastating war in Europe and bring to an end the invasion of Poland by Germany." (p92) — 번역: "오늘 아침 4시 30분 이전에 저는 요행을 바라며 어떤 기적이 유럽에서의 파괴적인 전쟁을 막아주고 독일에 의한 폴란드 침공을 끝내주기를 기원하였습니다." (p93 번역 1). 포인트: hoped against hope(요행을 바라다)·bring to an end(끝내다) 관용구, miracle ⑭ 각주, 연음(hoped against, prevent a, in Europe, invasion of) (소리분석 ③, p93).
 - Phase 3 제시(사용자 '1'): "For four long years a succession of actual wars and constant crises have shaken the entire world and have threatened in each case to bring on the gigantic conflict which is today unhappily a fact." (p92) — 번역: "4년 동안 계속된 사실상의 전쟁과 끊임없는 위기들이 온 세상을 뒤흔들었으며 각 사건들이 오늘날 불행하게도 사실로 드러난 거대한 충돌을 가져올 것으로 위협하였습니다." (p93 번역 1, OCR '통곡들'→'위기들' 교정). 포인트: 주어(a succession of actual wars and constant crises)+술어 2개(and 연결) 혼합문 (구문분석 p93), 문미 관계절 which~a fact, 연음(succession of actual, in each)·-nt/-nd 생략(constant, and) (소리분석 ③④, p93).
+- 세션 종료 (12-18 08:03 KST): phase 3 메뉴(1 다음/2 음성/3 상세/4 종료)에서 사용자 무응답 — 다음 재개 지점 = phase 4 문장.
+
+### 2026-12-21
+- 재개 (16:00 KST): 사용자가 세션으로 복귀해 phase 3 메뉴에서 '1'(다음 문장) 선택 → phase 4~5 제시 진행.
 - Phase 4 제시(사용자 '1'): "It is right that I should recall to your minds the consistent and at times successful efforts of your Government in these crises to throw the full weight of the United States into the cause of peace." (p94) — 번역: "평화가 도출되도록 미합중국의 총력을 기울인 이 위기에 여러분의 정부에 의한 지속적이고 동시에 성공적인 노력들에 대한 여러분의 기억을 상기시키는 것은 적절합니다." (p95 번역 2 첫 문장). 포인트: 가주어 it+진주어 that-명사절 (구문분석 1, p95), recall to one's mind·throw the full weight into, at times(책 번역 '동시에' — 일반적으론 '때때로'), -nt/-nd 생략(consistent, Government) (소리분석 3, p95). 다음 문장 대기: "In spite of spreading wars I think that we have every right..." (p94).
 - Phase 5 제시(사용자 '1'): "In spite of spreading wars I think that we have every right and every reason to maintain as a national policy the fundamental moralities, the teachings of religion (and) the continuation of efforts to restore peace — because some day, though the time may be distant, we can be of even greater help to a crippled humanity." (p94) — 번역: "확산되는 전쟁에도 불구하고 우리는 비록 그 때가 아득해 보일지라도 언젠가는 불구가 된 인간애에 더 큰 도움을 줄 수 있을 것이기 때문에 평화를 복구하기 위한 기초적인 도덕, 종교의 가르침, 계속적인 노력을 국가적인 정책으로 유지하기 위한 모든 정의와 모든 판단력을 가지고 있다고 저는 생각합니다." (p95 번역 2). 포인트: 목적어 길어져 as a national policy가 앞으로 이동 (구문분석 2, p95), morality ⑮ 각주(p94: standards, beliefs about right and wrong behavior), be of +명사(도움이 되다), though 양보절(may), 연음(efforts of, teachings of, of even) (소리분석 5, p95).
-- 세션 종료 (12-18 08:03 KST): phase 3 메뉴(1 다음/2 음성/3 상세/4 종료)에서 사용자 무응답 — 다음 재개 지점 = phase 4 문장.
+- 세션 대기 (12-21 16:02 KST): phase 5 메뉴(1 다음/2 음성/3 상세/4 종료)에서 무응답 — 다음 재개 지점 = phase 5 다음 문장.
 
 ## 학습 패턴 노트
 - 사용자는 Unit 1을 건너뛰고 Unit 2부터 시작 요청.
 - 드릴 형식: book-phrase-drill 포맷 (영문 ## 큰 제목, 서적 자체 번역, 단어 포인트, 메뉴 다음/음성/설명/종료).
+- 재개 패턴: 여러 날 공백(12-18→12-21, 3일) 후 이전 재개 지점에서 복귀 — '1' 선택만으로 연속 진행(phase 3→4→5). 메뉴형 드릴이 재개 장벽이 낮음.

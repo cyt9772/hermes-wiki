@@ -657,3 +657,4 @@
 [2026-12-19] ops | concepts/pdf-viewer-app.md 뒤로가기 재보고 조사 — 서빙 HTML 검증+CDP 실파일 업로드 플로우 테스트 통과(← 처음/타이틀/Esc→랜딩), 구버전 탭 잔류 추정 보강: 헤더 버전 태그 v3·12-19, ← 처음 accent 강조, Esc 문서뷰→랜딩 복귀
 [2026-12-19] ops | concepts/pdf-viewer-app.md Drive 커버리지 검증 — 738 PDF가 51개 부모 폴더에 분포, 49/51 루트 도달 가능(도달 불가 7건: 고아 폴더 체인 2곳 3건+부모 없는 파일 4건) → '모든 PDF' 평탄 장소 폴백 추가(기본은 트리 탐색 유지) — 738행/고아 검색 노출/열기+복귀 검증 통과
 [2026-12-21] query | queries/gate-access-7day-report.md 신규 — 최근 7일(12-14~12-21) 계정별 접속현황 보고: 게이트(yutae admin 로그인12·오픈42·터미널1, guest youngho.kim 로그인2, 익명 redirect4, fail 0) + 허메스 sign-in(yutae success7·fail7 오입력패턴·ws ticket28). dashboard-auth.log UTC 유의, 게이트 open-ok 백엔드 미기록 한계 기록
+[2026-12-21] query | 한방에 끝내는 영어 Unit 2 드릴 재개(12-21 16:00 KST) — phase 4~5 제시 log: concepts/ending-english-in-one-shot-drill.md '### 2026-12-21' 섹션 신규, phase 4/5 항목 날짜별 재배치, 진행상태 표·패턴 노트·frontmatter updated 갱신 (일일 정리 12-22 00:00 KST 실행)
