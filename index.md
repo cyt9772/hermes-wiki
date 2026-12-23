@@ -2,11 +2,11 @@
 
 > Content catalog. Every page listed under its **domain** (with a one-line summary).
 > 태그·분류 규칙은 `SCHEMA.md` 참고. Read this first to find relevant pages.
-> Last updated: 2026-12-19 · Total pages: 736
+> Last updated: 2026-12-23 · Total pages: 737
 
 | 도메인 | 페이지 수 |
 |--------|---------|
-| Investing · 투자 | 186 |
+| Investing · 투자 | 187 |
 | Engineering · 공학 | 234 |
 | Programming · 프로그래밍 | 172 |
 | Language · 외국어(영어) | 43 |
@@ -22,7 +22,7 @@
 **도메인 태그 (registry 201개):**
 `accounting, accrual, anchoring, antitrust, asset-allocation, assets, audit, author, backtest, backtesting, balance-sheet, banking, behavior, behavioral-economics, behavioral-finance, bias, blockchain, bond, book, bridge-income, business, business-narrative, capital-flows, career, case-studies, case-study, cash, cash-flow, cash-flow-statement, cloud, communication, compound-interest, compounding, consolidation, consumption, copier, corporate-disclosure, corporate-social-responsibility, cost, cost-accounting, credit, culture, cycle, day-trading, debt, decision-making, demographics, disclosure, discounting, dividend, dividend-growth, dividend-investing, dividend-yield, earnings, economics, economics-scholar, edsel, effort, emerging-markets, endowment, entrepreneur, equity, etf, ev-ebitda, exchange-rate, factor, fed, feedback, finance, financial-analysis, financial-crises, financial-ratios, financial-statements, framework, framing, fundamentals, futures, ge, goal-based, going-concern, growth, heuristics, household-debt, housing, ifrs, income, income-investing, income-statement, index-fund, index-investing, inflation, information-asymmetry, innovation, interest-rates, intertemporal, investing, investment, investment-basics, investment-rules, iot, judgment, korea, korea-kospi, korean-economy, korean-finance, leadership, liabilities, lifetime, lilienthal, liquidity, longevity-risk, macro, management, management-accounting, market-leader, marketing, matching-principle, mba, mdd, mechanics, mental-accounting, metaverse, metrics, mit, momentum, monetary-policy, money-psychology, nasdaq, negotiation, networks, non-profit, options, overconfidence, ownership, passive-income, payout-ratio, pbr, pe, peg, people, performance, personal-finance, physics, portfolio, price, principle, principle-based, productivity, profit, profitability, prospect-theory, psychology, quant, ratios, real-estate, regulatory, relative-strength, retirement, retirement-income, retirement-planning, revenue, revenue-recognition, reverse-mortgage, risk, robotics, saving, schumpeter, sec-ir, sector-rotation, self-control, sharpe, short-term, silicon-valley, social-capital, social-enterprise, solvency, sp500, spending, standards, status-quo, stock, stock-picking, strategy, support-resistance, team, technical, technology, time-preference, timing, top-picking, trend, trend-following, tva, us-stocks, valuation, value-investing, watchlist, waves, wealth, web3, xerox`
 
-### 페이지 (186)
+### 페이지 (187)
 - [[IFRS-accounting]] — IFRS 원리주의 회계: 규정 나열 대신 원칙·연결재무제표(홍대리의 논지)
 - [[accounting-genius-hong]] — 회계천재가 된 홍대리 (손봉석, 홍대리 시리즈): 소설형 회계서 — 3대 재무제표·IFRS 원리주의·이익≠현금
 - [[accrual-accounting]] — 발생주의: 실현되지 않았어도 거래 시점에 기록
@@ -138,6 +138,7 @@
 - [[reverse-mortgage]] — 역모기지: 은퇴자 주택 가치 인출의 숨은 대안
 - [[rich-person-equation]] — 부자 방정식: 부 = (수익률·절약·파이프라인) × 부자상수 K
 - [[robotics]] — 모라벡의 역설로 설명하는 상용화 순서; 배어로보틱스 사례, K-로봇 테마 근거
+- [[samsung-electronics-dividend-2026]] — 삼성전자 2026년 배당 내역: 지급액 분기별 566·372·374·4,601원(합계 5,913원), 기말배당 미확정, 주주환원 정책 (웹 조사)
 - [[saying-no-as-choice]] — 'No'가 곧 선택: 거절로만 비본질을 걸러낸다
 - [[sector-rotation]] — 실적 분기별 섹터 로테이션 + 'AND 조건' 수혜 섹터
 - [[seed-capital]] — 시드머니(첫 자금): 선택지 비대칭을 만드는 최소 자본
