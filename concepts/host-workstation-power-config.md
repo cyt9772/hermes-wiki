@@ -64,7 +64,7 @@ ls /sys/class/powercap/ && cat /sys/class/powercap/intel-rapl:0/enabled
 | 무상 방문 AS (1년) | — | 9,800 |
 | **합계** | | **3,306,500** |
 
-교차 검증: 견적의 메인보드(MSI MAG X870 TOMAHAWK WIFI)·CPU(9950X3D)는 DMI(`/sys/class/dmi/id`)·`lscpu` 실측과 일치.
+교차 검증: 견적의 메인보드(MSI MAG X870 TOMAHAWK WIFI)·CPU(9950X3D)는 DMI(`/sys/class/dmi/id`)·`lscpu` 실측과 일치. RAM은 견적서 32GB(16GBx2)와 달리 시스템 실측 MemTotal 59.4 GiB — 2026-12-23 사용자 확인: 64GB로 업그레이드된 상태.
 
 ### PSU 확정 (웹 검증)
 마이크로닉스 WIZMAX G-1650W: 정격 1650W, 80PLUS 골드(115V 기준, 최대 효율 91.69%), ATX 3.1 / PCIe 5.1 (12V-2x6 커넥터 2개, 16AWG 케이블), +12V 싱글레일 137.5A(가용률 100%), 풀모듈러, 깊이 180mm, 135mm 팬, 보호회로 8종(OVP/UVP/OPP/OTP/OCP/SCP/NLO/SIP), 무상 10년.

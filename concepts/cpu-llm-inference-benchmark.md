@@ -13,7 +13,7 @@ confidence: high
 
 ## 실측 환경
 - CPU: AMD Ryzen 9 9950X3D (16코어/32스레드 Zen 5, AVX-512 풀셋: VNNI/BF16 지원 — llama.cpp CPU 추론에 유리)
-- RAM: MemTotal 실측 59.4 GiB (약 64GB). **견적서에는 32GB(16GBx2)로 기재 — 불일치, 확인 필요**
+- RAM: 64GB 장착 (MemTotal 실측 59.4 GiB) — 2026-12-23 사용자 확인: 견적서상의 32GB(16GBx2)에서 업그레이드됨
 - 메모리: DDR5-5600 듀얼채널, 이론 대역폭 89.6 GB/s — CPU 추론의 진짜 병목(연산이 아니라 대역폭)
 - ollama 0.40.21 (11434), 테스트 모델 qwen3:4b (Q4, 파일 2.5GB)
 - GPU: RTX 5090 32GB — basalt 서버가 약 23GB 사용, 여유 약 8.7GB
@@ -36,6 +36,7 @@ confidence: high
 
 ## 결론
 - 간단한 모델(4~8B Q4)은 CPU 전용으로도 실용적(10~18 tok/s). RAM 64GB면 32B Q4(약 20GB) 로드 자체는 가능하나 CPU 속도는 2~3 tok/s로 느림.
+- 단, basalt 서버(RAM 약 25GB 사용)가 도는 상태면 가용 약 23GB → CPU 전용 comfort 한도는 14B Q4(약 10GB) 이하, 32B Q4는 빠듯함. basalt를 내리면 32B 로드 여지는 생김.
 - 이 호스트는 RTX 5090이 있으므로 VRAM 여유 범위의 모델은 GPU 사용 권장. Hermes 메인 LLM은 basalt(GPU)가 담당 —ollama는 임베딩(위키 검색)과 실험용 모델 역할.
 
 ## 관련
