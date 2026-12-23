@@ -834,4 +834,4 @@
 - [[principles-of-wealth]] — 부의 원칙 (부부의 원칙 · 추세추종 투자 전략)
 - [[hermes-webapp-ui-signin]] — Hermes 웹앱 webapp기반 전환 + 원거리 접속 전환: one-use 링크 sign-in 플로우, :9120(loopback) vs dashboard :9119 구분, gate 백엔드 9119→9120 전환, webapp.host 0.0.0.0 바인드+비밀번호 gate 예약, same-document navigation·티켓형식 pitfall (Q&A, 2026-12-17)
 - [[gate-access-7day-report]] — 게이트/허메스 접속현황 7일 보고(12-14~12-21): 계정별 로그인·앱오픈·터미널·IP 통계, 실패 로그인 패턴 분석, 로그 소스·UTC 변환 유의 (Q&A, 2026-12-21)
-- [[ssh-key-enrollment-rtx5090]] — SSH public key 등록 실패 진단(192.168.0.25): key-only 호스트라 ssh-copy-id 원천 실패, 등록 방법 A(공개키 전달→append)/B(임시 비밀번호)/C(콘솔) (Q&A, 2026-12-23)
+- [[ssh-key-enrollment-rtx5090]] — SSH public key 등록 실패 진단(192.168.0.25): key-only 호스트라 ssh-copy-id 원천 실패, 등록 방법 A(공개키 전달→append)/B(임시 비밀번호)/C(콘솔), 방법 A로 등록 완료(지문 j8p4tbXv..., 12-23) (Q&A, 2026-12-23)

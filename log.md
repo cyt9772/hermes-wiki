@@ -671,3 +671,4 @@
 [2026-12-23] query | concepts/host-llm-usage-strategy.md 확장 — '대량 배경 작업' 정의·예시 후속 Q&A: 지연 무관 처리량 지향 작업(위키 ingest 후처리 407권·임베딩 재인덱싱 733페이지·cron 주식 리포트 07:30 실예·문서 추출·학습 콘텐츠·평가 런)의 CPU 계층 배치 근거 + 판단 기준(사용자 대기 여부)
 [2026-12-23] query | concepts/host-llm-usage-strategy.md 확장 — 3계층 라우팅 자동 여부 후속 Q&A: 자동 라우팅 부재 검증(Hermes 단일 모델 qwen4·라우터 프록시 없음·ollama 라우팅 기능 없음) → 에이전트 가이드라인형 라우팅(대화=basalt·하위작업=ollama 명시 호출·배경=cron 고정), 완전 자동은 검색 임베딩뿐, 자동화 선택지(delegation 핀·LiteLLM 프록시) 기록
 [2026-12-23] query | queries/ssh-key-enrollment-rtx5090.md 신규 — 192.168.0.25 공개키 등록 실패 진단: 호스트 key-only(passwordauth no)라 ssh-copy-id 불가, auth.log preauth 실패 확인, 현재 키 3개(my-tablet/RTX4070Ti x2), 등록 방법 제시
+[2026-12-23] query | ssh-key-enrollment-rtx5090.md 등록 완료 기록 추가 — Promax(.25) 공개키(ED25519, 지문 j8p4tbXv...) 방법 A로 authorized_keys에 append(3→4줄, 600 유지, 백업 bak-20261223-232247), 최종 테스트는 클라이언트 측 ssh yutae@192.168.0.3
