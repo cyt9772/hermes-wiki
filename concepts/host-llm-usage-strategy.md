@@ -45,6 +45,22 @@ confidence: high
 ## 모니터링
 `nvidia-smi`(VRAM), `ollama ps`(PROCESSOR 열), basalt `GET /v1/status`(KV 사용량·speculative 카운터).
 
+### 2026-12-23 후속: "대량 배경 작업"의 정의와 구체적 예시
+
+**정의**: 한 번에 많은 데이터를 처리하고, 사용자가 실시간 응답을 기다리지 않는 작업. 지연 시간이 아니라 처리량(throughput) 지향이라 CPU 계층의 느린 속도(4B 18 tok/s, 14B 약 5 tok/s)도 수용 가능하다.
+
+**이 호스트 실측 기준 구체적 예시**:
+- 위키 책 ingest 후처리: 일괄 책 도입 시 OCR 깨진 텍스트 정리·챕터 분할·entity/concept 페이지 생성 — raw/books 실측 407권 (long-batch-ocr, wiki-pdf-batch-ingest 패턴)
+- 임베딩 재생성: 위키 하이브리드 검색 인덱스 신규 페이지 재인덱싱 — entity+concept 실측 733페이지, search/wiki_hybrid.sqlite 58MB
+- 문서 묶음 구조화 추출: 액션 아이템·마감·의무 조항 추출 (document-to-action-items 패턴)
+- 정기 다이제스트·리포트 생성: cron 실예 — market_report.py 매일 07:30, market_weekly.py 월 07:40 (주식 대시보드)
+- 학습 콘텐츠 일괄 생성: 드릴·퀴즈·어구 모음
+- 평가 런: 프롬프트 변형·벤치마크 대량 실행
+
+**배치 근거**: GPU는 라이브 세션(basalt 925 tok/s) 전용으로 보존, 배경 작업은 지연 무관 → CPU 느림 속도 수용. RAM 64GB로 14B Q4 로드해 품질 업그레이드 가능, 야간 systemd/cron으로 수 시간 실행·실패 시 재실행 내성.
+
+**판단 기준**: 사용자가 기다리는가? → 예 = GPU 대화형 계층 / 아니오 + 대량 = CPU 배경 계층.
+
 ## 관련
 - [[hermes-llm-config]] — 호스트 LLM 토폴로지 (basalt 8080 + ollama 11434)
 - [[cpu-llm-inference-benchmark]] — CPU 전용 추론 실측·함정
