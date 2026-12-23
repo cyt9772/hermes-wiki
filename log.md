@@ -661,3 +661,4 @@
 [2026-12-23] query | entities/samsung-electronics-dividend-2026.md 신규 — 삼성전자 2026년 배당금 내역 웹 조사: 2026 지급분 566(4/17 기말)·372(5/29 1Q)·374(8/28 2Q)·4,601(11/27 3Q) = 합계 5,913원/주, 3분기 총액 약 30조원(IR), 2026 기말배당 미확정(권리기준일 12/31, 제58기 주주총회 결의), 5개 소스 교차 검증
 
 [2026-12-23] query | queries/invest-bot-creation.md 신규 — "경제, 투자 관련한 내역을 정리하기 위해 invest-bot 생성" 운영: Mattermost 봇 계정(mmctl user create → convert --bot → token generate → team add personal)+Hermes 프로파일(--clone)+.env 3키 주입+SOUL 역할, auto-reconcile 접속 검증(봇 목록 4→5, users/me is_bot=True), 토큰 명령 치환 스크러빙 pitfall 기록
+[2026-12-23] query | entities/samsung-electronics-dividend-2026.md 확장 — 2026 기말배당 컨센서스(FnGuide 4,751원·대신 6,270원·NH 연간 10,878원) + 2027년 전망 섹션 신규: KB증권 배당성향 25% 가정 수익률 10%, 하나 목표가 40만원, 잔여 55~75조원 2027-01 이사회 확정 예정, 현대차·미래에셋 수익률 구간 추정. 제목을 '2026년 실 지급과 2027년 전망'으로 확장, sources 5건 추가
