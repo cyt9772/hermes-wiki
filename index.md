@@ -784,6 +784,7 @@
 - [[hermes-v1-update-ui]] — Hermes Agent v1.0.4 업데이트 확인(v0.21.5→1.0.4) + UI 서피스 구분: hermesagent.com/app은 Cloud 웹앱, 로컬 대시보드(:9119)·Desktop 앱과 혼동 금지 (Q&A, 2026-12-15)
 - [[matlab-help-usb-inventory]] — USB exfat 데이터 디스크의 MATLAB R2016a 문서 센터 전체 스냅샷(21GB, HTML 60,165, 제품 84개) 구조: docset.xml 제품 목록, matlab/ref 함수 레퍼런스, examples 4.4G, 한국어 TOC(helpfuncbycat_ko_KR.xml)와 오프라인 탐색 경로
 - [[mattermost-bot-retirement]] — Mattermost 봇 삭제 운영: dev-bot·english-bot retirement(게이트웨이 프로파일 선행 이동 → DB soft-delete → 토큰 폐기 → DM 아카이브 → 재시작 검증, 봇 목록 6→4), hermes·book-bot이 대체 (운영, 2026-12-15)
+- [[invest-bot-creation]] — invest-bot 생성 운영: Mattermost 봇 계정(mmctl user create → convert --bot → token generate → team add) + Hermes 프로파일 --clone + .env 3키 주입 + SOUL 역할, 게이트웨이 auto-reconcile 접속 검증(봇 목록 4→5), 토큰 명령 치환 스크러빙 pitfall → python heredoc 파일 I/O (운영, 2026-12-23)
 - [[wiki-git-size-audit]] — 위키 git 용량 점검(2026-12-17): 트래킹 440MB 텍스트뿐, 히스토리 pack ~992MiB(과거 PDF blob), 로컬 PDF 146GB는 git-ignore, git gc로 loose 1GiB 정리 — 문제 없음 (점검, 2026-12-17)
 - [[down-folder-layout]] — /Down 폴더 구조 스냅샷(2026-12-17): 교재자료 7.9G·영어 6.7G·전자책 1.1G·해리포터 36M 등 PDF 원본 보관소, 직속 파일 2개 (조회, 2026-12-17)
 - [[hermes-compression-blocked-ineffective]] — Hermes "compression blocked (ineffective)" 경고 진단: threshold_tokens 55,000 절대값 + anti-thrash breaker(strike≥2) 차단 체인, 300초 프로브 회복, /new·/compress 옵션 (Q&A, 2026-12-15)

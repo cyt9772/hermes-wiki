@@ -659,3 +659,5 @@
 [2026-12-21] query | queries/gate-access-7day-report.md 신규 — 최근 7일(12-14~12-21) 계정별 접속현황 보고: 게이트(yutae admin 로그인12·오픈42·터미널1, guest youngho.kim 로그인2, 익명 redirect4, fail 0) + 허메스 sign-in(yutae success7·fail7 오입력패턴·ws ticket28). dashboard-auth.log UTC 유의, 게이트 open-ok 백엔드 미기록 한계 기록
 [2026-12-21] query | 한방에 끝내는 영어 Unit 2 드릴 재개(12-21 16:00 KST) — phase 4~5 제시 log: concepts/ending-english-in-one-shot-drill.md '### 2026-12-21' 섹션 신규, phase 4/5 항목 날짜별 재배치, 진행상태 표·패턴 노트·frontmatter updated 갱신 (일일 정리 12-22 00:00 KST 실행)
 [2026-12-23] query | entities/samsung-electronics-dividend-2026.md 신규 — 삼성전자 2026년 배당금 내역 웹 조사: 2026 지급분 566(4/17 기말)·372(5/29 1Q)·374(8/28 2Q)·4,601(11/27 3Q) = 합계 5,913원/주, 3분기 총액 약 30조원(IR), 2026 기말배당 미확정(권리기준일 12/31, 제58기 주주총회 결의), 5개 소스 교차 검증
+
+[2026-12-23] query | queries/invest-bot-creation.md 신규 — "경제, 투자 관련한 내역을 정리하기 위해 invest-bot 생성" 운영: Mattermost 봇 계정(mmctl user create → convert --bot → token generate → team add personal)+Hermes 프로파일(--clone)+.env 3키 주입+SOUL 역할, auto-reconcile 접속 검증(봇 목록 4→5, users/me is_bot=True), 토큰 명령 치환 스크러빙 pitfall 기록
