@@ -685,7 +685,7 @@
 - [[hybrid-search-index]] — hybrid 검색 인덱스: FTS5(bigram) + 의미검색(로컬 임베딩) + RRF, 완전 로컬 — 이 wiki 검색의 DB 진입점
 - [[local-llm-model-selection]] — 로컬 LLM 선정: Qwen3.6-35B-A3B vs Gemma4-26B-A4B — Hermes 에이전트 백엔드는 Qwen 우세 (SWE-bench 73.4 vs 17.4, BFCL, 한국어 Keural Nova) (Q&A, 2026-12-07)
 - [[cpu-llm-inference-benchmark]] — CPU 전용 LLM 추론 실측: qwen3:4b CPU 18 tok/s vs GPU 85 tok/s, CPU sweet spot 8B 이하, ollama 기본 128K 컨텍스트의 RAM 22GB·GPU OOM 함정과 num_ctx 해결 (Q&A, 2026-12-23)
-- [[host-llm-usage-strategy]] — 호스트 LLM 사용 최적 전략: 3계층 분담(basalt GPU 35B MoE 대화형·ollama 소형 4-8B 버스트·CPU 전용 일괄 배치), 양자화 NVFP4/Q4_K_M 규칙, VRAM 예산(임베딩 8.7GB 충돌), '대량 배경 작업' 정의·예시 (Q&A, 2026-12-23)
+- [[host-llm-usage-strategy]] — 호스트 LLM 사용 최적 전략: 3계층 분담(basalt GPU 35B MoE 대화형·ollama 소형 4-8B 버스트·CPU 전용 일괄 배치), 양자화 NVFP4/Q4_K_M 규칙, VRAM 예산(임베딩 8.7GB 충돌), '대량 배경 작업' 정의·예시, 3계층 라우팅은 에이전트 가이드라인형(자동 아님) (Q&A, 2026-12-23)
 - [[hermes-llm-config]] — Hermes LLM 설정 실측: qwen4 via basalt 서버(8080, systemd user 유닛 basalt.service), RTX 5090, 컨텍스트 256K 상향(2026-12-15), 압축 임계 55K토큰, reasoning effort medium (Q&A, 2026-12-13)
 - [[host-workstation-power-config]] — 호스트 워크스테이션 전력 설정+전체 사양 실측: GPU 480W 캡(기본 600W), CPU OS 전력캡 없음, PSU 정격 1650W 확정(마이크로닉스 WIZMAX G), 견적 3,306,500원, 전력 버짓 최악 약 810W(49%) (Q&A, 2026-12-23)
 - [[hermes-google-integration-status]] — Hermes Google 연동 상태(2026-12-17): 호스티드 커넥터 7종 connected=false(미승인), 로컬 OAuth는 invalid_grant→ 게이트 우회로 재연동 완료·활성(Gmail/Drive/Calendar/Docs/Sheets 스코프), 실데이터 호출 검증 (Q&A, 2026-12-17)
