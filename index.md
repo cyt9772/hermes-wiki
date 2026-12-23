@@ -2,7 +2,7 @@
 
 > Content catalog. Every page listed under its **domain** (with a one-line summary).
 > 태그·분류 규칙은 `SCHEMA.md` 참고. Read this first to find relevant pages.
-> Last updated: 2026-12-23 · Total pages: 737
+> Last updated: 2026-12-23 · Total pages: 740
 
 | 도메인 | 페이지 수 |
 |--------|---------|
@@ -11,7 +11,7 @@
 | Programming · 프로그래밍 | 172 |
 | Language · 외국어(영어) | 43 |
 | Network · 네트워크 | 17 |
-| AI · AI/에이전트 | 53 |
+| AI · AI/에이전트 | 54 |
 | Physics · 물리/의식 | 5 |
 | Literature · 문학 | 10 |
 | Queries · 질의정리 | 56 |
@@ -681,10 +681,11 @@
 **도메인 태그 (registry 16개):**
 `agent-harness, ai, ai-agent, author, book, claude-code, investing, llm, mcp, multi-agent, orchestration, project-based, protocol, rag, security, watchlist`
 
-### 페이지 (53)
+### 페이지 (54)
 - [[hybrid-search-index]] — hybrid 검색 인덱스: FTS5(bigram) + 의미검색(로컬 임베딩) + RRF, 완전 로컬 — 이 wiki 검색의 DB 진입점
 - [[local-llm-model-selection]] — 로컬 LLM 선정: Qwen3.6-35B-A3B vs Gemma4-26B-A4B — Hermes 에이전트 백엔드는 Qwen 우세 (SWE-bench 73.4 vs 17.4, BFCL, 한국어 Keural Nova) (Q&A, 2026-12-07)
 - [[hermes-llm-config]] — Hermes LLM 설정 실측: qwen4 via basalt 서버(8080, systemd user 유닛 basalt.service), RTX 5090, 컨텍스트 256K 상향(2026-12-15), 압축 임계 55K토큰, reasoning effort medium (Q&A, 2026-12-13)
+- [[host-workstation-power-config]] — 호스트 워크스테이션 전력 설정 실측: GPU 480W 캡(기본 600W), CPU는 OS 전력캡 없음(powercap 비활성), PSU 정격은 SW 판별 불가 (Q&A, 2026-12-23)
 - [[hermes-google-integration-status]] — Hermes Google 연동 상태(2026-12-17): 호스티드 커넥터 7종 connected=false(미승인), 로컬 OAuth는 invalid_grant→ 게이트 우회로 재연동 완료·활성(Gmail/Drive/Calendar/Docs/Sheets 스코프), 실데이터 호출 검증 (Q&A, 2026-12-17)
 - [[gmail-ad-spam-cleanup]] — Gmail 광고·스팸 정리 운영(2026-12-17): 프로모션25+스팸30=55건 휴지통, '업데이트' 분류에 숨은 광고 30건(우버16·인프런14) 추가 검출, 320→265건. category:promotions 전용 스캔의 사각지대 교훈 (운영, 2026-12-17)
 - [[stock-invest-mail-digest]] — 주식·투자 메일 폴더(Label_6) + 데일리 요약 cron(매일 08:30, 채팅 전달). 제목 필터로 과매치 방지, helper 스크립트 dry-run/end-to-end 검증 (운영, 2026-12-17)
