@@ -673,3 +673,4 @@
 [2026-12-23] query | queries/ssh-key-enrollment-rtx5090.md 신규 — 192.168.0.25 공개키 등록 실패 진단: 호스트 key-only(passwordauth no)라 ssh-copy-id 불가, auth.log preauth 실패 확인, 현재 키 3개(my-tablet/RTX4070Ti x2), 등록 방법 제시
 [2026-12-23] query | ssh-key-enrollment-rtx5090.md 등록 완료 기록 추가 — Promax(.25) 공개키(ED25519, 지문 j8p4tbXv...) 방법 A로 authorized_keys에 append(3→4줄, 600 유지, 백업 bak-20261223-232247), 최종 테스트는 클라이언트 측 ssh yutae@192.168.0.3
 [2026-12-24] query | queries/login-history-7day-1224.md 신규 — 최근 1주일 로그인 내역(SSH+게이트+허메스 sign-in 통합): Promax(.25) SSH publickey 성공 19회로 키 등록 검증, 게이트 login-ok 10건(42.18.198.124 신규 대역은 본인 확인 요청), 허메스 실패 7건은 본인 오입력 패턴
+[2026-12-25] ops | 일일 정리: 12-24 Unit 2 드릴 Q&A 기록 — concepts/ending-english-in-one-shot-drill.md '### 2026-12-24' 섹션 신규(phase 6~10 항목 날짜별 재배치, 실시간 커밋 55399fb·b3e69eb·b206bd2·4a30fbd·18b78b3), 진행상태 표(phase 6~10 제시·phase 10 메뉴 대기)·재개 패턴 노트·frontmatter updated(12-24)·index.md 행 갱신
