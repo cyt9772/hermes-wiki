@@ -14,7 +14,7 @@
 | AI · AI/에이전트 | 56 |
 | Physics · 물리/의식 | 5 |
 | Literature · 문학 | 10 |
-| Queries · 질의정리 | 57 |
+| Queries · 질의정리 | 58 |
 
 ## Investing · 투자
 > 종목/섹터/거시 분석, 회계·재무, 행동경제학, 밸류에이션, 투자 논지, watchlist
@@ -835,3 +835,4 @@
 - [[hermes-webapp-ui-signin]] — Hermes 웹앱 webapp기반 전환 + 원거리 접속 전환: one-use 링크 sign-in 플로우, :9120(loopback) vs dashboard :9119 구분, gate 백엔드 9119→9120 전환, webapp.host 0.0.0.0 바인드+비밀번호 gate 예약, same-document navigation·티켓형식 pitfall (Q&A, 2026-12-17)
 - [[gate-access-7day-report]] — 게이트/허메스 접속현황 7일 보고(12-14~12-21): 계정별 로그인·앱오픈·터미널·IP 통계, 실패 로그인 패턴 분석, 로그 소스·UTC 변환 유의 (Q&A, 2026-12-21)
 - [[ssh-key-enrollment-rtx5090]] — SSH public key 등록 실패 진단(192.168.0.25): key-only 호스트라 ssh-copy-id 원천 실패, 등록 방법 A(공개키 전달→append)/B(임시 비밀번호)/C(콘솔), 방법 A로 등록 완료(지문 j8p4tbXv..., 12-23) (Q&A, 2026-12-23)
+- [[login-history-7day-1224]] — 최근 1주일 로그인 내역(12-17~12-24): SSH(Promax .25 키 등록 후 성공 19회 검증)·게이트(login-ok 10, 42.18.198.124 신규 대역 flag)·허메스 sign-in(성공4·실패7 본인오입력) 통합 보고 (Q&A, 2026-12-24)
